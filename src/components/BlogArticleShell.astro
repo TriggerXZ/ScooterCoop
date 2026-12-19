@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ActionButton from './ActionButton.astro';
+import { BLOG_POSTS } from '../data/catalog';
+
+interface Props {
+  slug: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  date: string;
+  category: string;
+  readTime: string;
+  author: string;
+}
+
+const { slug, title, excerpt, image, date, category, readTime, author } = Astro.props;
+
+const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: excerpt,
+  image: 'https://scootercoop.com' + image,
+  datePublished: date,
+  author: {
+    '@type': 'Organization',
+    name: 'ScooterCoop',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ScooterCoop',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://scootercoop.com/logo.png',
+    },
+  },
+};
+---
+
+<Layout title={title} description={excerpt} schemaType="website">
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
+  <!-- Editorial Article Header -->
+  <section class="relative bg-navy-950 text-white py-20 lg:py-24 overflow-hidden border-b border-navy-800">
+    <img src={image} alt={title} class="absolute inset-0 w-full h-full object-cover opacity-25" />
+    <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/85 to-navy-950/75"></div>
+
+    <div class="editorial-container relative z-10 max-w-3xl" data-reveal>
+      <a href="/blog" class="inline-flex items-center gap-2 text-sm font-display font-semibold text-sky-400 hover:text-white transition-colors mb-8">
+        <i class="bx bx-arrow-back"></i>
+        <span>Volver al Blog</span>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300 mb-4">
+        <span class="font-semibold text-sky-400">{category}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={date}>
+          {new Date(date).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>{readTime}</span>
+        <span aria-hidden="true">·</span>
+        <span>{author}</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        {title}
+      </h1>
+    </div>
+  </section>
+
+  <!-- Reading Body -->
+  <section class="py-16 lg:py-20 bg-canvas">
+    <div class="editorial-container max-w-3xl">
+      <article class="article-prose space-y-6 text-ink-600 text-base sm:text-lg leading-relaxed" data-reveal>
+        <slot />
+      </article>
+
+      <div class="mt-12 rounded-3xl bg-navy-900 text-white p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6" data-reveal>
+        <div>
+          <p class="text-xs font-mono text-sky-400 mb-1.5">Estación Puerta de Oro</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">Reserva tu recorrido en el Malecón</h2>
+          <p class="text-sm text-slate-300">Planes desde $25.000 COP con casco e inducción incluidos.</p>
+        </div>
+        <ActionButton href="/reservas" variant="sky" class="shrink-0">
+          Reservar Ahora
+        </ActionButton>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Articles -->
+  <section class="py-16 bg-subtle border-t border-slate-200/80">
+    <div class="editorial-container">
+      <h2 class="font-display text-2xl font-bold text-navy-900 mb-8">Otros artículos recomendados</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {relatedPosts.map((item) => (
+          <a href={`/blog/${item.slug}`} class="surface-card p-6 block group">
+            <p class="text-xs font-mono text-cobalt-600 mb-2">{item.category} · {item.readTime}</p>
+            <h3 class="font-display text-lg font-bold text-navy-900 group-hover:text-cobalt-600 transition-colors mb-2">
+              {item.title}
+            </h3>
+            <p class="text-sm text-ink-600 line-clamp-2">{item.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .article-prose h2 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0B1F3A;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .article-prose h3 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .article-prose ul,
+  .article-prose ol {
+    padding-left: 1.25rem;
+    space-y: 0.5rem;
+  }
+
+  .article-prose ul {
+    list-style-type: disc;
+  }
+
+  .article-prose ol {
+    list-style-type: decimal;
+  }
+
+  .article-prose li {
+    margin-bottom: 0.4rem;
+  }
+
+  .article-prose strong {
+    color: #0F172A;
+    font-weight: 600;
+  }
+</style>

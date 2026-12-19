@@ -1,24 +1,25 @@
 ---
-import "../styles/global.css";
-import SchemaOrg from "../components/SchemaOrg.astro";
-import MemphisNav from "../components/MemphisNav.astro";
-import WhatsAppButton from "../components/WhatsAppButton.astro";
+import '../styles/global.css';
+import SchemaOrg from '../components/SchemaOrg.astro';
+import TopNav from '../components/TopNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 
 export interface Props {
   title: string;
   description?: string;
   canonical?: string;
-  schemaType?: "website" | "product";
+  schemaType?: 'website' | 'product' | 'service';
 }
 
 const {
   title,
-  description = "Alquiler de scooters eléctricos en el Malecón de Barranquilla - ScooterCoop",
+  description = 'Alquiler de scooters eléctricos en el Malecón de Barranquilla - ScooterCoop',
   canonical = Astro.url.pathname,
-  schemaType = "website",
+  schemaType = 'website',
 } = Astro.props;
 
-const canonicalURL = new URL(canonical, Astro.site || "https://scootercoop.com").toString();
+const canonicalURL = new URL(canonical, Astro.site || 'https://scootercoop.com').toString();
 const currentPath = Astro.url.pathname;
 ---
 
@@ -45,7 +46,11 @@ const currentPath = Astro.url.pathname;
   <meta property="twitter:title" content={`${title} | ScooterCoop`} />
   <meta property="twitter:description" content={description} />
   <meta property="twitter:image" content="/logo.png" />
-  <title>{title} | ScooterCoop - Scooters en el Malecón</title>
+  <title>{title} | ScooterCoop — Malecón de Barranquilla</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
 
   <!-- SEO Local -->
@@ -53,355 +58,198 @@ const currentPath = Astro.url.pathname;
   <meta name="geo.placename" content="Barranquilla" />
   <meta name="geo.position" content="11.0041;-74.8070" />
   <meta name="ICBM" content="11.0041, -74.8070" />
-
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="ScooterCoop" />
-  <meta property="og:business:contact_data:street_address" content="Malecón del Río, Vía 40 con calle 79" />
-  <meta property="og:business:contact_data:locality" content="Barranquilla" />
-  <meta property="og:business:contact_data:region" content="Atlántico" />
-  <meta property="og:business:contact_data:country_name" content="Colombia" />
-  <meta property="og:business:contact_data:email" content="scootercoopinfo@gmail.com" />
-  <meta property="og:business:contact_data:phone_number" content="+573001234567" />
 
-  <meta property="twitter:site" content="@scootercoop_" />
+  <script is:inline>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('reveal-ready');
+    }
+  </script>
 </head>
-<body class="site-body">
-  <!-- Navigation -->
-  <MemphisNav currentPath={currentPath} />
+<body class="bg-canvas text-ink-900 min-h-screen flex flex-col">
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressFill" class="scroll-progress-fill"></div>
+  </div>
 
-  <main class="min-h-screen pt-16 md:pt-20 bg-cream">
+  <TopNav currentPath={currentPath} />
+
+  <main class="flex-1 pt-16 md:pt-[72px]">
     <slot />
   </main>
 
-  <!-- Footer -->
-  <footer class="footer-memphis">
-    <div class="footer-pattern"></div>
+  <SiteFooter />
+  <WhatsAppFloat />
 
-    <div class="container mx-auto px-4 py-16 relative z-10">
-      <div class="footer-grid">
-        <!-- Logo & Description -->
-        <div class="footer-brand">
-          <a href="/" class="footer-logo">
-            <picture>
-              <source srcset="/logo2.png" media="(prefers-color-scheme: dark)">
-              <img src="/logo.png" alt="ScooterCoop" class="footer-logo-img">
-            </picture>
-            <span class="logo-text">ScooterCoop</span>
-          </a>
-          <p class="footer-description">
-            Explora el Malecón de Barranquilla con estilo y sostenibilidad. La mejor experiencia en scooters eléctricos.
-          </p>
-          <div class="social-buttons">
-            <a href="https://instagram.com/scootercoop" target="_blank" class="social-btn" aria-label="Instagram">
-              <i class="bx bxl-instagram"></i>
-            </a>
-            <a href="https://facebook.com/scootercoop" target="_blank" class="social-btn" aria-label="Facebook">
-              <i class="bx bxl-facebook"></i>
-            </a>
-            <a href="https://wa.me/573001234567" target="_blank" class="social-btn" aria-label="WhatsApp">
-              <i class="bx bxl-whatsapp"></i>
-            </a>
-          </div>
-        </div>
+  <script is:inline>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = Array.from(document.querySelectorAll('[data-reveal], .ae-word-mask'));
+      const countEls = Array.from(document.querySelectorAll('[data-countup]'));
+      const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+      const progressFill = document.getElementById('scrollProgressFill');
 
-        <!-- Contact -->
-        <div class="footer-section">
-          <h4 class="footer-heading">Contacto</h4>
-          <ul class="footer-list">
-            <li class="footer-list-item">
-              <i class="bx bx-map"></i>
-              <span>Malecón del Río, Barranquilla</span>
-            </li>
-            <li class="footer-list-item">
-              <i class="bx bx-phone"></i>
-              <span>+57 300 123 4567</span>
-            </li>
-            <li class="footer-list-item">
-              <i class="bx bx-envelope"></i>
-              <span>info@scootercoop.com</span>
-            </li>
-          </ul>
-        </div>
+      const animateCount = (el) => {
+        if (el.dataset.counted === 'true') return;
+        el.dataset.counted = 'true';
+        const target = parseFloat(el.getAttribute('data-countup') || '0');
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+        const useGrouping = el.getAttribute('data-group') === 'true';
 
-        <!-- Schedule -->
-        <div class="footer-section">
-          <h4 class="footer-heading">Horario</h4>
-          <ul class="footer-list">
-            <li>
-              <div class="schedule-day">
-                <i class="bx bx-calendar-week"></i>
-                <span class="text-text font-semibold">Lunes a Viernes</span>
-              </div>
-              <div class="schedule-time">15:00 - 22:00</div>
-            </li>
-            <li>
-              <div class="schedule-day">
-                <i class="bx bx-calendar"></i>
-                <span class="text-text font-semibold">Sábado y Domingo</span>
-              </div>
-              <div class="schedule-time">14:00 - 23:00</div>
-            </li>
-          </ul>
-        </div>
+        if (reducedMotion || Number.isNaN(target)) {
+          el.textContent = `${prefix}${useGrouping ? Math.round(target).toLocaleString('en-US') : target}${suffix}`;
+          return;
+        }
 
-        <!-- Quick Links -->
-        <div class="footer-section">
-          <h4 class="footer-heading">Enlaces</h4>
-          <ul class="footer-list footer-links">
-            <li><a href="/servicios">Servicios</a></li>
-            <li><a href="/precios">Precios</a></li>
-            <li><a href="/experiencias">Experiencias</a></li>
-            <li><a href="/galeria">Galería</a></li>
-            <li><a href="/contacto">Contacto</a></li>
-          </ul>
-        </div>
-      </div>
+        const duration = 1250;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 4); // AE exponential ease-out
+          const val = Math.round(target * eased);
+          el.textContent = `${prefix}${useGrouping ? val.toLocaleString('en-US') : val}${suffix}`;
+          if (p < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = `${prefix}${useGrouping ? Math.round(target).toLocaleString('en-US') : target}${suffix}`;
+          }
+        };
+        requestAnimationFrame(step);
+      };
 
-      <div class="footer-bottom">
-        <div class="footer-deco footer-deco-1"></div>
-        <div class="footer-deco footer-deco-2"></div>
-        <p class="copyright">&copy; {new Date().getFullYear()} ScooterCoop. Todos los derechos reservados.</p>
-      </div>
-    </div>
-  </footer>
-  <WhatsAppButton />
+      const revealAll = () => {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        countEls.forEach(animateCount);
+      };
+
+      if (
+        !document.documentElement.classList.contains('reveal-ready') ||
+        reducedMotion ||
+        !('IntersectionObserver' in window)
+      ) {
+        revealAll();
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                if (entry.target.hasAttribute('data-countup')) {
+                  animateCount(entry.target);
+                }
+                entry.target.querySelectorAll?.('[data-countup]').forEach(animateCount);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -28px 0px' }
+        );
+
+        targets.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.94) {
+            el.classList.add('is-visible');
+            if (el.hasAttribute('data-countup')) animateCount(el);
+            el.querySelectorAll?.('[data-countup]').forEach(animateCount);
+          } else {
+            observer.observe(el);
+          }
+        });
+
+        countEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.94) {
+            animateCount(el);
+          } else {
+            observer.observe(el);
+          }
+        });
+
+        setTimeout(revealAll, 2200);
+      }
+
+      // GPU Scroll Progress + Smooth Scrollytelling Parallax
+      let scrollTicking = false;
+      const updateScrollFx = () => {
+        scrollTicking = false;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        if (progressFill) {
+          progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
+
+        if (reducedMotion || !parallaxEls.length) return;
+        const vh = window.innerHeight;
+        parallaxEls.forEach((el) => {
+          const speed = parseFloat(el.getAttribute('data-parallax') || '0.08');
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) return;
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const shiftY = (-centerOffset * speed * 120).toFixed(1);
+          el.style.transform = `translate3d(0, ${shiftY}px, 0)`;
+        });
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollFx);
+          }
+        },
+        { passive: true }
+      );
+      updateScrollFx();
+
+      // Desktop Magnetic Buttons & 3D Perspective Card Tilt + Specular Spotlight
+      if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        const magneticBtns = document.querySelectorAll('.btn-primary-blue, .btn-sky-on-dark, .btn-navy-solid, .btn-outline-blue, .btn-ghost-light');
+        magneticBtns.forEach((btn) => {
+          btn.addEventListener('pointermove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const relX = e.clientX - rect.left;
+            const relY = e.clientY - rect.top;
+            const dx = ((relX - rect.width / 2) / rect.width) * 10;
+            const dy = ((relY - rect.height / 2) / rect.height) * 6;
+            btn.style.setProperty('--mx', `${relX}px`);
+            btn.style.setProperty('--my', `${relY}px`);
+            btn.style.setProperty('--mag-x', `${dx.toFixed(2)}px`);
+            btn.style.setProperty('--mag-y', `${dy.toFixed(2)}px`);
+          });
+          btn.addEventListener('pointerleave', () => {
+            btn.style.setProperty('--mag-x', '0px');
+            btn.style.setProperty('--mag-y', '0px');
+          });
+        });
+
+        const glowCards = document.querySelectorAll('.ae-card-glow, .surface-card');
+        glowCards.forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          });
+        });
+
+        const tiltCards = document.querySelectorAll('[data-tilt]');
+        tiltCards.forEach((card) => {
+          const maxTilt = parseFloat(card.getAttribute('data-tilt') || '7');
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            const rx = (-py * maxTilt * 2).toFixed(2);
+            const ry = (px * maxTilt * 2).toFixed(2);
+            card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.015, 1.015, 1.015)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
-
-<style is:global>
-  /* Base Site Body */
-  .site-body {
-    font-family: 'Nunito', sans-serif;
-    color: var(--color-text);
-    background-color: var(--color-cream);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  .memphis-header {
-    background-color: var(--color-cream);
-  }
-
-  /* Footer Styles */
-.footer-memphis {
-  position: relative;
-  background-color: var(--bg-footer);
-  color: var(--text-footer);
-  overflow: hidden;
-}
-
-.footer-pattern {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 107, 157, 0.05),
-    rgba(255, 107, 157, 0.05) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 768px) {
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .footer-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.footer-brand {
-  grid-column: span 1;
-}
-
-.footer-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.footer-logo-img {
-  height: 40px;
-  width: auto;
-}
-
-.logo-text {
-  font-family: 'Fredoka One', cursive;
-  font-size: 1.5rem;
-  color: var(--text-footer);
-}
-
-.footer-description {
-  font-family: 'Nunito', sans-serif;
-  color: var(--color-gray-400);
-  font-size: 0.875rem;
-  margin-bottom: 1.5rem;
-  line-height: 1.6;
-}
-
-.social-buttons {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.social-btn {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  border: 2px solid var(--text-footer);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-footer);
-  transition: all 0.2s ease;
-}
-
-.social-btn:hover {
-  background-color: #FFE135;
-  border-color: #FFE135;
-  color: #2D2D2D;
-  transform: scale(1.1);
-}
-
-.social-btn i {
-  font-size: 1.125rem;
-}
-
-.footer-section {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-heading {
-  font-family: 'Fredoka One', cursive;
-  font-size: 1.125rem;
-  color: var(--text-footer);
-  margin-bottom: 1rem;
-  position: relative;
-}
-
-.footer-heading::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 2rem;
-  height: 0.25rem;
-  background-color: #FF6B9D;
-  border-radius: 9999px;
-}
-
-.footer-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  font-size: 0.875rem;
-  color: var(--color-gray-400);
-}
-
-.footer-list-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.footer-list-item i {
-  color: #FF6B9D;
-}
-
-.schedule-day {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-
-.schedule-day i {
-  color: #00ADEE;
-}
-
-.schedule-time {
-  font-family: 'Fredoka One', cursive;
-  color: #FFE135;
-  font-size: 1.125rem;
-  margin-left: 1.5rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footer-links a {
-  color: var(--color-gray-400);
-  transition: color 0.2s ease;
-}
-
-.footer-links a:hover {
-  color: #FF6B9D;
-}
-
-.footer-bottom {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: center;
-  position: relative;
-}
-
-.footer-deco {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 9999px;
-}
-
-.footer-deco-1 {
-  width: 4rem;
-  height: 4rem;
-  background-color: #FFE135;
-  bottom: -8px;
-  left: 20%;
-  opacity: 0.15;
-}
-
-.footer-deco-2 {
-  width: 3rem;
-  height: 3rem;
-  background-color: #FF6B9D;
-  top: -6px;
-  right: 25%;
-  opacity: 0.1;
-}
-
-.copyright {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.875rem;
-  color: var(--color-gray-500);
-}
-
-/* Additional Memphis Utilities */
-.container {
-  max-width: 80rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-}
-
-.pt-20 {
-  padding-top: 5rem;
-}
-</style>

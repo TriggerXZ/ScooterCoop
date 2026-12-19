@@ -1,422 +1,422 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import MemphisCard from "../components/MemphisCard.astro";
-import MemphisButton from "../components/MemphisButton.astro";
+import Layout from '../layouts/Layout.astro';
+import ActionButton from '../components/ActionButton.astro';
+import { MEDIA } from '../data/catalog';
+import { FLEET_SPECS } from '../data/malecon';
+
+const services = [
+  {
+    number: '01',
+    title: 'Alquiler por Tiempo',
+    kicker: 'Autónomo · Desde $25.000 COP',
+    description: 'Recorre el Gran Malecón a tu propio ritmo en scooters con autonomía de 75 km y velocidad máxima fija de 15 km/h.',
+    highlights: [
+      'Turnos flexibles de 30, 40 o 60 minutos',
+      'Casco certificado e inducción práctica de 5 minutos',
+      'Asistencia permanente en estación Puerta de Oro',
+    ],
+    ctaHref: '/reservas',
+    ctaLabel: 'Reservar Alquiler',
+  },
+  {
+    number: '02',
+    title: 'Tours Guiados',
+    kicker: 'Con anfitrión · Desde $35.000 COP',
+    description: 'Recorridos guiados de norte a sur por Caimán del Río, Luna del Río, Sofía Vergara, Shakira y la Aleta del Tiburón.',
+    highlights: [
+      'Rutas de 75, 90 o 120 minutos en grupos hasta 10 personas',
+      'Registro fotográfico en puntos panorámicos',
+      'Hidratación refrescante y paradas culturales incluidas',
+    ],
+    ctaHref: '/experiencias',
+    ctaLabel: 'Explorar Rutas',
+  },
+  {
+    number: '03',
+    title: 'Eventos y Corporativos',
+    kicker: 'A medida · Empresas y celebraciones',
+    description: 'Organiza cumpleaños, despedidas o jornadas de integración empresarial con flota reservada, rutas privadas y soporte dedicado.',
+    highlights: [
+      'Flota exclusiva coordinada para grupos grandes',
+      'Cobertura opcional de fotografía y video',
+      'Logística personalizada en Puerta de Oro',
+    ],
+    ctaHref: '/contacto?servicio=evento',
+    ctaLabel: 'Solicitar Cotización',
+  },
+];
+
+const steps = [
+  { step: '01', title: 'Elige tu plan o ruta', detail: 'Reserva en línea o acércate a nuestra estación en el Sector Puerta de Oro.' },
+  { step: '02', title: 'Inducción rápida', detail: 'Ajustamos tu casco y te explicamos frenado y aceleración en menos de cinco minutos.' },
+  { step: '03', title: 'Rueda por el Malecón', detail: 'Disfruta del paisaje fluvial con asistencia permanente de nuestro equipo en pista.' },
+];
 ---
 
-<Layout title="Servicios" description="Conoce nuestros servicios de alquiler de scooters eléctricos en el Malecón de Barranquilla">
-  <!-- Hero Section -->
-  <section class="hero-memphis">
-    <div class="hero-pattern"></div>
-    <div class="hero-deco hero-deco-1"></div>
-    <div class="hero-deco hero-deco-2"></div>
-
-    <div class="container mx-auto px-4 py-32 relative z-10">
-      <h1 class="hero-title-memphis text-center">
-        NUESTROS<br/>
-        <span class="text-lime">SERVICIOS</span>
-      </h1>
-      <p class="hero-desc-memphis text-center">Tecnología, seguridad y diversión en cada trayecto por el Malecón</p>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section class="py-24 bg-cream">
-    <div class="container mx-auto px-4">
-      <div class="services-grid-memphis">
-        <!-- Service 1: Alquiler por Tiempo -->
-        <MemphisCard variant="blue" class="service-card-memphis" data-aos="fade-up" data-aos-delay="100">
-          <div class="service-header-memphis">
-            <div class="service-icon-memphis service-icon-blue">
-              <i class="bx bx-time text-3xl"></i>
-            </div>
-            <span class="service-badge-memphis service-badge-blue">POPULAR</span>
-          </div>
-          <h2 class="service-title-memphis">ALQUILER POR TIEMPO</h2>
-          <p class="service-desc-memphis">Recorre el Malecón a tu ritmo con scooters eléctricos de última generación.</p>
-
-          <div class="service-options-memphis">
-            <div class="option-item-memphis">
-              <span class="option-time">30 min</span>
-              <span class="option-price text-blue font-bold">$25.000</span>
-            </div>
-            <div class="option-item-memphis">
-              <span class="option-time">40 min</span>
-              <span class="option-price text-blue font-bold">$30.000</span>
-            </div>
-            <div class="option-item-memphis">
-              <span class="option-time">60 min</span>
-              <span class="option-price text-blue font-bold">$40.000</span>
-            </div>
-          </div>
-
-          <div class="service-includes-memphis">
-            <h4 class="includes-title-memphis"><i class="bx bx-check-circle text-blue"></i> Incluye</h4>
-            <ul class="includes-list-memphis">
-              <li><i class="bx bx-helmet text-blue"></i> Casco de seguridad</li>
-              <li><i class="bx bx-user-voice text-blue"></i> Inducción técnica</li>
-              <li><i class="bx bx-map text-blue"></i> Guía de puntos turísticos</li>
-            </ul>
-          </div>
-
-          <MemphisButton href="/contacto?servicio=alquiler" variant="primary" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
-
-        <!-- Service 2: Tours Grupales -->
-        <MemphisCard variant="yellow" class="service-card-memphis" data-aos="fade-up" data-aos-delay="200">
-          <div class="service-header-memphis">
-            <div class="service-icon-memphis service-icon-yellow">
-              <i class="bx bx-group text-3xl"></i>
-            </div>
-            <span class="service-badge-memphis service-badge-yellow">GRUPOS</span>
-          </div>
-          <h2 class="service-title-memphis">TOURS GUIADOS</h2>
-          <p class="service-desc-memphis">Recorridos exclusivos con guía turístico por los puntos más icónicos.</p>
-
-          <div class="service-options-memphis">
-            <div class="option-item-memphis">
-              <span class="option-time">Cultura</span>
-              <span class="option-price text-yellow font-bold">$35.000</span>
-            </div>
-            <div class="option-item-memphis">
-              <span class="option-time">Atardecer</span>
-              <span class="option-price text-yellow font-bold">$40.000</span>
-            </div>
-            <div class="option-item-memphis">
-              <span class="option-time">Completa</span>
-              <span class="option-price text-yellow font-bold">$50.000</span>
-            </div>
-          </div>
-
-          <div class="service-includes-memphis">
-            <h4 class="includes-title-memphis"><i class="bx bx-check-circle text-yellow"></i> Incluye</h4>
-            <ul class="includes-list-memphis">
-              <li><i class="bx bx-camera text-yellow"></i> Fotos profesionales</li>
-              <li><i class="bx bx-bookmark text-yellow"></i> Souvenir digital</li>
-              <li><i class="bx bx-water text-yellow"></i> Agua refrescante</li>
-            </ul>
-          </div>
-
-          <MemphisButton href="/contacto?servicio=tour" variant="primary" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
-
-        <!-- Service 3: Eventos -->
-        <MemphisCard variant="coral" class="service-card-memphis" data-aos="fade-up" data-aos-delay="300">
-          <div class="service-header-memphis">
-            <div class="service-icon-memphis service-icon-coral">
-              <i class="bx bx-party text-3xl"></i>
-            </div>
-            <span class="service-badge-memphis service-badge-coral">ESPECIAL</span>
-          </div>
-          <h2 class="service-title-memphis">EVENTOS ESPECIALES</h2>
-          <p class="service-desc-memphis">Celebra cumpleaños, despedidas y eventos corporativos con estilo único.</p>
-
-          <div class="service-options-memphis">
-            <div class="option-item-memphis">
-              <span class="option-time">Cumpleaños</span>
-              <span class="option-price text-coral font-bold">Cotizar</span>
-            </div>
-            <div class="option-item-memphis">
-              <span class="option-time">Despedidas</span>
-              <span class="option-price text-coral font-bold">Cotizar</span>
-            </div>
-            <div class="option-item-memphis">
-              <span class="option-time">Corporativo</span>
-              <span class="option-price text-coral font-bold">Cotizar</span>
-            </div>
-          </div>
-
-          <div class="service-includes-memphis">
-            <h4 class="includes-title-memphis"><i class="bx bx-check-circle text-coral"></i> Incluye</h4>
-            <ul class="includes-list-memphis">
-              <li><i class="bx bx-star text-coral"></i> Personalización</li>
-              <li><i class="bx bx-video text-coral"></i> Cobertura en video</li>
-              <li><i class="bx bx-gift text-coral"></i> Souvenirs únicos</li>
-            </ul>
-          </div>
-
-          <MemphisButton href="/contacto?servicio=evento" variant="accent" class="w-full">COTIZAR</MemphisButton>
-        </MemphisCard>
+<Layout
+  title="Servicios"
+  description="Alquiler por tiempo, tours guiados y eventos corporativos en scooters eléctricos en el Malecón de Barranquilla."
+  schemaType="service"
+>
+  <!-- Editorial Navy Hero -->
+  <section class="bg-navy-900 text-white py-20 lg:py-24 border-b border-navy-800">
+    <div class="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-4">Portafolio ScooterCoop · Malecón del Río</p>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5">
+          Servicios diseñados para cada forma de recorrer el Malecón
+        </h1>
+        <p class="text-lg text-slate-300 leading-relaxed max-w-2xl">
+          Desde turnos individuales de 30 minutos hasta recorridos culturales guiados y rodadas privadas para empresas.
+        </p>
       </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="py-24 bg-cream">
-    <div class="container mx-auto px-4">
-      <h2 class="section-title text-center mb-12">PREGUNTAS FRECUENTES</h2>
-
-      <div class="faq-grid-memphis">
-        <div class="faq-item-memphis" data-aos="fade-up" data-aos-delay="100">
-          <div class="faq-icon-memphis faq-icon-blue"><i class="bx bx-help-circle"></i></div>
-          <div>
-            <h3 class="faq-question-memphis">¿Necesito experiencia previa?</h3>
-            <p class="faq-answer-memphis">No, nuestros scooters son muy fáciles de manejar y te damos una inducción completa antes de iniciar.</p>
-          </div>
-        </div>
-
-        <div class="faq-item-memphis" data-aos="fade-up" data-aos-delay="150">
-          <div class="faq-icon-memphis faq-icon-blue"><i class="bx bx-id-card"></i></div>
-          <div>
-            <h3 class="faq-question-memphis">¿Qué documentos necesito?</h3>
-            <p class="faq-answer-memphis">Solo tu documento de identidad (cédula o pasaporte) y firmar el formulario de responsabilidad.</p>
-          </div>
-        </div>
-
-        <div class="faq-item-memphis" data-aos="fade-up" data-aos-delay="200">
-          <div class="faq-icon-memphis faq-icon-yellow"><i class="bx bx-user"></i></div>
-          <div>
-            <h3 class="faq-question-memphis">¿Hay límite de edad?</h3>
-            <p class="faq-answer-memphis">Debes ser mayor de 12 años. Los menores pueden conducir bajo supervisión de un adulto.</p>
-          </div>
-        </div>
-
-        <div class="faq-item-memphis" data-aos="fade-up" data-aos-delay="250">
-          <div class="faq-icon-memphis faq-icon-pink"><i class="bx bx-credit-card"></i></div>
-          <div>
-            <h3 class="faq-question-memphis">¿Métodos de pago?</h3>
-            <p class="faq-answer-memphis">Aceptamos efectivo, Nequi, Daviplata, tarjetas de crédito/débito y transferencias.</p>
-          </div>
+      <div class="lg:col-span-5" data-reveal="scale" style="transition-delay: 120ms">
+        <div class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 media-fallback">
+          <img
+            src={MEDIA.fleetDetail}
+            alt="Detalle del scooter eléctrico ScooterCoop listo para salir"
+            referrerPolicy="no-referrer"
+            class="w-full h-full object-cover"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-24 relative overflow-hidden bg-cream">
-    <div class="cta-deco-memphis cta-deco-1"></div>
-    <div class="cta-deco-memphis cta-deco-2"></div>
-    <div class="cta-deco-memphis cta-deco-3"></div>
+  <!-- Numbered Editorial Services Grid -->
+  <section class="py-20 lg:py-24 bg-canvas">
+    <div class="editorial-container">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {services.map((service, idx) => (
+          <div data-reveal="kinetic" style={`transition-delay: ${idx * 90}ms`}>
+            <article
+              data-tilt="4"
+              class="surface-card ae-card-glow h-full p-7 sm:p-8 flex flex-col justify-between"
+            >
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-mono text-sm font-semibold text-cobalt-600">{service.number}.</span>
+                <span class="text-xs text-ink-500">{service.kicker}</span>
+              </div>
 
-    <div class="container mx-auto px-4 text-center relative z-10">
-      <h2 class="section-title">¿LISTO PARA EXPLORAR?</h2>
-      <p class="section-subtitle mt-4">Reserva tu scooter y descubre el Malecón</p>
-      <div class="mt-10">
-        <MemphisButton href="/contacto" variant="primary" size="lg">RESERVAR AHORA</MemphisButton>
+              <h2 class="font-display text-2xl font-bold text-navy-900 mb-3">{service.title}</h2>
+              <p class="text-sm text-ink-600 leading-relaxed mb-6">{service.description}</p>
+
+              <div class="pt-5 border-t border-slate-100 mb-8">
+                <p class="text-xs font-display font-semibold text-navy-900 mb-3">Incluye en la experiencia</p>
+                <ul class="space-y-2.5">
+                  {service.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5 text-sm text-ink-600">
+                      <i class="bx bx-check text-cobalt-600 text-lg shrink-0"></i>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <ActionButton href={service.ctaHref} variant={idx === 0 ? 'primary' : 'outline'} class="w-full">
+                {service.ctaLabel}
+              </ActionButton>
+              {idx < 2 && (
+                <a href="/precios" class="block text-center text-xs font-display font-semibold text-ink-500 hover:text-cobalt-600 transition-colors pt-1">
+                  Ver detalle de tarifas →
+                </a>
+              )}
+            </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 bg-subtle border-y border-slate-200/80">
+    <div class="editorial-container">
+      <div class="max-w-2xl mb-12" data-reveal>
+        <p class="eyebrow-label mb-3">Proceso en pista</p>
+        <h2 class="section-heading">Cómo funciona en tres pasos</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {steps.map((item, idx) => (
+          <div class="bg-white border border-slate-200 rounded-2xl p-7" data-reveal style={`transition-delay: ${idx * 80}ms`}>
+            <p class="font-mono text-2xl font-bold text-cobalt-600 mb-4 tabular-price">{item.step}</p>
+            <h3 class="font-display text-xl font-bold text-navy-900 mb-2">{item.title}</h3>
+            <p class="text-sm text-ink-600 leading-relaxed">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Fleet Comparator & First-Time Simulator -->
+  <section class="py-20 lg:py-24 bg-canvas border-b border-slate-200/80">
+    <div class="editorial-container space-y-12">
+      <!-- Fleet Comparator -->
+      <div data-reveal>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow-label mb-2">Especificaciones de flota</p>
+            <h2 class="section-heading">Compara nuestros modelos en pista</h2>
+          </div>
+          <div class="inline-flex p-1.5 bg-slate-100 rounded-xl border border-slate-200 self-start" role="tablist" aria-label="Filtro de flota">
+            <button type="button" data-fleet-view="all" class="fleet-view-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all">
+              Comparar ambos
+            </button>
+            <button type="button" data-fleet-view="standard" class="fleet-view-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold text-ink-600 hover:text-navy-900 transition-all">
+              Urbano S1
+            </button>
+            <button type="button" data-fleet-view="pro" class="fleet-view-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold text-ink-600 hover:text-navy-900 transition-all">
+              Travesía Pro
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Technical SVG Scooter Blueprint Strip -->
+        <div class="mb-8 rounded-2xl bg-navy-950 text-white border border-navy-800 p-5 sm:p-7 overflow-hidden" data-reveal="curtain">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 space-y-2">
+              <p class="font-mono text-xs text-sky-400">Arquitectura común ScooterCoop</p>
+              <h3 class="font-display text-xl font-bold text-white">Chasis calibrado para el Malecón</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Doble freno regenerativo, batería de litio de 75 km y tope electrónico constante a 15 km/h en cada unidad.
+              </p>
+            </div>
+            <div class="lg:col-span-8">
+              <svg viewBox="0 0 560 155" class="w-full h-36 sm:h-40 overflow-visible" aria-hidden="true">
+                <!-- Architectural grid baseline -->
+                <line x1="20" y1="132" x2="540" y2="132" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+                <path d="M30 55 H95 M42 75 H110" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" class="ae-dash-flow" />
+
+                <!-- Self-drawing Scooter Chassis -->
+                <path
+                  d="M150 108 H345 L392 26 H420"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="ae-svg-draw"
+                  style="--dash-len: 360;"
+                />
+                <!-- Front suspension strut -->
+                <path
+                  d="M366 72 L386 108"
+                  stroke="#38BDF8"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  class="ae-svg-draw ae-svg-draw-delay"
+                  style="--dash-len: 50;"
+                />
+                <!-- Deck Lithium 75 km Pack -->
+                <rect x="176" y="101" width="142" height="8" rx="4" fill="#1D4ED8" class="ae-bat-bar" />
+
+                <!-- Rear Wheel + Disc Rotor -->
+                <g transform="translate(148, 108)">
+                  <circle r="24" fill="none" stroke="#FFFFFF" stroke-width="5" />
+                  <circle r="17" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <g class="ae-wheel-spin">
+                    <line x1="-15" y1="0" x2="15" y2="0" stroke="#38BDF8" stroke-width="2" />
+                    <line x1="0" y1="-15" x2="0" y2="15" stroke="#38BDF8" stroke-width="2" />
+                    <circle r="4" fill="#38BDF8" />
+                  </g>
+                </g>
+
+                <!-- Front Wheel + Hub Motor -->
+                <g transform="translate(388, 108)">
+                  <circle r="24" fill="none" stroke="#FFFFFF" stroke-width="5" />
+                  <circle r="17" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <g class="ae-wheel-spin">
+                    <line x1="-15" y1="0" x2="15" y2="0" stroke="#38BDF8" stroke-width="2" />
+                    <line x1="0" y1="-15" x2="0" y2="15" stroke="#38BDF8" stroke-width="2" />
+                    <circle r="5.5" fill="#1D4ED8" stroke="#38BDF8" stroke-width="2" />
+                  </g>
+                </g>
+
+                <!-- Technical Callout Vectors -->
+                <path d="M248 100 L248 64 H308" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="1.4" class="ae-svg-draw ae-svg-draw-delay" style="--dash-len: 120;" />
+                <text x="314" y="67" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">AUTONOMÍA 75 KM</text>
+
+                <path d="M402 42 L444 42" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="1.4" class="ae-svg-draw ae-svg-draw-delay-2" style="--dash-len: 60;" />
+                <text x="450" y="45" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">TOPE 15 KM/H</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="fleetGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {FLEET_SPECS.map((unit) => (
+            <article
+              data-fleet-card={unit.id}
+              data-tilt="4"
+              class:list={[
+                'ae-card-glow rounded-2xl p-7 sm:p-8 border transition-all duration-300',
+                unit.id === 'pro' ? 'bg-navy-900 text-white border-navy-800 shadow-elevated' : 'bg-white border-slate-200 shadow-card',
+              ]}
+            >
+              <p class:list={['font-mono text-xs font-semibold mb-2', unit.id === 'pro' ? 'text-sky-400' : 'text-cobalt-600']}>
+                {unit.tag}
+              </p>
+              <h3 class:list={['font-display text-2xl font-bold mb-2', unit.id === 'pro' ? 'text-white' : 'text-navy-900']}>
+                {unit.name}
+              </h3>
+              <p class:list={['text-sm leading-relaxed mb-6', unit.id === 'pro' ? 'text-slate-300' : 'text-ink-600']}>
+                {unit.idealFor}
+              </p>
+
+              <dl class="space-y-3 text-sm">
+                <div class:list={['flex items-center justify-between gap-4 py-2.5 border-b', unit.id === 'pro' ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class:list={[unit.id === 'pro' ? 'text-slate-400' : 'text-ink-500']}>Velocidad</dt>
+                  <dd class="font-mono font-semibold text-right tabular-price">{unit.topSpeed}</dd>
+                </div>
+                <div class:list={['flex items-center justify-between gap-4 py-2.5 border-b', unit.id === 'pro' ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class:list={[unit.id === 'pro' ? 'text-slate-400' : 'text-ink-500']}>Autonomía</dt>
+                  <dd class="font-mono font-semibold text-right tabular-price">{unit.range}</dd>
+                </div>
+                <div class:list={['flex items-center justify-between gap-4 py-2.5 border-b', unit.id === 'pro' ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class:list={[unit.id === 'pro' ? 'text-slate-400' : 'text-ink-500']}>Batería</dt>
+                  <dd class="font-medium text-right">{unit.battery}</dd>
+                </div>
+                <div class:list={['flex items-center justify-between gap-4 py-2.5 border-b', unit.id === 'pro' ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class:list={[unit.id === 'pro' ? 'text-slate-400' : 'text-ink-500']}>Frenado</dt>
+                  <dd class="font-medium text-right">{unit.braking}</dd>
+                </div>
+                <div class:list={['flex items-center justify-between gap-4 py-2.5 border-b', unit.id === 'pro' ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class:list={[unit.id === 'pro' ? 'text-slate-400' : 'text-ink-500']}>Llantas</dt>
+                  <dd class="font-medium text-right">{unit.tires}</dd>
+                </div>
+                <div class:list={['flex items-center justify-between gap-4 py-2.5', unit.id === 'pro' ? 'text-slate-200' : 'text-ink-900']}>
+                  <dt class:list={[unit.id === 'pro' ? 'text-slate-400' : 'text-ink-500']}>Carga / Peso</dt>
+                  <dd class="font-mono font-semibold text-right tabular-price">{unit.maxLoad} · {unit.weight.split('·')[0].trim()}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- First-time Simulator -->
+      <div class="bg-ice-50 border border-ice-200 rounded-3xl p-7 sm:p-10" data-reveal>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <p class="eyebrow-label mb-2">Asistente de primera vez</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900">¿Es tu primera rodada en scooter?</h2>
+              <p class="text-sm text-ink-600 mt-1.5">Marca tu perfil y calculamos la configuración ideal de velocidad y duración.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="firstTimeChecks">
+              <label class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-cobalt-500/50 transition-colors">
+                <input type="checkbox" value="beginner" checked class="ft-check mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                <span class="text-sm text-navy-900 font-medium">Nunca he manejado scooter eléctrico</span>
+              </label>
+              <label class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-cobalt-500/50 transition-colors">
+                <input type="checkbox" value="calm" class="ft-check mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                <span class="text-sm text-navy-900 font-medium">Prefiero ritmo tranquilo para fotos</span>
+              </label>
+              <label class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-cobalt-500/50 transition-colors">
+                <input type="checkbox" value="minor" class="ft-check mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                <span class="text-sm text-navy-900 font-medium">Acompaño a un menor (12–17 años)</span>
+              </label>
+              <label class="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-cobalt-500/50 transition-colors">
+                <input type="checkbox" value="full_route" class="ft-check mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                <span class="text-sm text-navy-900 font-medium">Quiero llegar hasta la Aleta del Tiburón</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-7 space-y-5">
+            <div>
+              <p class="font-mono text-xs text-sky-400 mb-1">Configuración recomendada</p>
+              <h3 id="ftTitle" class="font-display text-2xl font-bold text-white">Paseo Malecón · Tope 15 km/h</h3>
+              <p id="ftCopy" class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Te asignamos el modelo Urbano S1 con velocidad máxima fija de 15 km/h e inducción personalizada de 5 minutos frente a Puerta de Oro.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+              <span>Autonomía real de flota</span>
+              <span class="font-mono text-sky-400 font-semibold">75 km por carga</span>
+            </div>
+            <a id="ftBookingBtn" href="/reservas?plan=40min" class="btn-sky-on-dark w-full">
+              <span>Reservar plan recomendado</span>
+              <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
 
-<style>
-  .hero-memphis {
-    position: relative;
-    min-height: 50vh;
-    display: flex;
-    align-items: center;
-    background-color: var(--color-cream);
-    overflow: hidden;
-  }
+<script is:inline>
+  (() => {
+    const viewBtns = Array.from(document.querySelectorAll('.fleet-view-btn'));
+    const cards = Array.from(document.querySelectorAll('[data-fleet-card]'));
+    const grid = document.getElementById('fleetGrid');
 
-  .hero-pattern {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, var(--color-text-dots) 2px, transparent 2px);
-    background-size: 20px 20px;
-    opacity: 0.3;
-  }
+    viewBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-fleet-view') || 'all';
+        viewBtns.forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'fleet-view-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all'
+            : 'fleet-view-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold text-ink-600 hover:text-navy-900 transition-all';
+        });
 
-  @media (prefers-color-scheme: dark) {
-    .hero-memphis {
-      background-color: var(--color-cream);
-    }
+        cards.forEach((card) => {
+          const id = card.getAttribute('data-fleet-card');
+          if (mode === 'all' || mode === id) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
 
-    .hero-pattern {
-      --color-text-dots: rgba(245,245,245,0.15);
-    }
-  }
+        if (grid) {
+          grid.className = mode === 'all' ? 'grid grid-cols-1 md:grid-cols-2 gap-6' : 'grid grid-cols-1 max-w-2xl gap-6';
+        }
+      });
+    });
 
-  :root {
-    --color-text-dots: rgba(45,45,45,0.05);
-  }
+    const checks = Array.from(document.querySelectorAll('.ft-check'));
+    const ftTitle = document.getElementById('ftTitle');
+    const ftCopy = document.getElementById('ftCopy');
+    const ftBtn = document.getElementById('ftBookingBtn');
 
-.hero-deco {
-  @apply absolute pointer-events-none rounded-full;
-}
+    const updateSimulator = () => {
+      const selected = new Set(checks.filter((c) => c.checked).map((c) => c.value));
+      let plan = '40min';
+      let title = 'Paseo Malecón · Tope 15 km/h';
+      let copy = 'Recorrido equilibrado de 40 minutos hasta Luna del Río y Sofía Vergara con acompañamiento en pista.';
 
-.hero-deco-1 {
-  @apply w-32 h-32 rounded-full bg-lime;
-  top: 10%;
-  right: 15%;
-  opacity: 0.2;
-}
+      if (selected.has('full_route')) {
+        plan = selected.has('beginner') ? 'ruta-completa' : '60min';
+        title = selected.has('beginner') ? 'Ruta Completa Guiada · 120 min' : 'Gran Travesía · Travesía Pro (60 min)';
+        copy = selected.has('beginner')
+          ? 'Te recomendamos ir con guía anfitrión para recorrer los 5 km completos hasta la Aleta del Tiburón a 15 km/h.'
+          : 'Con 75 km de autonomía y doble suspensión, completas los 10 km ida y vuelta sin prisas.';
+      } else if (selected.has('minor') || selected.has('beginner') || selected.has('calm')) {
+        plan = selected.has('calm') && !selected.has('beginner') ? '40min' : '30min';
+        if (selected.has('beginner') && !selected.has('calm')) plan = '40min';
+        title = selected.has('minor')
+          ? 'Velocidad 15 km/h · Supervisión Adulta'
+          : 'Urbano S1 · Ritmo Seguro 15 km/h';
+        copy = 'Iniciamos con inducción práctica de 5 minutos en zona plana, velocidad fija de 15 km/h y casco certificado ajustado.';
+      }
 
-.hero-deco-2 {
-  @apply w-20 h-20 rounded-full bg-yellow;
-  bottom: 15%;
-  left: 10%;
-  opacity: 0.25;
-}
+      if (ftTitle) ftTitle.textContent = title;
+      if (ftCopy) ftCopy.textContent = copy;
+      if (ftBtn) ftBtn.setAttribute('href', `/reservas?plan=${plan}`);
+    };
 
-.hero-title-memphis {
-    @apply font-heading text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4;
-    color: var(--color-text);
-  }
-
-  .hero-desc-memphis {
-    @apply font-body text-lg;
-    color: var(--color-gray-600);
-  }
-
-.services-grid-memphis {
-  @apply grid grid-cols-1 md:grid-cols-3 gap-8;
-}
-
-.service-card-memphis {
-  @apply p-6;
-}
-
-.service-header-memphis {
-  @apply flex justify-between items-start mb-4;
-}
-
-.service-icon-memphis {
-  @apply w-14 h-14 flex items-center justify-center border-4 border-solid rounded-full;
-}
-
-.service-icon-blue {
-  @apply border-blue text-blue;
-}
-
-.service-icon-yellow {
-  @apply border-yellow text-yellow;
-}
-
-.service-icon-coral {
-  @apply border-coral text-coral;
-}
-
-.service-badge-memphis {
-  @apply font-subheading font-bold text-xs px-3 py-1 rounded-full;
-}
-
-.service-badge-blue {
-  @apply bg-blue text-white;
-}
-
-.service-badge-yellow {
-    @apply bg-yellow;
-    color: var(--color-text);
-  }
-
-  .service-badge-coral {
-    @apply bg-coral text-white;
-  }
-
-  .service-title-memphis {
-    @apply font-heading text-xl font-bold mb-2;
-    color: var(--color-text);
-  }
-
-  .service-desc-memphis {
-    @apply font-body mb-4;
-    color: var(--color-gray-600);
-  }
-
-.service-options-memphis {
-    @apply space-y-2 mb-4 pb-4 border-b-2 border-dashed border-gray-200;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .service-options-memphis {
-      @apply border-gray-600;
-    }
-  }
-
-.option-item-memphis {
-  @apply flex justify-between items-center p-3 bg-cream rounded-lg border-2 border-dashed border-gray-200;
-}
-
-.option-time {
-    @apply font-body text-sm;
-    color: var(--color-text);
-  }
-
-  .option-price {
-    @apply font-heading text-lg;
-  }
-
-  .service-includes-memphis {
-    @apply mb-6;
-  }
-
-  .includes-title-memphis {
-    @apply font-subheading font-bold text-sm mb-2 flex items-center gap-2;
-    color: var(--color-text);
-  }
-
-  .includes-list-memphis {
-    @apply list-none p-0 m-0 space-y-1;
-  }
-
-  .includes-list-memphis li {
-    @apply flex items-center gap-2 font-body text-sm;
-    color: var(--color-gray-600);
-  }
-
-.faq-grid-memphis {
-  @apply grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto;
-}
-
-.faq-item-memphis {
-    @apply flex gap-4 p-6 bg-white border-4 border-solid border-text rounded-lg;
-    box-shadow: 6px 6px 0 var(--shadow-color);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .faq-item-memphis {
-      box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.1);
-    }
-  }
-
-.faq-icon-memphis {
-  @apply w-12 h-12 flex items-center justify-center border-4 border-solid rounded-full flex-shrink-0;
-}
-
-.faq-icon-blue {
-  @apply border-blue text-blue;
-}
-
-.faq-icon-yellow {
-  @apply border-yellow text-yellow;
-}
-
-.faq-icon-pink {
-  @apply border-pink text-pink;
-}
-
-.faq-question-memphis {
-    @apply font-heading text-lg mb-2;
-    color: var(--color-text);
-  }
-
-  .faq-answer-memphis {
-    @apply font-body text-sm;
-    color: var(--color-gray-600);
-  }
-
-.cta-deco-memphis {
-  @apply absolute pointer-events-none rounded-full;
-}
-
-.cta-deco-1 {
-  @apply w-40 h-40 rounded-full bg-yellow;
-  top: -20px;
-  left: 10%;
-  opacity: 0.15;
-}
-
-.cta-deco-2 {
-  @apply w-24 h-24 rounded-full bg-pink;
-  bottom: 20%;
-  right: 15%;
-  opacity: 0.1;
-}
-
-.cta-deco-3 {
-  @apply w-16 h-16 rounded-full bg-blue;
-  top: 40%;
-  right: 5%;
-  opacity: 0.12;
-}
-</style>
+    checks.forEach((c) => c.addEventListener('change', updateSimulator));
+    updateSimulator();
+  })();
+</script>

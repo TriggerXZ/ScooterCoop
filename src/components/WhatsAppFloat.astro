@@ -1,0 +1,15 @@
+---
+const phoneNumber = '573001234567';
+const defaultMessage = 'Hola, me gustaría consultar disponibilidad para alquilar un scooter eléctrico en el Malecón.';
+---
+
+<a
+  href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escribir por WhatsApp a ScooterCoop"
+  class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 h-12 px-4 rounded-full bg-navy-900 text-white border border-sky-400/35 shadow-elevated hover:bg-cobalt-600 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+>
+  <i class="bx bxl-whatsapp text-xl text-sky-400"></i>
+  <span class="hidden sm:inline font-display text-sm font-semibold whitespace-nowrap">WhatsApp</span>
+</a>

@@ -1,0 +1,483 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Panel de Operación"
+  description="Consola operativa de ScooterCoop para control de salidas en estación, cronómetros en ruta y gestión de flota en el Gran Malecón."
+  schemaType="website"
+>
+  <section class="bg-navy-900 text-white py-12 lg:py-16 border-b border-navy-800">
+    <div class="editorial-container flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-2">Estación Puerta de Oro · Consola Operativa</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Control de Salidas, Turnos y Flota
+        </h1>
+      </div>
+      <div id="operatorAuthBar" class="hidden flex items-center gap-3">
+        <span id="operatorEmailBadge" class="font-mono text-xs text-slate-300"></span>
+        <button type="button" id="operatorRefreshBtn" class="btn-ghost-light !px-4 !py-2 !text-xs">
+          Actualizar
+        </button>
+        <button type="button" id="operatorLogoutBtn" class="btn-ghost-light !px-4 !py-2 !text-xs">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 lg:py-16 bg-subtle min-h-[65vh]">
+    <div class="editorial-container">
+      <!-- Auth Gate Card -->
+      <div id="operatorLoginGate" class="max-w-lg mx-auto bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 text-center shadow-card">
+        <div class="w-12 h-12 rounded-2xl bg-ice-100 text-cobalt-600 flex items-center justify-center mx-auto mb-5">
+          <i class="bx bx-lock-alt text-2xl"></i>
+        </div>
+        <h2 class="font-display text-2xl font-bold text-navy-900 mb-2">Acceso exclusivo para operadores</h2>
+        <p class="text-sm text-ink-600 leading-relaxed mb-7">
+          Inicia sesión con la cuenta Google autorizada de la estación para consultar datos de reservas, activar cronómetros de salida y gestionar la flota.
+        </p>
+        <button type="button" id="operatorGoogleSignInBtn" class="btn-primary-blue w-full">
+          <i class="bx bxl-google text-lg"></i>
+          <span>Ingresar con Google</span>
+        </button>
+        <p id="operatorAuthStatus" class="hidden mt-4 text-xs text-red-600 leading-relaxed"></p>
+      </div>
+
+      <!-- Unauthorized Account Notice -->
+      <div id="operatorDeniedCard" class="hidden max-w-lg mx-auto bg-white border border-slate-200 rounded-3xl p-8 text-center shadow-card">
+        <p class="font-mono text-xs font-semibold text-red-600 mb-2">Permisos insuficientes</p>
+        <h2 class="font-display text-2xl font-bold text-navy-900 mb-2">Cuenta sin rol de operador</h2>
+        <p class="text-sm text-ink-600 mb-6">
+          La sesión actual (<span id="deniedEmailText" class="font-mono font-semibold text-navy-900"></span>) no está autorizada para visualizar datos de clientes ni modificar la flota.
+        </p>
+        <button type="button" id="operatorDeniedLogoutBtn" class="btn-outline-blue">
+          Cambiar de cuenta
+        </button>
+      </div>
+
+      <!-- Authorized Dashboard -->
+      <div id="operatorDashboard" class="hidden space-y-10">
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-slate-200 rounded-2xl p-5">
+            <p class="text-xs text-ink-500">Pendientes por salir</p>
+            <p id="kpiPending" class="font-mono text-3xl font-bold text-navy-900 tabular-price mt-1">0</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5">
+            <p class="text-xs text-ink-500">En ruta ahora</p>
+            <p id="kpiInRoute" class="font-mono text-3xl font-bold text-cobalt-600 tabular-price mt-1">0</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-5">
+            <p class="text-xs text-ink-500">Turnos finalizados</p>
+            <p id="kpiCompleted" class="font-mono text-3xl font-bold text-navy-900 tabular-price mt-1">0</p>
+          </div>
+          <div class="bg-navy-900 text-white border border-navy-800 rounded-2xl p-5">
+            <p class="text-xs text-slate-300">Flota disponible</p>
+            <p id="kpiFleetReady" class="font-mono text-3xl font-bold text-sky-400 tabular-price mt-1">0 / 12</p>
+          </div>
+        </div>
+
+        <!-- Reservations Control -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-navy-900">Reservas y cronómetros en vivo</h2>
+              <p class="text-xs text-ink-500 mt-0.5">Valida el código QR al recibir al cliente e inicia su tiempo real de recorrido.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <input
+                type="search"
+                id="operatorSearchInput"
+                placeholder="Buscar código SC- o nombre..."
+                class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none w-60"
+              />
+              <div class="inline-flex flex-wrap p-1 bg-slate-100 rounded-xl border border-slate-200" role="tablist">
+                <button type="button" data-status-filter="all" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm">Todas</button>
+                <button type="button" data-status-filter="pending" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900">Pendientes</button>
+                <button type="button" data-status-filter="in_route" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900">En ruta</button>
+                <button type="button" data-status-filter="completed" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900">Finalizadas</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="reservationsEmpty" class="hidden py-12 text-center border border-dashed border-slate-200 rounded-2xl">
+            <p class="font-display text-base font-semibold text-navy-900">No hay reservas que coincidan con el filtro</p>
+            <p class="text-xs text-ink-500 mt-1">Las reservas creadas desde la página pública aparecerán aquí automáticamente al actualizar.</p>
+          </div>
+
+          <div id="reservationsList" class="space-y-4"></div>
+        </div>
+
+        <!-- Fleet Units Management -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-navy-900">Estado de flota en estación</h2>
+              <p class="text-xs text-ink-500 mt-0.5">Control rápido de disponibilidad y mantenimiento de las unidades.</p>
+            </div>
+            <button type="button" id="seedFleetBtn" class="hidden btn-outline-blue !px-4 !py-2 !text-xs">
+              Cargar 12 scooters iniciales
+            </button>
+          </div>
+
+          <div id="fleetUnitsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+  import { auth, googleProvider } from '../lib/firebase';
+  import {
+    listAdminReservations,
+    listFleetUnits,
+    seedInitialFleet,
+    updateFleetUnitState,
+    updateReservationStatus,
+    type FleetUnitRecord,
+    type ReservationRecord,
+    type ReservationStatus,
+  } from '../lib/bookingService';
+
+  const loginGate = document.getElementById('operatorLoginGate');
+  const deniedCard = document.getElementById('operatorDeniedCard');
+  const dashboard = document.getElementById('operatorDashboard');
+  const authBar = document.getElementById('operatorAuthBar');
+  const emailBadge = document.getElementById('operatorEmailBadge');
+  const deniedEmailText = document.getElementById('deniedEmailText');
+  const authStatus = document.getElementById('operatorAuthStatus');
+
+  const signInBtn = document.getElementById('operatorGoogleSignInBtn') as HTMLButtonElement | null;
+  const logoutBtn = document.getElementById('operatorLogoutBtn');
+  const deniedLogoutBtn = document.getElementById('operatorDeniedLogoutBtn');
+  const refreshBtn = document.getElementById('operatorRefreshBtn');
+  const seedFleetBtn = document.getElementById('seedFleetBtn') as HTMLButtonElement | null;
+
+  const searchInput = document.getElementById('operatorSearchInput') as HTMLInputElement | null;
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.op-filter-btn'));
+  const reservationsList = document.getElementById('reservationsList');
+  const reservationsEmpty = document.getElementById('reservationsEmpty');
+  const fleetGrid = document.getElementById('fleetUnitsGrid');
+
+  let currentUser: User | null = null;
+  let allReservations: ReservationRecord[] = [];
+  let fleetUnits: FleetUnitRecord[] = [];
+  let activeFilter: 'all' | ReservationStatus = 'all';
+  let countdownHandle: number | null = null;
+
+  const statusLabel: Record<ReservationStatus, string> = {
+    pending: 'Pendiente',
+    in_route: 'En ruta',
+    completed: 'Finalizada',
+    cancelled: 'Cancelada',
+  };
+
+  const fleetStatusLabel: Record<FleetUnitRecord['status'], string> = {
+    available: 'Disponible',
+    in_use: 'En pista',
+    maintenance: 'Taller',
+  };
+
+  const formatRemaining = (endsAtMs: number): { text: string; urgent: boolean } => {
+    const diffSec = Math.floor((endsAtMs - Date.now()) / 1000);
+    if (diffSec <= 0) return { text: 'Tiempo cumplido', urgent: true };
+    const mins = Math.floor(diffSec / 60);
+    const secs = diffSec % 60;
+    return {
+      text: `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`,
+      urgent: mins < 5,
+    };
+  };
+
+  const updateKpis = () => {
+    const pending = allReservations.filter((r) => r.status === 'pending').length;
+    const inRoute = allReservations.filter((r) => r.status === 'in_route').length;
+    const completed = allReservations.filter((r) => r.status === 'completed').length;
+    const readyUnits = fleetUnits.filter((u) => u.status === 'available').length;
+
+    const kpiPending = document.getElementById('kpiPending');
+    const kpiInRoute = document.getElementById('kpiInRoute');
+    const kpiCompleted = document.getElementById('kpiCompleted');
+    const kpiFleet = document.getElementById('kpiFleetReady');
+
+    if (kpiPending) kpiPending.textContent = String(pending);
+    if (kpiInRoute) kpiInRoute.textContent = String(inRoute);
+    if (kpiCompleted) kpiCompleted.textContent = String(completed);
+    if (kpiFleet) kpiFleet.textContent = `${readyUnits} / ${fleetUnits.length || 12}`;
+  };
+
+  const renderReservations = () => {
+    if (!reservationsList || !reservationsEmpty) return;
+    const q = (searchInput?.value || '').trim().toLowerCase();
+
+    const filtered = allReservations.filter((r) => {
+      const statusOk = activeFilter === 'all' || r.status === activeFilter;
+      const searchOk =
+        !q ||
+        r.code.toLowerCase().includes(q) ||
+        r.customerName.toLowerCase().includes(q) ||
+        r.docNumber.toLowerCase().includes(q);
+      return statusOk && searchOk;
+    });
+
+    reservationsList.innerHTML = '';
+    reservationsEmpty.classList.toggle('hidden', filtered.length > 0);
+
+    filtered.forEach((res) => {
+      const card = document.createElement('article');
+      card.className = 'p-5 sm:p-6 rounded-2xl border border-slate-200 bg-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-5';
+
+      const info = document.createElement('div');
+      info.className = 'space-y-1.5';
+
+      const topLine = document.createElement('div');
+      topLine.className = 'flex flex-wrap items-center gap-3';
+
+      const codeSpan = document.createElement('span');
+      codeSpan.className = 'font-mono text-sm font-bold text-navy-900';
+      codeSpan.textContent = res.code;
+
+      const statusSpan = document.createElement('span');
+      statusSpan.className =
+        res.status === 'in_route'
+          ? 'font-mono text-xs font-bold text-cobalt-600'
+          : res.status === 'completed'
+            ? 'font-mono text-xs font-semibold text-ink-500'
+            : res.status === 'cancelled'
+              ? 'font-mono text-xs font-semibold text-red-600'
+              : 'font-mono text-xs font-semibold text-sky-600';
+      statusSpan.textContent = statusLabel[res.status];
+
+      const dtSpan = document.createElement('span');
+      dtSpan.className = 'font-mono text-xs text-ink-500 tabular-price';
+      dtSpan.textContent = `${res.date} · ${res.time}`;
+
+      topLine.append(codeSpan, statusSpan, dtSpan);
+
+      const title = document.createElement('h3');
+      title.className = 'font-display text-lg font-bold text-navy-900';
+      title.textContent = `${res.customerName} — ${res.planName} (${res.qty} u.)`;
+
+      const sub = document.createElement('p');
+      sub.className = 'text-xs text-ink-600 tabular-price';
+      sub.textContent = `${res.docType} ${res.docNumber} · Tel: ${res.customerPhone} · Cascos: ${res.helmetSizes.join(', ')} · Total: $${res.totalPrice.toLocaleString('es-CO')} COP`;
+
+      info.append(topLine, title, sub);
+
+      if (res.notes) {
+        const noteEl = document.createElement('p');
+        noteEl.className = 'text-xs text-ink-500 italic';
+        noteEl.textContent = `Nota: ${res.notes}`;
+        info.appendChild(noteEl);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'flex flex-wrap items-center gap-3 shrink-0';
+
+      if (res.status === 'in_route' && res.endsAt) {
+        const timerEl = document.createElement('span');
+        timerEl.setAttribute('data-ends-at', String(res.endsAt.toMillis()));
+        const rem = formatRemaining(res.endsAt.toMillis());
+        timerEl.className = rem.urgent
+          ? 'route-timer font-mono text-sm font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl tabular-price'
+          : 'route-timer font-mono text-sm font-bold text-cobalt-600 bg-ice-100 border border-ice-200 px-3 py-2 rounded-xl tabular-price';
+        timerEl.textContent = rem.text;
+        actions.appendChild(timerEl);
+      }
+
+      if (res.status === 'pending') {
+        const startBtn = document.createElement('button');
+        startBtn.type = 'button';
+        startBtn.className = 'btn-primary-blue !px-4 !py-2.5 !text-xs';
+        startBtn.textContent = 'Iniciar turno';
+        startBtn.addEventListener('click', async () => {
+          startBtn.disabled = true;
+          await updateReservationStatus(res, 'in_route');
+          await loadOperatorData();
+        });
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'btn-outline-blue !px-4 !py-2.5 !text-xs';
+        cancelBtn.textContent = 'Cancelar';
+        cancelBtn.addEventListener('click', async () => {
+          cancelBtn.disabled = true;
+          await updateReservationStatus(res, 'cancelled');
+          await loadOperatorData();
+        });
+
+        actions.append(startBtn, cancelBtn);
+      } else if (res.status === 'in_route') {
+        const finishBtn = document.createElement('button');
+        finishBtn.type = 'button';
+        finishBtn.className = 'btn-navy-solid !px-4 !py-2.5 !text-xs';
+        finishBtn.textContent = 'Finalizar retorno';
+        finishBtn.addEventListener('click', async () => {
+          finishBtn.disabled = true;
+          await updateReservationStatus(res, 'completed');
+          await loadOperatorData();
+        });
+        actions.appendChild(finishBtn);
+      }
+
+      card.append(info, actions);
+      reservationsList.appendChild(card);
+    });
+  };
+
+  const renderFleet = () => {
+    if (!fleetGrid || !seedFleetBtn) return;
+    seedFleetBtn.classList.toggle('hidden', fleetUnits.length > 0);
+    fleetGrid.innerHTML = '';
+
+    fleetUnits.forEach((unit) => {
+      const box = document.createElement('div');
+      box.className = 'p-4 rounded-2xl border border-slate-200 bg-subtle flex flex-col justify-between gap-3';
+
+      const head = document.createElement('div');
+      head.className = 'flex items-center justify-between gap-2';
+
+      const code = document.createElement('span');
+      code.className = 'font-mono text-sm font-bold text-navy-900';
+      code.textContent = unit.code;
+
+      const bat = document.createElement('span');
+      bat.className = 'font-mono text-xs font-semibold text-cobalt-600 tabular-price';
+      bat.textContent = `${unit.batteryPct}% bat.`;
+
+      head.append(code, bat);
+
+      const model = document.createElement('p');
+      model.className = 'text-xs text-ink-600';
+      model.textContent = unit.model;
+
+      const controls = document.createElement('div');
+      controls.className = 'flex items-center justify-between gap-2 pt-2 border-t border-slate-200/80';
+
+      const stateText = document.createElement('span');
+      stateText.className =
+        unit.status === 'available'
+          ? 'text-xs font-semibold text-cobalt-600'
+          : unit.status === 'in_use'
+            ? 'text-xs font-semibold text-sky-600'
+            : 'text-xs font-semibold text-red-600';
+      stateText.textContent = fleetStatusLabel[unit.status];
+
+      const cycleBtn = document.createElement('button');
+      cycleBtn.type = 'button';
+      cycleBtn.className = 'text-xs font-display font-semibold text-navy-900 hover:text-cobalt-600 underline';
+      cycleBtn.textContent = 'Cambiar';
+      cycleBtn.addEventListener('click', async () => {
+        const order: FleetUnitRecord['status'][] = ['available', 'in_use', 'maintenance'];
+        const next = order[(order.indexOf(unit.status) + 1) % order.length];
+        cycleBtn.disabled = true;
+        await updateFleetUnitState(unit.id, next, unit.batteryPct);
+        await loadOperatorData();
+      });
+
+      controls.append(stateText, cycleBtn);
+      box.append(head, model, controls);
+      fleetGrid.appendChild(box);
+    });
+  };
+
+  const startLiveCountdownTicker = () => {
+    if (countdownHandle) window.clearInterval(countdownHandle);
+    countdownHandle = window.setInterval(() => {
+      document.querySelectorAll<HTMLElement>('.route-timer').forEach((el) => {
+        const ms = Number(el.getAttribute('data-ends-at') || '0');
+        if (!ms) return;
+        const rem = formatRemaining(ms);
+        el.textContent = rem.text;
+        el.className = rem.urgent
+          ? 'route-timer font-mono text-sm font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl tabular-price'
+          : 'route-timer font-mono text-sm font-bold text-cobalt-600 bg-ice-100 border border-ice-200 px-3 py-2 rounded-xl tabular-price';
+      });
+    }, 1000);
+  };
+
+  const loadOperatorData = async () => {
+    if (!currentUser) return;
+    try {
+      const [resRows, fleetRows] = await Promise.all([
+        listAdminReservations(),
+        listFleetUnits(),
+      ]);
+      allReservations = resRows;
+      fleetUnits = fleetRows;
+      deniedCard?.classList.add('hidden');
+      loginGate?.classList.add('hidden');
+      dashboard?.classList.remove('hidden');
+      authBar?.classList.remove('hidden');
+      if (emailBadge) emailBadge.textContent = currentUser.email || '';
+
+      updateKpis();
+      renderReservations();
+      renderFleet();
+      startLiveCountdownTicker();
+    } catch {
+      dashboard?.classList.add('hidden');
+      loginGate?.classList.add('hidden');
+      deniedCard?.classList.remove('hidden');
+      authBar?.classList.remove('hidden');
+      if (deniedEmailText) deniedEmailText.textContent = currentUser.email || 'sin correo';
+    }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    if (user) {
+      loadOperatorData();
+    } else {
+      if (countdownHandle) window.clearInterval(countdownHandle);
+      dashboard?.classList.add('hidden');
+      deniedCard?.classList.add('hidden');
+      authBar?.classList.add('hidden');
+      loginGate?.classList.remove('hidden');
+    }
+  });
+
+  signInBtn?.addEventListener('click', async () => {
+    authStatus?.classList.add('hidden');
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (error) {
+      if (authStatus) {
+        authStatus.textContent = error instanceof Error ? error.message : 'No fue posible iniciar sesión.';
+        authStatus.classList.remove('hidden');
+      }
+    }
+  });
+
+  logoutBtn?.addEventListener('click', () => signOut(auth));
+  deniedLogoutBtn?.addEventListener('click', () => signOut(auth));
+  refreshBtn?.addEventListener('click', () => loadOperatorData());
+
+  seedFleetBtn?.addEventListener('click', async () => {
+    if (!seedFleetBtn) return;
+    seedFleetBtn.disabled = true;
+    await seedInitialFleet();
+    await loadOperatorData();
+  });
+
+  searchInput?.addEventListener('input', () => renderReservations());
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = (btn.getAttribute('data-status-filter') || 'all') as 'all' | ReservationStatus;
+      activeFilter = f;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.className = active
+          ? 'op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm'
+          : 'op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900';
+      });
+      renderReservations();
+    });
+  });
+</script>

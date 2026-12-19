@@ -1,0 +1,268 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 2 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlotId(id) {
+      return id is string && id.size() == 16 && id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'kaminatrigger@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidPlanId(planId) {
+      return planId in ['30min', '40min', '60min', 'ruta-cultura', 'ruta-atardecer', 'ruta-completa'];
+    }
+
+    function isValidStatus(status) {
+      return status in ['pending', 'in_route', 'completed', 'cancelled'];
+    }
+
+    function isValidHelmetSizes(sizes) {
+      return sizes is list &&
+        sizes.size() >= 1 &&
+        sizes.size() <= 10 &&
+        sizes[0] is string &&
+        sizes[0] in ['S', 'M', 'L'];
+    }
+
+    function isValidReservation(data) {
+      return data.keys().hasAll([
+          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId',
+          'qty', 'unitPrice', 'discountCode', 'discountAmount', 'totalPrice',
+          'customerName', 'customerPhone', 'customerEmail', 'docType', 'docNumber',
+          'helmetSizes', 'adultConfirmed', 'waiverAccepted', 'notes', 'status',
+          'createdAt', 'updatedAt', 'startedAt', 'endsAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId',
+          'qty', 'unitPrice', 'discountCode', 'discountAmount', 'totalPrice',
+          'customerName', 'customerPhone', 'customerEmail', 'docType', 'docNumber',
+          'helmetSizes', 'adultConfirmed', 'waiverAccepted', 'notes', 'status',
+          'createdAt', 'updatedAt', 'startedAt', 'endsAt'
+        ]) &&
+        data.code is string && data.code.size() >= 6 && data.code.size() <= 20 && data.code.matches('^SC-[A-Z0-9]+$') &&
+        isValidPlanId(data.planId) &&
+        data.planName is string && data.planName.size() >= 2 && data.planName.size() <= 80 &&
+        data.durationMinutes is int && data.durationMinutes >= 20 && data.durationMinutes <= 180 &&
+        data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.time is string && data.time.matches('^[0-9]{2}:[0-9]{2}$') &&
+        isValidSlotId(data.slotId) &&
+        data.qty is int && data.qty >= 1 && data.qty <= 10 &&
+        data.unitPrice is int && data.unitPrice >= 20000 && data.unitPrice <= 100000 &&
+        data.discountCode is string && data.discountCode.size() <= 32 &&
+        data.discountAmount is int && data.discountAmount >= 0 && data.discountAmount <= 500000 &&
+        data.totalPrice is int && data.totalPrice >= 0 && data.totalPrice <= 1000000 &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100 &&
+        data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 30 &&
+        data.customerEmail is string && data.customerEmail.size() <= 120 &&
+        data.docType is string && data.docType in ['CC', 'CE', 'Pasaporte', 'TI'] &&
+        data.docNumber is string && data.docNumber.size() >= 4 && data.docNumber.size() <= 30 &&
+        isValidHelmetSizes(data.helmetSizes) &&
+        data.adultConfirmed is bool && data.adultConfirmed == true &&
+        data.waiverAccepted is bool && data.waiverAccepted == true &&
+        data.notes is string && data.notes.size() <= 400 &&
+        isValidStatus(data.status) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (data.startedAt == null || data.startedAt is timestamp) &&
+        (data.endsAt == null || data.endsAt is timestamp);
+    }
+
+    function isValidPublicPass(data) {
+      return data.keys().hasAll([
+          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId',
+          'qty', 'discountLabel', 'totalPrice', 'helmetSizes', 'status',
+          'createdAt', 'updatedAt', 'startedAt', 'endsAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId',
+          'qty', 'discountLabel', 'totalPrice', 'helmetSizes', 'status',
+          'createdAt', 'updatedAt', 'startedAt', 'endsAt'
+        ]) &&
+        data.code is string && data.code.size() >= 6 && data.code.size() <= 20 && data.code.matches('^SC-[A-Z0-9]+$') &&
+        isValidPlanId(data.planId) &&
+        data.planName is string && data.planName.size() >= 2 && data.planName.size() <= 80 &&
+        data.durationMinutes is int && data.durationMinutes >= 20 && data.durationMinutes <= 180 &&
+        data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.time is string && data.time.matches('^[0-9]{2}:[0-9]{2}$') &&
+        isValidSlotId(data.slotId) &&
+        data.qty is int && data.qty >= 1 && data.qty <= 10 &&
+        data.discountLabel is string && data.discountLabel.size() <= 60 &&
+        data.totalPrice is int && data.totalPrice >= 0 && data.totalPrice <= 1000000 &&
+        isValidHelmetSizes(data.helmetSizes) &&
+        isValidStatus(data.status) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (data.startedAt == null || data.startedAt is timestamp) &&
+        (data.endsAt == null || data.endsAt is timestamp);
+    }
+
+    function isValidSlotCapacity(data) {
+      return data.keys().hasAll(['slotDate', 'slotTime', 'bookedUnits', 'maxUnits', 'updatedAt']) &&
+        data.keys().hasOnly(['slotDate', 'slotTime', 'bookedUnits', 'maxUnits', 'updatedAt']) &&
+        data.slotDate is string && data.slotDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.slotTime is string && data.slotTime.matches('^[0-9]{2}:[0-9]{2}$') &&
+        data.bookedUnits is int && data.bookedUnits >= 0 && data.bookedUnits <= 12 &&
+        data.maxUnits is int && data.maxUnits >= 1 && data.maxUnits <= 12 &&
+        data.bookedUnits <= data.maxUnits &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFleetUnit(data) {
+      return data.keys().hasAll(['code', 'model', 'batteryPct', 'status', 'updatedAt']) &&
+        data.keys().hasOnly(['code', 'model', 'batteryPct', 'status', 'updatedAt']) &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 16 &&
+        data.model is string && data.model in ['Urbano Standard', 'Pro Autonomía'] &&
+        data.batteryPct is int && data.batteryPct >= 0 && data.batteryPct <= 100 &&
+        data.status is string && data.status in ['available', 'in_use', 'maintenance'] &&
+        data.updatedAt is timestamp;
+    }
+
+    // Admins registry
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Private reservations with customer PII (Admin read/update/delete; validated atomic create)
+    match /reservations/{reservationId} {
+      allow get: if isValidId(reservationId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(reservationId) &&
+        isValidReservation(incoming()) &&
+        incoming().code == reservationId &&
+        incoming().status == 'pending' &&
+        incoming().startedAt == null &&
+        incoming().endsAt == null &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/publicPasses/$(reservationId)) &&
+        existsAfter(/databases/$(database)/documents/slotCapacities/$(incoming().slotId));
+
+      allow update: if isValidId(reservationId) &&
+        isAdmin() &&
+        isValidReservation(incoming()) &&
+        incoming().code == existing().code &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'startedAt', 'endsAt', 'updatedAt', 'notes']) &&
+        (
+          existing().status != 'completed' && existing().status != 'cancelled' ||
+          incoming().status == existing().status
+        );
+
+      allow delete: if isValidId(reservationId) && isAdmin();
+    }
+
+    // Public digital pass (no PII, exact-ID lookup only)
+    match /publicPasses/{passCode} {
+      allow get: if isValidId(passCode);
+      allow list: if false;
+
+      allow create: if isValidId(passCode) &&
+        isValidPublicPass(incoming()) &&
+        incoming().code == passCode &&
+        incoming().status == 'pending' &&
+        incoming().startedAt == null &&
+        incoming().endsAt == null &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/reservations/$(passCode));
+
+      allow update: if isValidId(passCode) &&
+        isAdmin() &&
+        isValidPublicPass(incoming()) &&
+        incoming().code == existing().code &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'startedAt', 'endsAt', 'updatedAt']);
+
+      allow delete: if isValidId(passCode) && isAdmin();
+    }
+
+    // Slot capacities (no PII, bounded capacity checks)
+    match /slotCapacities/{slotId} {
+      allow get: if isValidSlotId(slotId);
+      allow list: if isAdmin();
+
+      allow create: if isValidSlotId(slotId) &&
+        isValidSlotCapacity(incoming()) &&
+        incoming().maxUnits == 12 &&
+        incoming().bookedUnits >= 1 &&
+        incoming().bookedUnits <= 10 &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidSlotId(slotId) &&
+        isValidSlotCapacity(incoming()) &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['bookedUnits', 'maxUnits', 'updatedAt'])
+          ) ||
+          (
+            incoming().slotDate == existing().slotDate &&
+            incoming().slotTime == existing().slotTime &&
+            incoming().maxUnits == existing().maxUnits &&
+            incoming().bookedUnits > existing().bookedUnits &&
+            incoming().bookedUnits <= existing().bookedUnits + 10 &&
+            incoming().bookedUnits <= existing().maxUnits &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['bookedUnits', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidSlotId(slotId) && isAdmin();
+    }
+
+    // Fleet inventory & battery status (no PII)
+    match /fleetUnits/{unitId} {
+      allow get: if isValidId(unitId);
+      allow list: if isAdmin();
+
+      allow create: if isValidId(unitId) &&
+        isAdmin() &&
+        isValidFleetUnit(incoming()) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(unitId) &&
+        isAdmin() &&
+        isValidFleetUnit(incoming()) &&
+        incoming().code == existing().code &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['batteryPct', 'status', 'model', 'updatedAt']);
+
+      allow delete: if isValidId(unitId) && isAdmin();
+    }
+  }
+}

@@ -1,300 +1,717 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import HeroSection from "../components/HeroSection.astro";
-import MemphisCard from "../components/MemphisCard.astro";
-import MemphisButton from "../components/MemphisButton.astro";
-import ReviewsSection from "../components/ReviewsSection.astro";
+import Layout from '../layouts/Layout.astro';
+import ActionButton from '../components/ActionButton.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import MaleconInteractiveMap from '../components/MaleconInteractiveMap.astro';
+import { MEDIA, RENTAL_PLANS, GUIDED_ROUTES } from '../data/catalog';
 ---
 
-<Layout title="Inicio" description="Alquiler de scooters eléctricos en el Malecón de Barranquilla - ScooterCoop">
-  <!-- Hero Section -->
-  <HeroSection />
+<Layout
+  title="Inicio"
+  description="Alquiler de scooters eléctricos y rutas guiadas en el Gran Malecón del Río, Barranquilla. Reserva en línea con ScooterCoop."
+  schemaType="website"
+>
+  <!-- Hero Split Section -->
+  <section class="relative bg-canvas pt-10 pb-14 lg:pt-14 lg:pb-20 overflow-hidden">
+    <div class="editorial-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <!-- Left Proposition -->
+        <div class="lg:col-span-6 flex flex-col justify-center py-2 lg:py-6">
+          <p class="eyebrow-label mb-4" data-reveal>Gran Malecón del Río · Barranquilla</p>
+          <h1
+            class="font-display font-extrabold text-ink-900 tracking-tight leading-[1.08] mb-6"
+            style="font-size: clamp(2.25rem, 4.2vw, 3.75rem);"
+          >
+            <span class="ae-word-mask"><span class="ae-word-inner" style="transition-delay: 0ms">Recorre</span></span>{' '}
+            <span class="ae-word-mask"><span class="ae-word-inner" style="transition-delay: 75ms">el Malecón</span></span>{' '}
+            <span class="ae-word-mask"><span class="ae-word-inner" style="transition-delay: 150ms">en <span class="text-cobalt-600">movilidad</span></span></span>{' '}
+            <span class="ae-word-mask relative pb-2">
+              <span class="ae-word-inner text-cobalt-600" style="transition-delay: 225ms">eléctrica</span>
+              <svg
+                data-reveal
+                viewBox="0 0 240 16"
+                fill="none"
+                aria-hidden="true"
+                class="hidden sm:block absolute left-0 bottom-0 w-full h-3.5 pointer-events-none"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M3 12 C 62 3, 152 2, 237 9"
+                  stroke="#0EA5E9"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  class="ae-svg-draw ae-svg-draw-delay"
+                  style="--dash-len: 260;"
+                />
+              </svg>
+            </span>
+          </h1>
+          <p class="section-copy max-w-xl mb-8" data-reveal style="transition-delay: 260ms">
+            Alquila un scooter eléctrico de última generación o súmate a una ruta guiada frente al río Magdalena. Velocidad controlada a 15 km/h, casco incluido e inducción en minutos.
+          </p>
 
-  <!-- Features Section -->
-  <section class="py-24 bg-cream relative overflow-hidden">
-    <!-- Decorative elements -->
-    <div class="section-deco section-deco-1"></div>
-    <div class="section-deco section-deco-2"></div>
+          <div class="flex flex-wrap items-center gap-4" data-reveal style="transition-delay: 340ms">
+            <ActionButton href="/reservas" variant="primary" size="lg">
+              Reservar Recorrido
+            </ActionButton>
+            <ActionButton href="/experiencias" variant="outline" size="lg">
+              Explorar Rutas
+            </ActionButton>
+          </div>
+        </div>
 
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-16">
-        <h2 class="section-title" data-aos="fade-up">¿POR QUÉ ELEGIRNOS?</h2>
-        <p class="section-subtitle mt-4" data-aos="fade-up" data-aos-delay="100">La mejor experiencia del Malecón en scooter eléctrico</p>
+        <!-- Right 3D Kinetic Visual Showcase -->
+        <div class="lg:col-span-6 flex" data-reveal="scale" style="transition-delay: 140ms">
+          <div
+            data-tilt="5"
+            class="ae-card-glow relative w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[450px] rounded-3xl overflow-hidden border border-slate-200 shadow-elevated media-fallback group"
+          >
+            <div data-parallax="0.05" class="w-full h-full">
+              <img
+                src={MEDIA.heroMalecon}
+                alt="Scooter eléctrico azul marino ScooterCoop estacionado en el Gran Malecón frente al río"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover scale-[1.04] transition-transform duration-700 ease-editorial group-hover:scale-[1.08]"
+              />
+            </div>
+
+            <!-- Canvas 2D River Breeze & Kinetic Speed Streaks -->
+            <canvas
+              id="heroMotionCanvas"
+              class="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen opacity-80"
+              aria-hidden="true"
+            ></canvas>
+
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/15 to-navy-950/20 pointer-events-none"></div>
+
+            <!-- Animated SVG Telemetry HUD Ring (Top Right) -->
+            <div class="hidden sm:flex absolute top-5 right-5 items-center gap-3 rounded-2xl bg-navy-950/75 backdrop-blur-md border border-white/15 px-3.5 py-2.5 text-white pointer-events-none">
+              <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" aria-hidden="true">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-dasharray="4 6" class="ae-hud-spin" />
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(14,165,233,0.22)" stroke-width="5" />
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" class="ae-hud-ring" />
+                </svg>
+                <span class="absolute font-mono text-[11px] font-bold text-sky-300 tabular-price">15</span>
+              </div>
+              <div class="leading-tight">
+                <p class="font-mono text-[10px] tracking-wider text-sky-400">TELEMETRÍA</p>
+                <p class="font-mono text-xs font-semibold text-white tabular-price">15 km/h · 75 km</p>
+              </div>
+            </div>
+
+            <div class="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-white">
+              <div>
+                <p class="text-xs font-medium text-sky-400">Sector Puerta de Oro · Vía 40</p>
+                <p class="font-display text-lg font-bold">Salida inmediata todos los días</p>
+              </div>
+              <span class="font-mono text-sm font-semibold tabular-price bg-navy-950/80 backdrop-blur-sm border border-white/20 px-3.5 py-2 rounded-xl shadow-lg">
+                Desde $25.000 COP
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <MemphisCard variant="blue" class="feature-card-memphis" data-aos="fade-up" data-aos-delay="100">
-          <div class="icon-box-memphis icon-box-blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      <!-- Full-Width 4-Column Count-Up KPI Strip with Animated Vector Micro-Widgets -->
+      <div
+        class="mt-10 lg:mt-14 bg-subtle border border-slate-200 rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 overflow-hidden"
+        data-reveal="kinetic"
+        style="transition-delay: 220ms"
+      >
+        <div class="p-5 sm:p-6 group hover:bg-white transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-navy-900 tabular-price" data-countup="15" data-suffix=" km/h">15 km/h</p>
+            <svg class="w-7 h-7 text-cobalt-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4.6 17A8.5 8.5 0 1 1 19.4 17" stroke-linecap="round" stroke-opacity="0.28" />
+              <path d="M4.6 17A8.5 8.5 0 0 1 18.2 9.2" stroke-linecap="round" class="ae-svg-draw" style="--dash-len: 36;" />
+              <g class="ae-needle-sweep">
+                <path d="M12 13L15.5 7.5" stroke-linecap="round" />
+              </g>
+              <circle cx="12" cy="13" r="1.4" fill="currentColor" stroke="none" />
             </svg>
           </div>
-          <h3 class="feature-title-memphis">VELOCIDAD CONTROLADA</h3>
-          <p class="feature-desc-memphis">Hasta 25 km/h de adrenalina segura por el Malecón. Ideales para familias y principiantes.</p>
-          <div class="feature-stat-memphis">
-            <span class="text-blue text-3xl font-bold">25</span>
-            <span class="text-gray-500 ml-2">km/h</span>
-          </div>
-        </MemphisCard>
+          <p class="text-sm text-ink-600 mt-1">Velocidad máxima fija</p>
+        </div>
 
-        <MemphisCard variant="yellow" class="feature-card-memphis" data-aos="fade-up" data-aos-delay="200">
-          <div class="icon-box-memphis icon-box-yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="2" y="7" width="18" height="10" rx="2"/>
-              <path d="M22 11v2"/>
+        <div class="p-5 sm:p-6 group hover:bg-white transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-cobalt-600 tabular-price" data-countup="75" data-suffix=" km">75 km</p>
+            <svg class="w-7 h-7 text-cobalt-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="7" width="17" height="10" rx="2.5" stroke-opacity="0.45" />
+              <path d="M21 10.5v3" stroke-linecap="round" stroke-width="2" />
+              <rect x="4.5" y="9.5" width="2.2" height="5" rx="0.6" fill="currentColor" stroke="none" class="ae-bat-bar ae-bat-bar-1" />
+              <rect x="7.8" y="9.5" width="2.2" height="5" rx="0.6" fill="currentColor" stroke="none" class="ae-bat-bar ae-bat-bar-2" />
+              <rect x="11.1" y="9.5" width="2.2" height="5" rx="0.6" fill="currentColor" stroke="none" class="ae-bat-bar ae-bat-bar-3" />
+              <rect x="14.4" y="9.5" width="2.2" height="5" rx="0.6" fill="#0EA5E9" stroke="none" class="ae-bat-bar ae-bat-bar-4" />
             </svg>
           </div>
-          <h3 class="feature-title-memphis">AUTONOMÍA TOTAL</h3>
-          <p class="feature-desc-memphis">Baterías de larga duración para toda tu aventura sin preocuparte por la carga.</p>
-          <div class="feature-stat-memphis">
-            <span class="text-yellow text-3xl font-bold">40</span>
-            <span class="text-gray-500 ml-2">km</span>
-          </div>
-        </MemphisCard>
+          <p class="text-sm text-ink-600 mt-1">Autonomía real por carga</p>
+        </div>
 
-        <MemphisCard variant="pink" class="feature-card-memphis" data-aos="fade-up" data-aos-delay="300">
-          <div class="icon-box-memphis icon-box-pink">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <div class="p-5 sm:p-6 group hover:bg-white transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-navy-900 tabular-price" data-countup="1240" data-group="true" data-suffix="+">1,240+</p>
+            <svg class="w-7 h-7 text-sky-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 17l5.5-5.5 3.5 3.5 8-8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.2" />
+              <path d="M3 17l5.5-5.5 3.5 3.5 8-8" stroke-linecap="round" stroke-linejoin="round" class="ae-svg-draw ae-svg-draw-delay" style="--dash-len: 34;" />
+              <circle cx="20" cy="7" r="2" fill="#1D4ED8" stroke="none" />
             </svg>
           </div>
-          <h3 class="feature-title-memphis">SEGURIDAD ACTIVA</h3>
-          <p class="feature-desc-memphis">Casco incluido y asesoría gratuita antes de cada recorrido. Seguro disponible.</p>
-          <div class="feature-stat-memphis">
-            <span class="text-pink text-3xl font-bold">100</span>
-            <span class="text-gray-500 ml-2">%</span>
+          <p class="text-sm text-ink-600 mt-1">Rutas completadas en el río</p>
+        </div>
+
+        <div class="p-5 sm:p-6 group hover:bg-white transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-sky-600 tabular-price" data-countup="100" data-suffix="%">100%</p>
+            <svg class="w-7 h-7 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M12 3l7 4v5c0 4.5-3 8.4-7 9.5-4-1.1-7-5-7-9.5V7l7-4z" stroke-linejoin="round" stroke-opacity="0.35" />
+              <path d="M12 3l7 4v5c0 4.5-3 8.4-7 9.5-4-1.1-7-5-7-9.5V7l7-4z" stroke-linejoin="round" class="ae-svg-draw" style="--dash-len: 64;" />
+              <path d="m8.8 12.2 2.2 2.2 4.3-4.4" stroke-linecap="round" stroke-linejoin="round" class="ae-svg-draw ae-svg-draw-delay" style="--dash-len: 16;" />
+            </svg>
           </div>
-        </MemphisCard>
+          <p class="text-sm text-ink-600 mt-1">Casco e inducción incluidos</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Pricing Preview -->
-  <section class="py-24 bg-cream">
-    <div class="container mx-auto px-4">
-      <div class="text-center mb-16">
-        <h2 class="section-title" data-aos="fade-up">PLANES Y TARIFAS</h2>
-        <p class="section-subtitle mt-4" data-aos="fade-up" data-aos-delay="100">Elige el plan perfecto para tu experiencia</p>
+  <!-- Asymmetric Bento Grid: Mechanism & Capabilities -->
+  <section class="py-20 lg:py-24 bg-subtle border-y border-slate-200/80">
+    <div class="editorial-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal>
+        <div class="max-w-2xl">
+          <p class="eyebrow-label mb-3">Ingeniería y respaldo</p>
+          <h2 class="section-heading">Diseñado para rodar con seguridad desde el primer minuto</h2>
+        </div>
+        <a href="/servicios" class="font-display font-semibold text-sm text-cobalt-600 hover:text-navy-900 inline-flex items-center gap-1.5 whitespace-nowrap group">
+          <span>Ver todos los servicios</span>
+          <i class="bx bx-right-arrow-alt text-lg transition-transform duration-200 group-hover:translate-x-1"></i>
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        <MemphisCard variant="blue" class="price-card-memphis" data-aos="fade-up" data-aos-delay="100">
-          <div class="price-header-memphis">
-            <h3 class="text-xl font-bold text-text">30 MIN</h3>
-            <span class="price-badge price-badge-blue">BÁSICO</span>
-          </div>
-          <div class="price-amount-memphis">
-            <span class="text-blue text-4xl font-bold">$25.000</span>
-            <span class="text-gray-500 text-sm ml-2">COP</span>
-          </div>
-          <ul class="price-features-memphis">
-            <li><i class="bx bx-check text-blue"></i> Casco incluido</li>
-            <li><i class="bx bx-check text-blue"></i> Asesoría inicial</li>
-            <li><i class="bx bx-check text-blue"></i> Guía turístico digital</li>
-            <li><i class="bx bx-check text-blue"></i> Mapa de rutas</li>
-          </ul>
-          <MemphisButton href="/contacto" variant="outline" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Bento 1 (Large Light Card) -->
+        <div class="lg:col-span-7" data-reveal="curtain">
+          <article data-tilt="4" class="surface-card ae-card-glow h-full overflow-hidden grid grid-cols-1 md:grid-cols-12 group">
+            <div class="md:col-span-6 p-7 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-mono font-semibold text-cobalt-600 mb-3">01. Flota de precisión</p>
+                <h3 class="font-display text-2xl font-bold text-navy-900 mb-3">Control digital intuitivo</h3>
+                <p class="text-sm sm:text-base text-ink-600 leading-relaxed mb-5">
+                  Cada unidad cuenta con tablero LED de velocidad y batería, aceleración progresiva suave y doble sistema de frenado revisado antes de cada salida.
+                </p>
 
-        <MemphisCard variant="yellow" class="price-card-memphis featured" data-aos="fade-up" data-aos-delay="200">
-          <div class="popular-badge">MÁS POPULAR</div>
-          <div class="price-header-memphis">
-            <h3 class="text-xl font-bold text-text">40 MIN</h3>
-            <span class="price-badge price-badge-yellow">ESTÁNDAR</span>
-          </div>
-          <div class="price-amount-memphis">
-            <span class="text-yellow text-4xl font-bold">$30.000</span>
-            <span class="text-gray-500 text-sm ml-2">COP</span>
-          </div>
-          <ul class="price-features-memphis">
-            <li><i class="bx bx-check text-yellow"></i> Casco incluido</li>
-            <li><i class="bx bx-check text-yellow"></i> Asesoría inicial</li>
-            <li><i class="bx bx-check text-yellow"></i> Guía turístico digital</li>
-            <li><i class="bx bx-check text-yellow"></i> Acompañamiento</li>
-            <li><i class="bx bx-check text-yellow"></i> Fotos del recorrido</li>
-          </ul>
-          <MemphisButton href="/contacto" variant="primary" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
+                <!-- Animated Self-Drawing Technical Scooter Wireframe SVG -->
+                <div class="rounded-xl bg-subtle border border-slate-200/80 px-4 py-2.5" aria-hidden="true">
+                  <svg viewBox="0 0 220 62" class="w-full h-14 overflow-visible">
+                    <!-- Speed airflow streaks -->
+                    <path d="M6 22h28M12 32h22" stroke="#0EA5E9" stroke-width="1.6" stroke-linecap="round" class="ae-dash-flow" />
+                    <!-- Self-drawing deck & steering stem -->
+                    <path
+                      d="M64 46 H136 L156 12 H166"
+                      fill="none"
+                      stroke="#0B1F3A"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="ae-svg-draw"
+                      style="--dash-len: 150;"
+                    />
+                    <!-- Glowing battery core bar inside deck -->
+                    <rect x="76" y="42.5" width="48" height="3.5" rx="1.75" fill="#1D4ED8" class="ae-bat-bar" />
+                    <!-- Front fork -->
+                    <path d="M144 33 L152 46" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Rear wheel with rotating spokes -->
+                    <g transform="translate(64, 46)">
+                      <circle r="10.5" fill="none" stroke="#0B1F3A" stroke-width="2.4" />
+                      <g class="ae-wheel-spin">
+                        <line x1="-6" y1="0" x2="6" y2="0" stroke="#0EA5E9" stroke-width="1.5" />
+                        <line x1="0" y1="-6" x2="0" y2="6" stroke="#0EA5E9" stroke-width="1.5" />
+                      </g>
+                    </g>
+                    <!-- Front wheel with rotating spokes -->
+                    <g transform="translate(154, 46)">
+                      <circle r="10.5" fill="none" stroke="#0B1F3A" stroke-width="2.4" />
+                      <g class="ae-wheel-spin">
+                        <line x1="-6" y1="0" x2="6" y2="0" stroke="#0EA5E9" stroke-width="1.5" />
+                        <line x1="0" y1="-6" x2="0" y2="6" stroke="#0EA5E9" stroke-width="1.5" />
+                      </g>
+                    </g>
+                    <text x="176" y="25" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">75 KM</text>
+                    <text x="176" y="36" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="7.5">15 KM/H</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="pt-5 mt-5 border-t border-slate-100 flex items-center gap-4 text-xs text-ink-500">
+                <span>Sin licencia</span>
+                <span aria-hidden="true">·</span>
+                <span>Inducción de 5 min</span>
+              </div>
+            </div>
+            <div class="md:col-span-6 min-h-[240px] media-fallback overflow-hidden">
+              <img
+                src={MEDIA.fleetDetail}
+                alt="Manillar y pantalla digital LED de scooter eléctrico ScooterCoop"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+              />
+            </div>
+          </article>
+        </div>
 
-        <MemphisCard variant="pink" class="price-card-memphis" data-aos="fade-up" data-aos-delay="300">
-          <div class="price-header-memphis">
-            <h3 class="text-xl font-bold text-text">1 HORA</h3>
-            <span class="price-badge price-badge-pink">PREMIUM</span>
-          </div>
-          <div class="price-amount-memphis">
-            <span class="text-pink text-4xl font-bold">$40.000</span>
-            <span class="text-gray-500 text-sm ml-2">COP</span>
-          </div>
-          <ul class="price-features-memphis">
-            <li><i class="bx bx-check text-pink"></i> Casco incluido</li>
-            <li><i class="bx bx-check text-pink"></i> Asesoría inicial</li>
-            <li><i class="bx bx-check text-pink"></i> Guía turístico digital</li>
-            <li><i class="bx bx-check text-pink"></i> Acompañamiento</li>
-            <li><i class="bx bx-check text-pink"></i> Fotos y video del tour</li>
-            <li><i class="bx bx-check text-pink"></i> Descuento siguiente visita</li>
-          </ul>
-          <MemphisButton href="/contacto" variant="outline" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
+        <!-- Bento 2 (Marine Navy Feature Card) -->
+        <div class="lg:col-span-5" data-reveal="kinetic" style="transition-delay: 110ms">
+          <article data-tilt="5" class="ae-card-glow h-full rounded-2xl bg-navy-900 text-white border border-navy-800 overflow-hidden flex flex-col justify-between shadow-elevated group">
+            <div class="p-7 sm:p-8">
+              <p class="text-xs font-mono font-semibold text-sky-400 mb-3">02. Seguridad activa</p>
+              <h3 class="font-display text-2xl font-bold text-white mb-3">Rodada tranquila a 15 km/h</h3>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Limitación fija de 15 km/h en todo el corredor, casco higienizado y baterías de 75 km verificadas antes de cada salida.
+              </p>
+            </div>
+            <div class="h-48 media-fallback overflow-hidden border-t border-white/10">
+              <img
+                src={MEDIA.safetyKit}
+                alt="Casco azul marino y equipamiento de seguridad ScooterCoop"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+              />
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento 3 (Animated SVG Flow Spline Card) -->
+        <div class="lg:col-span-5" data-reveal="kinetic" style="transition-delay: 150ms">
+          <article data-tilt="4" class="surface-card ae-card-glow h-full p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-mono font-semibold text-cobalt-600 mb-3">03. Movilidad limpia</p>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-navy-900 mb-3">Cero emisiones, cero ruido</h3>
+              <p class="text-sm sm:text-base text-ink-600 leading-relaxed mb-5">
+                Disfruta la brisa del Magdalena sin humo ni motores ruidosos. Nuestros recorridos han evitado más de 12.5 toneladas de CO2 frente al transporte convencional.
+              </p>
+            </div>
+
+            <div>
+              <!-- Animated SVG Energy Waveform -->
+              <div class="rounded-xl bg-subtle border border-slate-200/80 px-3 py-2.5 mb-5" aria-hidden="true">
+                <svg viewBox="0 0 280 42" class="w-full h-9 overflow-visible">
+                  <path
+                    d="M 4 30 C 44 8, 76 34, 120 18 C 164 4, 200 32, 276 10"
+                    fill="none"
+                    stroke="#CBD5E1"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 4 30 C 44 8, 76 34, 120 18 C 164 4, 200 32, 276 10"
+                    fill="none"
+                    stroke="#0EA5E9"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    class="ae-dash-flow"
+                  />
+                  <circle cx="276" cy="10" r="4" fill="#1D4ED8" />
+                </svg>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-baseline justify-between">
+                <span class="font-mono text-2xl font-bold text-cobalt-600 tabular-price">0 g/km</span>
+                <span class="text-xs text-ink-500">Emisiones directas</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bento 4 (Wide Route Preview Card) -->
+        <div class="lg:col-span-7" data-reveal="curtain" style="transition-delay: 200ms">
+          <article data-tilt="4" class="surface-card ae-card-glow h-full overflow-hidden grid grid-cols-1 md:grid-cols-12 group">
+            <div class="md:col-span-5 min-h-[220px] media-fallback overflow-hidden">
+              <img
+                src={MEDIA.guidedTourSunset}
+                alt="Visitantes recorriendo el Malecón al atardecer en scooters eléctricos"
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+              />
+            </div>
+            <div class="md:col-span-7 p-7 sm:p-8 flex flex-col justify-between">
+              <div>
+                <p class="text-xs font-mono font-semibold text-cobalt-600 mb-3">04. Rutas con guía local</p>
+                <h3 class="font-display text-2xl font-bold text-navy-900 mb-3">De Puerta de Oro a la Aleta del Tiburón</h3>
+                <p class="text-sm sm:text-base text-ink-600 leading-relaxed">
+                  Elige rodar por tu cuenta o recorrer los monumentos más emblemáticos con paradas fotográficas al atardecer.
+                </p>
+              </div>
+              <div class="pt-5 mt-5">
+                <a href="/experiencias" class="font-display font-semibold text-sm text-cobalt-600 hover:text-navy-900 inline-flex items-center gap-1.5 group/link">
+                  <span>Conocer las 3 rutas guiadas</span>
+                  <i class="bx bx-right-arrow-alt text-lg transition-transform duration-200 group-hover/link:translate-x-1"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials -->
+  <!-- Interactive Plans & Routes Preview -->
+  <section class="py-20 lg:py-24 bg-canvas">
+    <div class="editorial-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal>
+        <div class="max-w-2xl">
+          <p class="eyebrow-label mb-3">Tarifas claras</p>
+          <h2 class="section-heading">Elige tu modalidad de recorrido</h2>
+        </div>
+
+        <!-- Interactive Segmented Filter -->
+        <div class="inline-flex p-1.5 bg-slate-100 rounded-xl border border-slate-200 self-start" role="tablist" aria-label="Modalidades de alquiler">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-home-tab="rental"
+            class="home-tab-btn px-4 py-2 rounded-lg text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap"
+          >
+            Alquiler por Tiempo
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-home-tab="routes"
+            class="home-tab-btn px-4 py-2 rounded-lg text-sm font-display font-semibold text-ink-600 hover:text-navy-900 transition-all whitespace-nowrap"
+          >
+            Rutas Guiadas
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Panel 1: Rental Plans -->
+      <div id="homePanelRental" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {RENTAL_PLANS.map((plan, idx) => (
+          <div data-reveal="kinetic" style={`transition-delay: ${idx * 85}ms`}>
+            <article
+              data-tilt="4"
+              class:list={[
+                'ae-card-glow h-full rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ease-editorial',
+                plan.featured
+                  ? 'bg-navy-900 text-white border border-navy-800 shadow-elevated'
+                  : 'surface-card',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <span class:list={['text-xs font-mono font-semibold', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}>
+                    {plan.tier}
+                  </span>
+                  {plan.featured && (
+                    <span class="text-xs font-medium text-sky-400">Más elegido</span>
+                  )}
+                </div>
+
+                <h3 class:list={['font-display text-2xl font-bold mb-2', plan.featured ? 'text-white' : 'text-navy-900']}>
+                  {plan.name}
+                </h3>
+                <p class:list={['text-sm leading-relaxed mb-6', plan.featured ? 'text-slate-300' : 'text-ink-600']}>
+                  {plan.summary}
+                </p>
+
+                <div class:list={['pb-6 mb-6 border-b', plan.featured ? 'border-white/15' : 'border-slate-100']}>
+                  <span class:list={['font-display text-4xl font-extrabold tabular-price', plan.featured ? 'text-white' : 'text-navy-900']}>
+                    ${plan.price.toLocaleString('es-CO')}
+                  </span>
+                  <span class:list={['text-sm ml-1.5', plan.featured ? 'text-slate-400' : 'text-ink-500']}>COP</span>
+                </div>
+
+                <ul class="space-y-3 mb-8">
+                  {plan.features.map((feat) => (
+                    <li class:list={['flex items-start gap-2.5 text-sm', plan.featured ? 'text-slate-200' : 'text-ink-600']}>
+                      <i class:list={['bx bx-check text-lg shrink-0 mt-0.5', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}></i>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <ActionButton
+                href={`/reservas?plan=${plan.id}`}
+                variant={plan.featured ? 'sky' : 'outline'}
+                class="w-full"
+              >
+                Reservar {plan.duration}
+              </ActionButton>
+            </article>
+          </div>
+        ))}
+      </div>
+
+      <!-- Tab Panel 2: Guided Routes -->
+      <div id="homePanelRoutes" class="hidden grid-cols-1 md:grid-cols-3 gap-6">
+        {GUIDED_ROUTES.map((route) => (
+          <article data-tilt="4" class="surface-card ae-card-glow overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="h-48 media-fallback overflow-hidden">
+                <img
+                  src={route.image}
+                  alt={route.alt}
+                  referrerPolicy="no-referrer"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                />
+              </div>
+              <div class="p-7">
+                <p class="text-xs font-mono font-semibold text-cobalt-600 mb-2">{route.kicker}</p>
+                <h3 class="font-display text-xl font-bold text-navy-900 mb-2">{route.title}</h3>
+                <p class="text-sm text-ink-600 leading-relaxed mb-5">{route.description}</p>
+                <div class="pt-4 border-t border-slate-100 flex items-baseline justify-between">
+                  <span class="font-display text-2xl font-extrabold text-navy-900 tabular-price">
+                    ${route.price.toLocaleString('es-CO')}
+                  </span>
+                  <span class="text-xs text-ink-500">COP / persona</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-7 pb-7">
+              <ActionButton href={`/reservas?plan=${route.formValue}`} variant="primary" class="w-full">
+                Reservar Ruta
+              </ActionButton>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Malecón Corridor Map -->
+  <MaleconInteractiveMap compact />
+
+  <!-- Verified Social Proof -->
   <ReviewsSection />
 
-  <!-- CTA Section -->
-  <section class="py-24 relative overflow-hidden bg-cream">
-    <div class="cta-deco cta-deco-1"></div>
-    <div class="cta-deco cta-deco-2"></div>
-    <div class="cta-deco cta-deco-3"></div>
+  <!-- Deep Marine Navy Final Conversion Section -->
+  <section class="relative py-24 bg-navy-950 text-white overflow-hidden">
+    <div data-parallax="0.06" class="absolute inset-0">
+      <img
+        src={MEDIA.maleconAerial}
+        alt=""
+        aria-hidden="true"
+        class="w-full h-full object-cover opacity-25 scale-110"
+      />
+    </div>
+    <canvas
+      id="ctaMotionCanvas"
+      class="absolute inset-0 w-full h-full pointer-events-none opacity-80"
+      aria-hidden="true"
+    ></canvas>
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-950/80"></div>
 
-    <div class="container mx-auto px-4 text-center relative z-10">
-      <h2 class="section-title text-4xl md:text-5xl" data-aos="fade-up">¿LISTO PARA LA AVENTURA?</h2>
-      <p class="section-subtitle mt-4" data-aos="fade-up" data-aos-delay="100">Reserva ahora y vive la experiencia única del Malecón</p>
-      <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="200">
-        <MemphisButton href="/contacto" variant="primary" size="lg">RESERVAR AHORA</MemphisButton>
-        <MemphisButton href="/experiencias" variant="secondary" size="lg">VER EXPERIENCIAS</MemphisButton>
+    <div class="editorial-container relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10" data-reveal="curtain">
+      <div class="max-w-2xl">
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-3">Estación Puerta de Oro · Abierto hoy</p>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+          Reserva tu turno y disfruta el Malecón sin esperas
+        </h2>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+          Aparta tus scooters individuales o coordina una rodada grupal con nuestro equipo en menos de un minuto.
+        </p>
       </div>
+      <div class="flex flex-wrap gap-4 shrink-0">
+        <ActionButton href="/reservas" variant="sky" size="lg">
+          Configurar Reserva
+        </ActionButton>
+        <ActionButton href="/contacto" variant="ghost" size="lg">
+          Cotizar Grupo
+        </ActionButton>
+      </div>
+    </div>
+
+    <!-- Seamless Flowing Magdalena River SVG Waves -->
+    <div class="absolute inset-x-0 bottom-0 h-16 overflow-hidden pointer-events-none opacity-40" aria-hidden="true">
+      <svg viewBox="0 0 1200 64" preserveAspectRatio="none" class="w-[200%] h-full ae-wave-shift">
+        <path
+          d="M0 36 Q 150 8, 300 36 T 600 36 T 900 36 T 1200 36 L 1200 64 L 0 64 Z"
+          fill="rgba(14, 165, 233, 0.22)"
+        />
+      </svg>
+      <svg viewBox="0 0 1200 64" preserveAspectRatio="none" class="absolute inset-0 w-[200%] h-full ae-wave-shift-slow">
+        <path
+          d="M0 44 Q 150 20, 300 44 T 600 44 T 900 44 T 1200 44"
+          fill="none"
+          stroke="rgba(56, 189, 248, 0.45)"
+          stroke-width="2"
+        />
+      </svg>
     </div>
   </section>
 </Layout>
 
-<style is:global>
-.section-deco {
-  @apply absolute pointer-events-none rounded-full;
-}
+<script is:inline>
+  (() => {
+    const tabs = document.querySelectorAll('[data-home-tab]');
+    const panelRental = document.getElementById('homePanelRental');
+    const panelRoutes = document.getElementById('homePanelRoutes');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-.section-deco-1 {
-  @apply w-32 h-32 rounded-full bg-yellow;
-  top: 2rem;
-  left: 5%;
-  opacity: 0.15;
-}
+    const animatePanelCards = (panel) => {
+      if (reducedMotion || !panel) return;
+      const cards = Array.from(panel.children);
+      cards.forEach((card, i) => {
+        card.animate(
+          [
+            { opacity: 0, transform: 'translate3d(0, 22px, 0) scale(0.97)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+          ],
+          {
+            duration: 520,
+            delay: i * 65,
+            easing: 'cubic-bezier(0.19, 1, 0.22, 1)',
+            fill: 'both',
+          }
+        );
+      });
+    };
 
-.section-deco-2 {
-  @apply w-20 h-20 rounded-full bg-pink;
-  bottom: 3rem;
-  right: 8%;
-  opacity: 0.1;
-}
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-home-tab');
+        tabs.forEach((t) => {
+          const isCurrent = t === tab;
+          t.setAttribute('aria-selected', String(isCurrent));
+          if (isCurrent) {
+            t.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
+            t.classList.remove('text-ink-600');
+          } else {
+            t.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
+            t.classList.add('text-ink-600');
+          }
+        });
 
-.feature-card-memphis {
-  @apply text-center;
-}
+        if (target === 'routes') {
+          panelRental?.classList.add('hidden');
+          panelRental?.classList.remove('grid');
+          panelRoutes?.classList.remove('hidden');
+          panelRoutes?.classList.add('grid');
+          animatePanelCards(panelRoutes);
+        } else {
+          panelRoutes?.classList.add('hidden');
+          panelRoutes?.classList.remove('grid');
+          panelRental?.classList.remove('hidden');
+          panelRental?.classList.add('grid');
+          animatePanelCards(panelRental);
+        }
+      });
+    });
 
-.icon-box-memphis {
-  @apply w-16 h-16 mx-auto mb-4 flex items-center justify-center border-4 border-solid rounded-full;
-}
+    if (reducedMotion) return;
 
-.icon-box-blue {
-  @apply border-blue text-blue;
-}
+    // Offscreen-paused Canvas 2D Motion Fields
+    const initCanvasField = (canvasId, mode) => {
+      const canvas = document.getElementById(canvasId);
+      if (!(canvas instanceof HTMLCanvasElement)) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-.icon-box-yellow {
-  @apply border-yellow text-yellow;
-}
+      let width = 0;
+      let height = 0;
+      let rafId = 0;
+      let active = false;
 
-.icon-box-pink {
-  @apply border-pink text-pink;
-}
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
 
-.icon-box-memphis svg {
-  @apply w-8 h-8;
-}
+      const streaks = Array.from({ length: mode === 'hero' ? 22 : 28 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        len: mode === 'hero' ? 35 + (i % 5) * 24 : 50 + (i % 6) * 26,
+        speed: mode === 'hero' ? 0.0022 + (i % 4) * 0.0009 : 0.0012 + (i % 4) * 0.0006,
+        alpha: 0.14 + (i % 5) * 0.07,
+        width: 1 + (i % 3) * 0.7,
+        phase: Math.random() * Math.PI * 2,
+      }));
 
-.feature-title-memphis {
-    @apply font-heading text-lg font-bold mb-2;
-    color: var(--color-text);
-  }
+      let t = 0;
+      const draw = () => {
+        if (!active) return;
+        t += 0.014;
+        ctx.clearRect(0, 0, width, height);
 
-  .feature-desc-memphis {
-    @apply font-body mb-4;
-    color: var(--color-gray-600);
-  }
+        if (mode === 'hero') {
+          for (const s of streaks) {
+            s.x += s.speed;
+            if (s.x > 1.15) s.x = -0.2;
+            const px = s.x * width;
+            const py = s.y * height + Math.sin(t + s.phase) * 8;
+            const grad = ctx.createLinearGradient(px - s.len, py, px, py);
+            grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+            grad.addColorStop(0.7, `rgba(56, 189, 248, ${s.alpha})`);
+            grad.addColorStop(1, `rgba(255, 255, 255, ${s.alpha + 0.12})`);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = s.width;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(px - s.len, py);
+            ctx.lineTo(px, py - 3);
+            ctx.stroke();
+          }
+        } else {
+          // Luminous marine river currents across the deep navy CTA
+          for (let w = 0; w < 3; w++) {
+            ctx.beginPath();
+            const baseY = height * (0.28 + w * 0.24);
+            for (let x = 0; x <= width; x += 24) {
+              const y = baseY + Math.sin(x * 0.006 + t * (0.9 + w * 0.2) + w) * (16 + w * 4);
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = w === 1 ? 'rgba(56, 189, 248, 0.22)' : 'rgba(29, 78, 216, 0.22)';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+          }
+          for (const p of streaks) {
+            p.x += p.speed;
+            if (p.x > 1.05) p.x = -0.05;
+            const px = p.x * width;
+            const py = p.y * height + Math.cos(t + p.phase) * 10;
+            ctx.fillStyle = `rgba(56, 189, 248, ${p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(px, py, p.width * 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
 
-.feature-stat-memphis {
-    @apply pt-4 border-t-2 border-dashed border-gray-200;
-  }
+        rafId = requestAnimationFrame(draw);
+      };
 
-  @media (prefers-color-scheme: dark) {
-    .feature-stat-memphis {
-      @apply border-gray-600;
-    }
-  }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              resize();
+              if (!active) {
+                active = true;
+                rafId = requestAnimationFrame(draw);
+              }
+            } else {
+              active = false;
+              cancelAnimationFrame(rafId);
+            }
+          });
+        },
+        { threshold: 0.02 }
+      );
 
-.price-card-memphis {
-  @apply relative;
-}
+      obs.observe(canvas);
+      window.addEventListener('resize', resize, { passive: true });
+    };
 
-.price-card-memphis.featured {
-  @apply transform md:scale-105;
-}
-
-.popular-badge {
-    @apply absolute -top-3 right-4 bg-yellow font-subheading font-bold text-xs px-4 py-1;
-    color: var(--color-text);
-    box-shadow: 3px 3px 0 var(--color-brown);
-  }
-
-.price-header-memphis {
-  @apply flex items-center justify-between mb-4;
-}
-
-.price-badge {
-  @apply font-subheading font-bold text-xs px-2 py-1 rounded-full;
-}
-
-.price-badge-blue {
-  @apply bg-blue text-white;
-}
-
-.price-badge-yellow {
-    @apply bg-yellow;
-    color: var(--color-text);
-  }
-
-.price-badge-pink {
-  @apply bg-pink text-white;
-}
-
-.price-amount-memphis {
-  @apply mb-4;
-}
-
-.price-features-memphis {
-  @apply list-none p-0 m-0 mb-6 space-y-2;
-}
-
-.price-features-memphis li {
-  @apply flex items-center gap-2 font-body text-sm text-gray-600;
-}
-
-.price-features-memphis li i {
-  @apply text-lg;
-}
-
-.cta-deco {
-  @apply absolute pointer-events-none rounded-full;
-}
-
-.cta-deco-1 {
-  @apply w-40 h-40 rounded-full bg-yellow;
-  top: -20px;
-  left: 10%;
-  opacity: 0.15;
-}
-
-.cta-deco-2 {
-  @apply w-24 h-24 rounded-full bg-pink;
-  bottom: 20%;
-  right: 15%;
-  opacity: 0.1;
-}
-
-.cta-deco-3 {
-  @apply w-16 h-16 rounded-full bg-blue;
-  top: 40%;
-  right: 5%;
-  opacity: 0.12;
-}
-</style>
+    initCanvasField('heroMotionCanvas', 'hero');
+    initCanvasField('ctaMotionCanvas', 'cta');
+  })();
+</script>

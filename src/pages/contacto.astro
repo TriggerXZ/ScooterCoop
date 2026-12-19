@@ -1,385 +1,348 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import MemphisCard from "../components/MemphisCard.astro";
-import MemphisButton from "../components/MemphisButton.astro";
+import Layout from '../layouts/Layout.astro';
+import { MEDIA } from '../data/catalog';
 ---
 
-<Layout title="Contacto" description="Reserva tu scooter eléctrico en el Malecón de Barranquilla">
-  <!-- Hero -->
-  <section class="hero-memphis">
-    <div class="hero-pattern"></div>
-    <div class="hero-deco hero-deco-1"></div>
-    <div class="hero-deco hero-deco-2"></div>
-
-    <div class="container mx-auto px-4 py-32 relative z-10">
-      <h1 class="hero-title-memphis text-center">
-        RESERVA<br/>
-        <span class="text-lime">AHORA</span>
+<Layout
+  title="Contacto"
+  description="Envía tu solicitud de reserva o cotización de eventos corporativos en ScooterCoop, Gran Malecón de Barranquilla."
+  schemaType="website"
+>
+  <!-- Header -->
+  <section class="bg-navy-900 text-white py-16 lg:py-20 border-b border-navy-800">
+    <div class="editorial-container max-w-4xl" data-reveal>
+      <p class="text-xs font-mono font-semibold text-sky-400 mb-3">Atención directa · Barranquilla</p>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
+        Escríbenos o solicita una cotización
       </h1>
-      <p class="hero-desc-memphis text-center">Completa el formulario y vive la experiencia</p>
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl">
+        Completa el formulario para reservas por correo, tours grupales o eventos corporativos en el Gran Malecón del Río.
+      </p>
     </div>
   </section>
 
-  <!-- Contact Form -->
-  <section class="py-24 bg-cream">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-        <!-- Form -->
-        <MemphisCard variant="blue" class="form-card-memphis">
-          <h2 class="form-title-memphis">DATOS DE LA RESERVA</h2>
+  <!-- Main Form & Info Grid -->
+  <section class="py-16 lg:py-20 bg-subtle">
+    <div class="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Form -->
+      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-7 sm:p-10 shadow-card" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <h2 class="font-display text-2xl font-bold text-navy-900">Consultas y eventos corporativos</h2>
+          <a href="/reservas" class="text-xs font-display font-semibold text-cobalt-600 hover:text-navy-900 underline">
+            ¿Buscas reserva individual con QR? →
+          </a>
+        </div>
+        <p class="text-sm text-ink-600 mb-7">Escríbenos para eventos empresariales, celebraciones privadas o dudas generales.</p>
 
-          <form id="contactForm" action="https://formsubmit.co/kaminatrigger@gmail.com" method="POST" class="form-space-memphis">
-            <input type="hidden" name="_subject" value="Nueva reserva de ScooterCoop" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_next" value="https://scootercoop.com/gracias" />
+        <form
+          id="contactForm"
+          action="https://formsubmit.co/kaminatrigger@gmail.com"
+          method="POST"
+          novalidate
+          class="space-y-5"
+        >
+          <input type="hidden" name="_subject" value="Nueva solicitud desde ScooterCoop" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
 
-            <div class="form-grid-memphis">
-              <div class="form-group-memphis">
-                <label class="form-label-memphis">NOMBRE</label>
-                <input type="text" name="nombre" class="memphis-input" required />
-              </div>
-              <div class="form-group-memphis">
-                <label class="form-label-memphis">APELLIDO</label>
-                <input type="text" name="apellido" class="memphis-input" required />
-              </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nombre" class="block text-xs font-display font-semibold text-ink-600 mb-2">Nombre *</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                placeholder="Tu nombre"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              />
             </div>
-
-            <div class="form-group-memphis">
-              <label class="form-label-memphis">EMAIL</label>
-              <input type="email" name="email" class="memphis-input" required />
+            <div>
+              <label for="apellido" class="block text-xs font-display font-semibold text-ink-600 mb-2">Apellido *</label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                required
+                placeholder="Tu apellido"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              />
             </div>
+          </div>
 
-            <div class="form-group-memphis">
-              <label class="form-label-memphis">TELÉFONO</label>
-              <input type="tel" name="telefono" class="memphis-input" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="email" class="block text-xs font-display font-semibold text-ink-600 mb-2">Correo electrónico *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="nombre@correo.com"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              />
             </div>
+            <div>
+              <label for="telefono" class="block text-xs font-display font-semibold text-ink-600 mb-2">Teléfono / WhatsApp</label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                placeholder="+57 300 000 0000"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              />
+            </div>
+          </div>
 
-            <div class="form-group-memphis">
-              <label class="form-label-memphis">TIPO DE SERVICIO</label>
-              <select id="servicio" name="servicio" class="memphis-select">
-                <option value="">Selecciona un servicio</option>
-                <option value="30min" data-price="25000">Alquiler 30 minutos</option>
-                <option value="40min" data-price="30000">Alquiler 40 minutos</option>
-                <option value="60min" data-price="40000">Alquiler 1 hora</option>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="servicio" class="block text-xs font-display font-semibold text-ink-600 mb-2">Servicio de interés</label>
+              <select
+                id="servicio"
+                name="servicio"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              >
+                <option value="">Selecciona una opción</option>
+                <option value="30min" data-price="25000">Alquiler 30 minutos ($25.000)</option>
+                <option value="40min" data-price="30000">Alquiler 40 minutos ($30.000)</option>
+                <option value="60min" data-price="40000">Alquiler 1 hora ($40.000)</option>
                 <option value="ruta-cultura" data-price="35000">Ruta Cultura ($35.000)</option>
                 <option value="ruta-atardecer" data-price="40000">Ruta Atardecer ($40.000)</option>
                 <option value="ruta-completa" data-price="50000">Ruta Completa ($50.000)</option>
+                <option value="evento" data-price="0">Evento corporativo / Grupos</option>
               </select>
             </div>
-
-            <div class="form-group-memphis">
-              <label class="form-label-memphis">CANTIDAD DE SCOOTERS</label>
-              <input type="number" id="cantidad" name="cantidad" min="1" value="1" class="memphis-input" />
+            <div>
+              <label for="cantidad" class="block text-xs font-display font-semibold text-ink-600 mb-2">Cantidad de scooters</label>
+              <input
+                type="number"
+                id="cantidad"
+                name="cantidad"
+                min="1"
+                max="30"
+                value="1"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-mono text-navy-900 focus:border-cobalt-600 focus:outline-none tabular-price"
+              />
             </div>
+          </div>
 
-            <!-- Total Calculator -->
-            <div class="total-box-memphis">
-              <div class="total-row-memphis">
-                <span>Precio unitario:</span>
-                <span id="precio-unitario" class="text-gray-400">$0</span>
-              </div>
-              <div class="total-row-memphis">
-                <span>Cantidad:</span>
-                <span id="cantidad-display">1</span>
-              </div>
-              <div class="total-divider-memphis"></div>
-              <div class="total-final-memphis">
-                <span>TOTAL A PAGAR:</span>
-                <span id="total-precio" class="text-lime text-2xl font-bold">$0 COP</span>
-              </div>
+          <!-- Estimated Total Panel -->
+          <div id="totalContainer" class="hidden rounded-2xl bg-ice-50 border border-ice-200 p-4 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-display font-semibold text-navy-900">Estimado de tarifa</p>
+              <p id="totalNote" class="text-xs text-ink-600 mt-0.5">Incluye casco e inducción inicial.</p>
             </div>
+            <p id="totalPrice" class="font-display text-2xl font-extrabold text-cobalt-600 tabular-price">$0 COP</p>
+          </div>
 
-            <div class="form-group-memphis">
-              <label class="form-label-memphis">MENSAJE (Opcional)</label>
-              <textarea name="mensaje" rows="3" class="memphis-textarea"></textarea>
-            </div>
+          <div>
+            <label for="mensaje" class="block text-xs font-display font-semibold text-ink-600 mb-2">Mensaje o detalles adicionales</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              placeholder="Cuéntanos fecha aproximada, horario o si planeas un evento especial..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+            ></textarea>
+          </div>
 
-            <MemphisButton type="submit" variant="primary" class="w-full">
-              ENVIAR RESERVA
-              <i class="bx bx-send"></i>
-            </MemphisButton>
-          </form>
-        </MemphisCard>
+          <div id="statusMessage" class="hidden p-4 rounded-xl text-sm font-medium"></div>
 
-        <!-- Info -->
-        <div class="info-section-memphis flex flex-col gap-6">
-          <MemphisCard variant="yellow" class="info-card-memphis">
-            <h3 class="info-title-memphis">CONTACTO DIRECTO</h3>
-            <ul class="info-list-memphis">
-              <li>
-                <i class="bx bx-map text-lime"></i>
-                <div>
-                  <h4>Ubicación</h4>
-                  <p>Malecón del Río, Barranquilla</p>
-                </div>
-              </li>
-              <li>
-                <i class="bx bx-phone text-lime"></i>
-                <div>
-                  <h4>Teléfono</h4>
-                  <p>+57 300 123 4567</p>
-                </div>
-              </li>
-              <li>
-                <i class="bx bx-envelope text-lime"></i>
-                <div>
-                  <h4>Email</h4>
-                  <p>info@scootercoop.com</p>
-                </div>
-              </li>
-              <li>
-                <i class="bx bx-time text-lime"></i>
-                <div>
-                  <h4>Horario</h4>
-                  <p>Lun - Vie: 3PM - 10PM</p>
-                  <p>Sáb - Dom: 2PM - 11PM</p>
-                </div>
-              </li>
-            </ul>
-          </MemphisCard>
-
-          <MemphisCard variant="pink" class="social-card-memphis">
-            <h3 class="info-title-memphis">SÍGUENOS</h3>
-            <div class="social-links-memphis">
-              <a href="https://instagram.com/scootercoop" target="_blank" class="social-btn-memphis">
-                <i class="bx bxl-instagram"></i>
-              </a>
-              <a href="https://facebook.com/scootercoop" target="_blank" class="social-btn-memphis">
-                <i class="bx bxl-facebook"></i>
-              </a>
-              <a href="https://wa.me/573001234567" target="_blank" class="social-btn-memphis">
-                <i class="bx bxl-whatsapp"></i>
-              </a>
-            </div>
-          </MemphisCard>
-        </div>
+          <button type="submit" id="contactSubmitBtn" class="btn-primary-blue w-full">
+            <span>Enviar Solicitud</span>
+            <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </form>
       </div>
-    </div>
-  </section>
 
-  <!-- Map -->
-  <section class="py-16 bg-cream">
-    <div class="container mx-auto px-4">
-      <MemphisCard variant="yellow" class="map-container-memphis">
-        <img src="/mapa.jpg" alt="Mapa de ubicación de ScooterCoop en el Malecón" class="map-image-memphis" />
-        <div class="map-pin-memphis">
-          <i class="bx bx-map-pin text-2xl"></i>
-          <span>Malecón del Río, Barranquilla</span>
+      <!-- Direct Info & Map Card -->
+      <aside class="lg:col-span-5 space-y-6" data-reveal style="transition-delay: 120ms">
+        <div class="bg-navy-900 text-white rounded-3xl p-7 sm:p-8 space-y-6">
+          <div>
+            <p class="text-xs font-mono text-sky-400 mb-2">Canales directos</p>
+            <h2 class="font-display text-2xl font-bold text-white">Estación ScooterCoop</h2>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-3.5">
+              <i class="bx bx-map text-sky-400 text-xl shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Malecón del Río · Puerta de Oro</p>
+                <p class="text-slate-300">Vía 40 con calle 79, Barranquilla</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <i class="bx bx-phone text-sky-400 text-xl shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white tabular-price">+57 300 123 4567</p>
+                <p class="text-slate-300">Línea telefónica y WhatsApp</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <i class="bx bx-envelope text-sky-400 text-xl shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">scootercoopinfo@gmail.com</p>
+                <p class="text-slate-300">Consultas y alianzas corporativas</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <i class="bx bx-time-five text-sky-400 text-xl shrink-0 mt-0.5"></i>
+              <div class="tabular-price">
+                <p class="font-semibold text-white">Lun – Vie: 3:00 PM – 10:00 PM</p>
+                <p class="text-slate-300">Sáb – Dom: 2:00 PM – 11:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/15 flex items-center gap-3">
+            <a
+              href="https://wa.me/573001234567"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-sky-on-dark w-full"
+            >
+              <i class="bx bxl-whatsapp text-lg"></i>
+              <span>Escribir por WhatsApp</span>
+            </a>
+          </div>
         </div>
-      </MemphisCard>
+
+        <a href="/ubicacion" class="block surface-card overflow-hidden group">
+          <div class="h-48 media-fallback overflow-hidden">
+            <img
+              src={MEDIA.localMapa}
+              alt="Mapa de referencia Malecón del Río Barranquilla"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <div class="p-5 flex items-center justify-between">
+            <div>
+              <p class="font-display text-sm font-bold text-navy-900">Ver indicaciones de llegada</p>
+              <p class="text-xs text-ink-500">Transmetro, parqueadero y puntos cercanos</p>
+            </div>
+            <i class="bx bx-right-arrow-alt text-xl text-cobalt-600"></i>
+          </div>
+        </a>
+      </aside>
     </div>
   </section>
-
-  <script>
-    function calcularTotal() {
-      const select = document.getElementById('servicio') as HTMLSelectElement | null;
-      const cantidadInput = document.getElementById('cantidad') as HTMLInputElement | null;
-      const precioUnitarioEl = document.getElementById('precio-unitario');
-      const cantidadDisplay = document.getElementById('cantidad-display');
-      const totalPrecio = document.getElementById('total-precio');
-
-      if (!select || !cantidadInput || !precioUnitarioEl || !cantidadDisplay || !totalPrecio) return;
-
-      const selectedOption = select.options[select.selectedIndex];
-      const precioUnitario = selectedOption ? parseInt(selectedOption.getAttribute('data-price') || '0') : 0;
-      const cantidad = parseInt(cantidadInput.value) || 1;
-      const total = precioUnitario * cantidad;
-
-      precioUnitarioEl.textContent = precioUnitario > 0 ? '$' + precioUnitario.toLocaleString() : '$0';
-      cantidadDisplay.textContent = Math.max(1, cantidad).toString();
-      totalPrecio.textContent = '$' + total.toLocaleString() + ' COP';
-    }
-
-    // Add event listeners
-    const select = document.getElementById('servicio');
-    const cantidadInput = document.getElementById('cantidad');
-
-    if (select) select.addEventListener('change', calcularTotal);
-    if (cantidadInput) {
-      cantidadInput.addEventListener('change', calcularTotal);
-      cantidadInput.addEventListener('input', calcularTotal);
-    }
-
-    // Initial calculation
-    calcularTotal();
-  </script>
 </Layout>
 
-<style>
-.hero-memphis {
-  position: relative;
-  min-height: 50vh;
-  display: flex;
-  align-items: center;
-  background-color: var(--color-cream);
-  overflow: hidden;
-}
+<script is:inline>
+  (() => {
+    const form = document.getElementById('contactForm');
+    const statusMessage = document.getElementById('statusMessage');
+    const submitBtn = document.getElementById('contactSubmitBtn');
+    const servicioSelect = document.getElementById('servicio');
+    const cantidadInput = document.getElementById('cantidad');
+    const totalContainer = document.getElementById('totalContainer');
+    const totalPriceEl = document.getElementById('totalPrice');
+    const totalNoteEl = document.getElementById('totalNote');
 
-.hero-pattern {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, #39FF14 3px, transparent 3px);
-  background-size: 24px 24px;
-  opacity: 0.3;
-}
+    const serviceAliases = {
+      alquiler: '40min',
+      tour: 'ruta-atardecer',
+      'tour-grupal': 'ruta-atardecer',
+      corporativo: 'evento',
+    };
 
-.hero-deco {
-  @apply absolute pointer-events-none rounded-full;
-}
+    const params = new URLSearchParams(window.location.search);
+    const paramServicio = params.get('servicio');
+    const paramCantidad = params.get('cantidad');
 
-.hero-deco-1 {
-  @apply w-32 h-32 rounded-full bg-lime;
-  top: 10%;
-  right: 15%;
-  opacity: 0.2;
-}
+    if (paramCantidad && cantidadInput) {
+      cantidadInput.value = String(Math.max(1, parseInt(paramCantidad, 10) || 1));
+    }
 
-.hero-deco-2 {
-  @apply w-20 h-20 rounded-full bg-pink;
-  bottom: 15%;
-  left: 10%;
-  opacity: 0.25;
-}
+    if (paramServicio && servicioSelect) {
+      const resolved = serviceAliases[paramServicio] || paramServicio;
+      const match = Array.from(servicioSelect.options).find((o) => o.value === resolved);
+      if (match) servicioSelect.value = resolved;
+    }
 
-.hero-title-memphis {
-    @apply font-heading text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4;
-    color: var(--color-text);
-  }
+    const updateTotal = () => {
+      if (!servicioSelect || !cantidadInput || !totalContainer || !totalPriceEl || !totalNoteEl) return;
+      const val = servicioSelect.value;
+      if (!val) {
+        totalContainer.classList.add('hidden');
+        return;
+      }
 
-.hero-desc-memphis {
-  @apply font-body text-lg;
-  color: var(--color-gray-600);
-}
+      totalContainer.classList.remove('hidden');
+      const selected = servicioSelect.options[servicioSelect.selectedIndex];
+      const unit = parseInt(selected?.getAttribute('data-price') || '0', 10);
+      const qty = Math.max(1, parseInt(cantidadInput.value || '1', 10));
 
-.form-card-memphis {
-  @apply p-6;
-}
+      if (val === 'evento' || unit === 0) {
+        totalPriceEl.textContent = 'A cotizar';
+        totalNoteEl.textContent = 'Prepararemos una propuesta a medida según tamaño del grupo.';
+        return;
+      }
 
-.form-title-memphis {
-    @apply font-heading text-xl font-bold mb-6;
-    color: var(--color-text);
-  }
+      const total = unit * qty;
+      totalPriceEl.textContent = `$${total.toLocaleString('es-CO')} COP`;
+      totalNoteEl.textContent = `${qty} ${qty === 1 ? 'scooter' : 'scooters'} · Incluye casco e inducción.`;
+    };
 
-.form-space-memphis {
-  @apply flex flex-col gap-4;
-}
+    servicioSelect?.addEventListener('change', updateTotal);
+    cantidadInput?.addEventListener('input', updateTotal);
+    updateTotal();
 
-.form-grid-memphis {
-  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
-}
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!statusMessage || !form) return;
 
-.form-group-memphis .memphis-input,
-.form-group-memphis .memphis-select,
-.form-group-memphis .memphis-textarea {
-  @apply w-full px-4 py-3 bg-white border-4 border-solid border-text font-body;
-  color: var(--color-text);
-  outline: none;
-  transition: all 0.2s ease;
-}
+      const formData = new FormData(form);
+      const nombre = String(formData.get('nombre') || '').trim();
+      const apellido = String(formData.get('apellido') || '').trim();
+      const email = String(formData.get('email') || '').trim();
 
-.form-group-memphis .memphis-input:focus,
-.form-group-memphis .memphis-select:focus,
-.form-group-memphis .memphis-textarea:focus {
-  @apply border-pink;
-  box-shadow: 4px 4px 0px var(--color-pink);
-}
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (nombre.length < 2 || apellido.length < 2 || !emailValid) {
+        statusMessage.textContent = 'Por favor completa nombre, apellido y un correo electrónico válido.';
+        statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-red-50 border border-red-200 text-red-700';
+        statusMessage.classList.remove('hidden');
+        return;
+      }
 
-.total-box-memphis {
-  @apply bg-cream border-4 border-dashed border-text p-4;
-}
+      statusMessage.textContent = 'Enviando tu solicitud...';
+      statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-ice-100 border border-ice-200 text-navy-900';
+      statusMessage.classList.remove('hidden');
+      if (submitBtn) submitBtn.setAttribute('disabled', 'true');
 
-.total-row-memphis {
-    @apply flex justify-between py-2 font-body text-sm;
-    color: var(--color-text);
-  }
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/kaminatrigger@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            nombre,
+            apellido,
+            email,
+            telefono: formData.get('telefono'),
+            servicio: formData.get('servicio'),
+            cantidad: formData.get('cantidad'),
+            mensaje: formData.get('mensaje'),
+          }),
+        });
 
-  .total-divider-memphis {
-    @apply h-0.5 my-2;
-    background-color: var(--color-text);
-  }
+        if (!res.ok) throw new Error('Request failed');
 
-  .total-final-memphis {
-    @apply flex justify-between items-center font-heading text-base;
-    color: var(--color-text);
-  }
-
-.info-section-memphis {
-  @apply flex flex-col gap-6;
-}
-
-.info-card-memphis {
-  @apply p-6;
-}
-
-.info-title-memphis {
-    @apply font-heading text-lg font-bold mb-4;
-    color: var(--color-text);
-  }
-
-.info-list-memphis {
-  @apply list-none p-0 m-0;
-}
-
-.info-list-memphis li {
-  @apply flex gap-4 py-3 border-b border-dashed border-gray-300;
-}
-
-.info-list-memphis li:last-child {
-  @apply border-b-0;
-}
-
-.info-list-memphis li i {
-  @apply text-xl text-lime;
-}
-
-.info-list-memphis h4 {
-    @apply font-subheading font-bold text-sm mb-1;
-    color: var(--color-text);
-  }
-
-  .info-list-memphis p {
-    @apply font-body text-sm;
-    color: var(--color-gray-500);
-  }
-
-.social-card-memphis {
-  @apply p-6;
-}
-
-.social-links-memphis {
-  @apply flex gap-4;
-}
-
-.social-btn-memphis {
-    @apply w-12 h-12 rounded-full border-4 border-solid border-text flex items-center justify-center transition-all duration-200;
-    color: var(--color-text);
-  }
-
-.social-btn-memphis:hover {
-  @apply bg-pink border-pink text-white;
-  transform: scale(1.1);
-}
-
-.social-btn-memphis i {
-  @apply text-xl;
-}
-
-.map-container-memphis {
-  @apply relative overflow-hidden;
-}
-
-.map-image-memphis {
-  @apply w-full h-auto max-h-96 object-cover;
-}
-
-.map-pin-memphis {
-    @apply absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2 bg-white border-4 border-solid border-yellow font-subheading font-bold text-sm rounded-full;
-    color: var(--color-text);
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
-  }
-
-.map-pin-memphis i {
-  @apply text-yellow;
-}
-</style>
+        statusMessage.textContent = 'Solicitud enviada con éxito. Te contactaremos pronto para confirmar tu turno.';
+        statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-sky-50 border border-sky-200 text-navy-900';
+        form.reset();
+        updateTotal();
+      } catch {
+        statusMessage.textContent = 'No pudimos conectar con el servicio de correo en este momento. Puedes escribirnos directo por WhatsApp al +57 300 123 4567.';
+        statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+      } finally {
+        if (submitBtn) submitBtn.removeAttribute('disabled');
+      }
+    });
+  })();
+</script>

@@ -3,13 +3,19 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "node ./scripts/update-theme.js && astro dev",
-    "build": "node ./scripts/update-theme.js && astro build",
-    "preview": "node ./scripts/update-theme.js && astro preview",
-    "astro": "astro"
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 3000",
+    "start": "HOST=0.0.0.0 PORT=3000 node ./dist/server/entry.mjs",
+    "astro": "astro",
+    "lint": "eslint firestore.rules"
   },
   "dependencies": {
+    "@astrojs/node": "^9.5.5",
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "astro": "^5.13.8",
+    "eslint": "^10.17.0",
+    "firebase": "^13.5.0",
     "nodemailer": "^6.10.0"
   },
   "devDependencies": {

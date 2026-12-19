@@ -1,0 +1,65 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'navy' | 'outline' | 'sky' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  arrow?: boolean;
+  class?: string;
+  id?: string;
+  ariaLabel?: string;
+  onclick?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  arrow = true,
+  class: className = '',
+  id,
+  ariaLabel,
+  onclick,
+} = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  primary: 'btn-primary-blue',
+  navy: 'btn-navy-solid',
+  outline: 'btn-outline-blue',
+  sky: 'btn-sky-on-dark',
+  ghost: 'btn-ghost-light',
+};
+
+const sizeClasses: Record<string, string> = {
+  sm: '!px-4 !py-2.5 !text-sm',
+  md: '',
+  lg: '!px-7 !py-4 !text-base',
+};
+
+const classes = [variantClasses[variant] ?? 'btn-primary-blue', sizeClasses[size] ?? '', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a href={href} id={id} aria-label={ariaLabel} class={classes}>
+    <span><slot /></span>
+    {arrow && (
+      <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    )}
+  </a>
+) : (
+  <button type={type} id={id} aria-label={ariaLabel} onclick={onclick} class={classes}>
+    <span><slot /></span>
+    {arrow && (
+      <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    )}
+  </button>
+)}

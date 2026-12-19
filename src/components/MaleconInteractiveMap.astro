@@ -1,0 +1,340 @@
+---
+import { MALECON_STOPS } from '../data/malecon';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const initialStop = MALECON_STOPS[2]; // Luna del Río (Km 1.8) en orden real Norte -> Sur
+---
+
+<section class:list={['bg-canvas', compact ? 'py-16 lg:py-20 border-t border-slate-200/80' : 'py-20 lg:py-24 border-y border-slate-200/80']}>
+  <div class="editorial-container">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-3">Corredor fluvial interactivo · 5.0 km Norte a Sur</p>
+        <h2 class="section-heading">Explora las paradas del Malecón y el consumo de batería</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-ink-600">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-cobalt-600"></span>
+          Velocidad máxima fija: 15 km/h
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+          Autonomía real: 75 km por carga
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" data-malecon-map>
+      <!-- Left Interactive Schematic Corridor -->
+      <div class="lg:col-span-7 bg-navy-950 text-white rounded-3xl p-6 sm:p-8 border border-navy-800 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs font-mono text-sky-400">Gran Malecón del Río · Orden Norte → Sur</p>
+              <p class="font-display text-lg font-bold text-white mt-0.5">Selecciona un punto del recorrido</p>
+            </div>
+            <div class="inline-flex p-1 bg-white/10 rounded-xl border border-white/10" role="group" aria-label="Horario sugerido">
+              <button type="button" data-moment="tarde" class="map-moment-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-slate-300 hover:text-white transition-colors">
+                3:00 PM
+              </button>
+              <button type="button" data-moment="atardecer" class="map-moment-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-sky-400 text-navy-950 transition-colors">
+                5:00 PM
+              </button>
+              <button type="button" data-moment="noche" class="map-moment-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-slate-300 hover:text-white transition-colors">
+                7:30 PM
+              </button>
+            </div>
+          </div>
+
+          <!-- Schematic SVG River & Scooter Track -->
+          <div class="relative rounded-2xl bg-navy-900/80 border border-white/10 p-5 sm:p-6 overflow-hidden">
+            <!-- Decorative Seamless Dual-Layer Animated SVG River Waves -->
+            <div class="hidden sm:block absolute inset-x-0 top-0 h-12 overflow-hidden opacity-35 pointer-events-none" aria-hidden="true">
+              <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="w-[200%] h-full ae-wave-shift">
+                <path d="M0 22 Q 150 6, 300 22 T 600 22 T 900 22 T 1200 22" fill="none" stroke="#38BDF8" stroke-width="2" />
+              </svg>
+              <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="absolute inset-0 w-[200%] h-full ae-wave-shift-slow">
+                <path d="M0 30 Q 150 14, 300 30 T 600 30 T 900 30 T 1200 30" fill="none" stroke="#1D4ED8" stroke-width="1.6" />
+              </svg>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between text-[11px] font-mono text-sky-400/90 mb-6">
+              <span>Río Magdalena</span>
+              <span id="mapMomentTip">Brisa fresca 27°C · Hora dorada recomendada</span>
+            </div>
+
+            <!-- Interactive Route Nodes -->
+            <div class="relative pt-2 pb-1">
+              <!-- Animated Corridor Progress Rail (Desktop 6-col center to center) -->
+              <div class="hidden sm:block absolute left-[8.333%] right-[8.333%] top-[22px] h-1.5 rounded-full bg-white/15">
+                <div
+                  id="mapRouteFill"
+                  class="w-full h-full rounded-full origin-left bg-gradient-to-r from-sky-400 via-cobalt-500 to-sky-300 transition-transform duration-500 ease-editorial"
+                  style="transform: scaleX(0.4);"
+                ></div>
+                <div
+                  id="mapRouteTracer"
+                  class="ae-tracer-glow absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-navy-950 border-2 border-sky-400 flex items-center justify-center pointer-events-none"
+                  style="left: 40%;"
+                  aria-hidden="true"
+                >
+                  <svg class="w-3.5 h-3.5 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6.5" cy="18" r="2.2" />
+                    <circle cx="17.5" cy="18" r="2.2" />
+                    <path d="M9 18h6l-2-9h-2.5" />
+                    <path d="M13 9h3" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 relative z-10">
+                {MALECON_STOPS.map((stop, index) => {
+                  const isSelected = stop.id === initialStop.id;
+                  return (
+                    <button
+                      type="button"
+                      data-stop-id={stop.id}
+                      data-stop-index={index}
+                      data-stop={JSON.stringify(stop)}
+                      aria-pressed={isSelected ? 'true' : 'false'}
+                      class:list={[
+                        'map-stop-btn group text-left sm:text-center flex sm:flex-col items-center gap-2.5 sm:gap-2 p-2.5 sm:p-1.5 rounded-xl transition-all duration-200',
+                        isSelected ? 'bg-white/15 sm:bg-transparent ring-1 ring-sky-400/60 sm:ring-0' : 'hover:bg-white/10 sm:hover:bg-transparent',
+                      ]}
+                    >
+                      <span
+                        class:list={[
+                          'stop-dot w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold border-2 shrink-0 transition-transform duration-200 group-hover:scale-110',
+                          isSelected
+                            ? 'bg-sky-400 text-navy-950 border-white shadow-lg scale-110'
+                            : stop.zoneType === 'open_ride'
+                              ? 'bg-cobalt-600 text-white border-navy-950'
+                              : 'bg-navy-800 text-sky-300 border-sky-400/60',
+                        ]}
+                      >
+                        {index + 1}
+                      </span>
+                      <div class="min-w-0">
+                        <p class="font-mono text-[11px] text-sky-400 tabular-price">Km {stop.km.toFixed(1)}</p>
+                        <p class="font-display text-xs font-semibold text-white leading-tight line-clamp-2">
+                          {stop.title.replace('Monumento ', '').replace('Estatua de ', '')}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Round-trip Simulator Bar -->
+        <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-4 items-center">
+          <div>
+            <p class="text-[11px] font-mono text-slate-400">Ida y vuelta</p>
+            <p id="mapRoundKm" class="font-mono text-xl sm:text-2xl font-bold text-white tabular-price mt-0.5">
+              {(initialStop.km * 2).toFixed(1)} km
+            </p>
+          </div>
+          <div>
+            <p class="text-[11px] font-mono text-slate-400">Tiempo a 15 km/h</p>
+            <p id="mapRideMin" class="font-mono text-xl sm:text-2xl font-bold text-sky-400 tabular-price mt-0.5">
+              ~{initialStop.rideMinutesFromStart * 2} min
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-mono text-slate-400">Uso de 75 km</p>
+              <p id="mapBatteryDrop" class="font-mono text-xl sm:text-2xl font-bold text-white tabular-price mt-0.5">
+                ~{initialStop.batteryDropPct * 2}%
+              </p>
+            </div>
+            <svg viewBox="0 0 44 44" class="hidden sm:block w-10 h-10 -rotate-90 shrink-0" aria-hidden="true">
+              <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4" />
+              <circle
+                id="mapBatteryGaugeArc"
+                cx="22"
+                cy="22"
+                r="17"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-dasharray="106.8"
+                stroke-dashoffset={((106.8 * Math.min(100, initialStop.batteryDropPct * 2)) / 100).toFixed(1)}
+                class="transition-all duration-500 ease-editorial"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stop Detail Card -->
+      <div data-tilt="3" class="lg:col-span-5 surface-card ae-card-glow p-7 sm:p-8 flex flex-col justify-between">
+        <div id="mapStopDetailBody">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <span id="mapStopZone" class="font-mono text-xs font-semibold text-cobalt-600">{initialStop.zoneLabel}</span>
+            <span id="mapStopSpeed" class="font-mono text-xs font-semibold text-ink-500 tabular-price">
+              Tope {initialStop.speedLimitKmH} km/h
+            </span>
+          </div>
+
+          <h3 id="mapStopTitle" class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mb-1.5">
+            {initialStop.title}
+          </h3>
+          <p id="mapStopSector" class="text-xs font-medium text-ink-500 mb-5">{initialStop.sector}</p>
+
+          <p id="mapStopSummary" class="text-sm sm:text-base text-ink-600 leading-relaxed mb-6">
+            {initialStop.summary}
+          </p>
+
+          <div class="p-4 rounded-2xl bg-ice-50 border border-ice-200 mb-6">
+            <p class="font-display text-xs font-bold text-navy-900 mb-1">Consejo en este punto</p>
+            <p id="mapStopPhotoTip" class="text-sm text-ink-600 leading-relaxed">{initialStop.photoTip}</p>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs text-ink-500">Plan sugerido para este tramo</p>
+            <p id="mapStopPlanName" class="font-display text-base font-bold text-navy-900">Paseo Malecón (40 min)</p>
+          </div>
+          <a id="mapStopBookingHref" href={`/reservas?plan=${initialStop.recommendedPlanId}`} class="btn-primary-blue !px-5 !py-3 !text-sm">
+            <span>Reservar tramo</span>
+            <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-malecon-map]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const planNames = {
+      '30min': 'Recorrido Esencial (30 min)',
+      '40min': 'Paseo Malecón (40 min)',
+      '60min': 'Gran Travesía (60 min)',
+    };
+    const momentTips = {
+      tarde: 'Sol de tarde · Recomendamos gorra, bloqueador e hidratación',
+      atardecer: 'Brisa fresca 27°C · Hora dorada recomendada',
+      noche: 'Corredor iluminado · Luces LED activas hasta 10:00 PM',
+    };
+
+    roots.forEach((root) => {
+      const stopBtns = Array.from(root.querySelectorAll('.map-stop-btn'));
+      const momentBtns = Array.from(root.querySelectorAll('.map-moment-btn'));
+
+      const elRouteFill = root.querySelector('#mapRouteFill');
+      const elRouteTracer = root.querySelector('#mapRouteTracer');
+      const elBatteryArc = root.querySelector('#mapBatteryGaugeArc');
+      const elDetailBody = root.querySelector('#mapStopDetailBody');
+      const elMomentTip = root.querySelector('#mapMomentTip');
+      const elRoundKm = root.querySelector('#mapRoundKm');
+      const elRideMin = root.querySelector('#mapRideMin');
+      const elBatteryDrop = root.querySelector('#mapBatteryDrop');
+      const elZone = root.querySelector('#mapStopZone');
+      const elSpeed = root.querySelector('#mapStopSpeed');
+      const elTitle = root.querySelector('#mapStopTitle');
+      const elSector = root.querySelector('#mapStopSector');
+      const elSummary = root.querySelector('#mapStopSummary');
+      const elPhoto = root.querySelector('#mapStopPhotoTip');
+      const elPlanName = root.querySelector('#mapStopPlanName');
+      const elHref = root.querySelector('#mapStopBookingHref');
+
+      momentBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-moment') || 'atardecer';
+          momentBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'map-moment-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-sky-400 text-navy-950 transition-colors'
+              : 'map-moment-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-slate-300 hover:text-white transition-colors';
+          });
+          if (elMomentTip) elMomentTip.textContent = momentTips[m] || momentTips.atardecer;
+        });
+      });
+
+      const totalSteps = Math.max(1, stopBtns.length - 1);
+
+      stopBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const raw = btn.getAttribute('data-stop');
+          if (!raw) return;
+          const stop = JSON.parse(raw);
+          const idx = parseInt(btn.getAttribute('data-stop-index') || '0', 10);
+          const ratio = Math.min(1, Math.max(0, idx / totalSteps));
+
+          if (elRouteFill) {
+            elRouteFill.style.transform = `scaleX(${ratio.toFixed(3)})`;
+          }
+          if (elRouteTracer) {
+            elRouteTracer.style.left = `${(ratio * 100).toFixed(2)}%`;
+          }
+
+          stopBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            const dot = b.querySelector('.stop-dot');
+            const parsed = JSON.parse(b.getAttribute('data-stop') || '{}');
+            if (active) {
+              b.classList.add('bg-white/15', 'sm:bg-transparent', 'ring-1', 'ring-sky-400/60', 'sm:ring-0');
+              if (dot) {
+                dot.className = 'stop-dot w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold border-2 shrink-0 transition-transform duration-200 group-hover:scale-110 bg-sky-400 text-navy-950 border-white shadow-lg scale-110';
+              }
+            } else {
+              b.classList.remove('bg-white/15', 'ring-1', 'ring-sky-400/60');
+              if (dot) {
+                const openClass = parsed.zoneType === 'open_ride'
+                  ? 'bg-cobalt-600 text-white border-navy-950'
+                  : 'bg-navy-800 text-sky-300 border-sky-400/60';
+                dot.className = `stop-dot w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold border-2 shrink-0 transition-transform duration-200 group-hover:scale-110 ${openClass}`;
+              }
+            }
+          });
+
+          const roundKm = (stop.km * 2).toFixed(1);
+          const roundMin = Math.max(10, stop.rideMinutesFromStart * 2);
+          const roundBat = stop.km === 0 ? 0 : Math.max(2, stop.batteryDropPct * 2);
+
+          if (elRoundKm) elRoundKm.textContent = stop.km === 0 ? 'Base 0.0 km' : `${roundKm} km`;
+          if (elRideMin) elRideMin.textContent = stop.km === 0 ? '5 min inducción' : `~${roundMin} min`;
+          if (elBatteryDrop) elBatteryDrop.textContent = stop.km === 0 ? '100% carga' : `~${roundBat}%`;
+          if (elBatteryArc) {
+            const circ = 106.8;
+            const offset = stop.km === 0 ? 0 : (circ * Math.min(98, roundBat)) / 100;
+            elBatteryArc.style.strokeDashoffset = offset.toFixed(1);
+          }
+          if (elZone) elZone.textContent = stop.zoneLabel;
+          if (elSpeed) elSpeed.textContent = `Tope ${stop.speedLimitKmH} km/h`;
+          if (elTitle) elTitle.textContent = stop.title;
+          if (elSector) elSector.textContent = stop.sector;
+          if (elSummary) elSummary.textContent = stop.summary;
+          if (elPhoto) elPhoto.textContent = stop.photoTip;
+          if (elPlanName) elPlanName.textContent = planNames[stop.recommendedPlanId] || 'Paseo Malecón (40 min)';
+          if (elHref) elHref.setAttribute('href', `/reservas?plan=${stop.recommendedPlanId}`);
+
+          if (!reducedMotion && elDetailBody) {
+            elDetailBody.animate(
+              [
+                { opacity: 0.25, transform: 'translate3d(0, 12px, 0)' },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+              ],
+              { duration: 360, easing: 'cubic-bezier(0.19, 1, 0.22, 1)' }
+            );
+          }
+        });
+      });
+    });
+  })();
+</script>

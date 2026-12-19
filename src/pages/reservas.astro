@@ -1,390 +1,1245 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Animation from "../components/Animation.astro";
-
-const plans = [
-  {
-    id: "30min",
-    name: "30 Minutos",
-    price: 25000,
-    duration: "30 min",
-    features: ["Casco incluido", "Asesoría inicial", "Guía turística", "Acompañamiento"]
-  },
-  {
-    id: "40min",
-    name: "40 Minutos",
-    price: 30000,
-    duration: "40 min",
-    features: ["Casco incluido", "Asesoría inicial", "Guía turística", "Acompañamiento"],
-    popular: true
-  },
-  {
-    id: "60min",
-    name: "1 Hora",
-    price: 40000,
-    duration: "60 min",
-    features: ["Casco incluido", "Asesoría inicial", "Guía turística", "Acompañamiento"]
-  }
-];
+import Layout from '../layouts/Layout.astro';
+import { RENTAL_PLANS, GUIDED_ROUTES } from '../data/catalog';
 
 const bookingSchema = {
-  "@context": "https://schema.org",
-  "@type": "ReservationService",
-  "name": "Reservas ScooterCoop",
-  "description": "Reserva tu scooter eléctrico para explorar el Malecón de Barranquilla",
-  "provider": {
-    "@type": "LocalBusiness",
-    "name": "ScooterCoop",
-    "url": "https://scootercoop.com"
+  '@context': 'https://schema.org',
+  '@type': 'ReservationService',
+  name: 'Reservas ScooterCoop',
+  description: 'Reserva tu scooter eléctrico con disponibilidad en tiempo real, pre-check-in digital y pase QR en el Malecón de Barranquilla.',
+  provider: {
+    '@type': 'LocalBusiness',
+    name: 'ScooterCoop',
+    url: 'https://scootercoop.com',
   },
-  "potentialAction": {
-    "@type": "ReserveAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://scootercoop.com/reservas"
-    }
-  }
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: 'https://scootercoop.com/reservas',
+    },
+  },
 };
+
+const allOptions = [
+  ...RENTAL_PLANS.map((p) => ({
+    id: p.id,
+    name: p.name,
+    duration: p.duration,
+    price: p.price,
+    featured: Boolean(p.featured),
+    group: 'Alquiler individual',
+  })),
+  ...GUIDED_ROUTES.map((r) => ({
+    id: r.formValue,
+    name: r.title,
+    duration: r.duration,
+    price: r.price,
+    featured: false,
+    group: 'Ruta guiada',
+  })),
+];
+
+const timeSlots = [
+  { value: '14:00', label: '2:00 PM (Sáb–Dom)' },
+  { value: '15:00', label: '3:00 PM' },
+  { value: '15:30', label: '3:30 PM' },
+  { value: '16:00', label: '4:00 PM' },
+  { value: '16:30', label: '4:30 PM' },
+  { value: '17:00', label: '5:00 PM · Atardecer' },
+  { value: '17:30', label: '5:30 PM · Atardecer' },
+  { value: '18:00', label: '6:00 PM' },
+  { value: '18:30', label: '6:30 PM' },
+  { value: '19:00', label: '7:00 PM' },
+  { value: '19:30', label: '7:30 PM' },
+  { value: '20:00', label: '8:00 PM' },
+  { value: '20:30', label: '8:30 PM' },
+  { value: '21:00', label: '9:00 PM' },
+];
 ---
 
 <Layout
   title="Reservas"
-  description="Reserva tu scooter eléctrico en el Malecón de Barranquilla. Planes de 30, 40 minutos y 1 hora."
+  description="Configura tu reserva en tiempo real, completa el pre-check-in digital y obtén tu pase QR para rodar en el Gran Malecón."
   schemaType="website"
 >
   <script type="application/ld+json" set:html={JSON.stringify(bookingSchema)} />
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden py-24 bg-dark">
-    <div
-      class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-dark to-dark opacity-40"
-    >
-    </div>
-    <div
-      class="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5 bg-[length:40px_40px]"
-    >
-    </div>
-
-    <div class="container mx-auto px-4 relative z-10 text-center">
-      <Animation animation="fade-down">
-        <span class="inline-block px-4 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-4">
-          📅 Reserva Fácil y Rápido
-        </span>
-      </Animation>
-      <Animation animation="fade-up" delay={200}>
-        <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white">
-          Reserva tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Scooter</span>
+  <!-- Editorial Header -->
+  <section class="bg-navy-900 text-white py-14 lg:py-16 border-b border-navy-800">
+    <div class="editorial-container flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="max-w-2xl" data-reveal>
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-3">Cupos en tiempo real · Pre-check-in digital · Pase QR</p>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+          Reserva tu turno en el Malecón
         </h1>
-      </Animation>
-      <Animation animation="fade-up" delay={400}>
-        <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-          Elige tu plan, selecciona fecha y hora, y prepárate para explorar el Malecón.
+        <p class="text-base sm:text-lg text-slate-300">
+          Verifica disponibilidad al instante, registra tus cascos y genera tu código digital para salir sin filas en Puerta de Oro.
         </p>
-      </Animation>
-    </div>
-  </section>
+      </div>
 
-  <!-- Booking Section -->
-  <section class="py-16 bg-dark relative">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Plans Selection -->
-        <div class="lg:col-span-2">
-          <Animation animation="fade-right">
-            <div class="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-white/10">
-              <h2 class="text-2xl font-bold text-white mb-6">Selecciona tu Plan</h2>
-              
-              <!-- Plan Cards -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                {plans.map((plan, index) => (
-                  <label class={`relative cursor-pointer`}>
-                    <input type="radio" name="plan" value={plan.id} class="peer sr-only" data-price={plan.price} data-duration={plan.duration} />
-                    <div class={`p-6 rounded-2xl border transition-all duration-300 peer-checked:border-primary peer-checked:bg-primary/10 ${plan.popular ? 'border-secondary bg-secondary/5' : 'border-white/10 bg-white/5 hover:border-white/30'}`}>
-                      {plan.popular && (
-                        <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-gradient-to-r from-secondary to-accent text-white text-xs font-bold rounded-full">
-                          Popular
-                        </span>
-                      )}
-                      <h3 class="text-lg font-bold text-white mb-2">{plan.name}</h3>
-                      <p class="text-2xl font-bold text-primary mb-4">${plan.price.toLocaleString('es-CO')}</p>
-                      <ul class="space-y-2 text-sm text-gray-400">
-                        {plan.features.map(feature => (
-                          <li class="flex items-center gap-2">
-                            <i class="bx bx-check text-primary"></i>
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </label>
-                ))}
-              </div>
-
-              <!-- Date & Time Selection -->
-              <h3 class="text-xl font-bold text-white mb-4">Selecciona Fecha y Hora</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div>
-                  <label class="block text-gray-400 mb-2 text-sm">Fecha</label>
-                  <input
-                    type="date"
-                    id="booking-date"
-                    name="date"
-                    class="w-full px-4 py-3 bg-[#1A1A2E]/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                    min={new Date().toISOString().split('T')[0]}
-                    required
-                  />
-                </div>
-                <div>
-                  <label class="block text-gray-400 mb-2 text-sm">Hora</label>
-                  <select
-                    id="booking-time"
-                    name="time"
-                    class="w-full px-4 py-3 bg-[#1A1A2E]/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all appearance-none"
-                    required
-                  >
-                    <option value="">Selecciona una hora</option>
-                    <option value="15:00">3:00 PM</option>
-                    <option value="15:30">3:30 PM</option>
-                    <option value="16:00">4:00 PM</option>
-                    <option value="16:30">4:30 PM</option>
-                    <option value="17:00">5:00 PM</option>
-                    <option value="17:30">5:30 PM</option>
-                    <option value="18:00">6:00 PM</option>
-                    <option value="18:30">6:30 PM</option>
-                    <option value="19:00">7:00 PM</option>
-                    <option value="19:30">7:30 PM</option>
-                    <option value="20:00">8:00 PM</option>
-                    <option value="20:30">8:30 PM</option>
-                    <option value="21:00">9:00 PM</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Quantity -->
-              <h3 class="text-xl font-bold text-white mb-4">Número de Scooters</h3>
-              <div class="mb-8">
-                <label class="block text-gray-400 mb-2 text-sm">Cantidad de personas</label>
-                <div class="flex items-center gap-4">
-                  <button type="button" onclick="decrementQty()" class="w-12 h-12 rounded-xl bg-white/10 text-white hover:bg-primary hover:text-dark transition-all flex items-center justify-center text-xl font-bold">-</button>
-                  <input type="number" id="quantity" name="quantity" value="1" min="1" max="10" class="w-20 px-4 py-3 bg-[#1A1A2E]/50 border border-white/10 rounded-xl text-white text-center font-bold focus:outline-none focus:border-primary" readonly />
-                  <button type="button" onclick="incrementQty()" class="w-12 h-12 rounded-xl bg-white/10 text-white hover:bg-primary hover:text-dark transition-all flex items-center justify-center text-xl font-bold">+</button>
-                </div>
-              </div>
-
-              <!-- Contact Info -->
-              <h3 class="text-xl font-bold text-white mb-4">Datos de Contacto</h3>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div>
-                  <label class="block text-gray-400 mb-2 text-sm">Nombre *</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    class="w-full px-4 py-3 bg-[#1A1A2E]/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                    required
-                  />
-                </div>
-                <div>
-                  <label class="block text-gray-400 mb-2 text-sm">Teléfono *</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    class="w-full px-4 py-3 bg-[#1A1A2E]/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                    placeholder="+57 300 000 0000"
-                    required
-                  />
-                </div>
-                <div class="md:col-span-2">
-                  <label class="block text-gray-400 mb-2 text-sm">Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    class="w-full px-4 py-3 bg-[#1A1A2E]/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                  />
-                </div>
-              </div>
-
-              <!-- Notes -->
-              <div class="mb-8">
-                <label class="block text-gray-400 mb-2 text-sm">Notas adicionales</label>
-                <textarea
-                  id="notes"
-                  name="notes"
-                  rows="3"
-                  class="w-full px-4 py-3 bg-[#1A1A2E]/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
-                  placeholder="¿Alguna restricción o necesidad especial?"
-                ></textarea>
-              </div>
-            </div>
-          </Animation>
-        </div>
-
-        <!-- Summary -->
-        <div class="lg:col-span-1">
-          <Animation animation="fade-left" delay={200}>
-            <div class="bg-white/5 backdrop-blur-xl p-8 rounded-3xl border border-white/10 sticky top-24">
-              <h2 class="text-2xl font-bold text-white mb-6">Resumen de Reserva</h2>
-              
-              <div class="space-y-4 mb-6">
-                <div class="flex justify-between">
-                  <span class="text-gray-400">Plan:</span>
-                  <span id="summary-plan" class="text-white font-medium">No seleccionado</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-400">Fecha:</span>
-                  <span id="summary-date" class="text-white font-medium">-</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-400">Hora:</span>
-                  <span id="summary-time" class="text-white font-medium">-</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-gray-400">Personas:</span>
-                  <span id="summary-qty" class="text-white font-medium">1</span>
-                </div>
-                <div class="border-t border-white/10 pt-4 flex justify-between">
-                  <span class="text-gray-400">Precio por persona:</span>
-                  <span id="summary-price-unit" class="text-white">$0</span>
-                </div>
-                <div class="border-t border-white/10 pt-4 flex justify-between">
-                  <span class="text-white font-bold">Total:</span>
-                  <span id="summary-total" class="text-2xl font-bold text-primary">$0</span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onclick="submitBooking()"
-                class="w-full bg-gradient-to-r from-primary to-secondary text-white font-bold py-4 px-6 rounded-xl hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2"
-              >
-                <i class="bx bxl-whatsapp"></i>
-                Reservar por WhatsApp
-              </button>
-
-              <p class="text-gray-500 text-xs text-center mt-4">
-                Al reservar, recibirás una confirmación por WhatsApp
-              </p>
-            </div>
-          </Animation>
-        </div>
+      <!-- Mode Switcher: New Booking vs Pass Lookup -->
+      <div class="inline-flex p-1.5 bg-white/10 rounded-xl border border-white/15 self-start shrink-0" role="tablist" aria-label="Opciones de reserva">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-booking-mode="create"
+          class="booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap"
+        >
+          Nueva Reserva
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-booking-mode="lookup"
+          class="booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition-all whitespace-nowrap"
+        >
+          Consultar Mi Pase (QR)
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Info Section -->
-  <section class="py-16 bg-dark border-t border-white/5">
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="text-center">
-          <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-            <i class="bx bx-map-pin text-primary text-2xl"></i>
+  <!-- Main Workspace -->
+  <section class="py-12 lg:py-16 bg-subtle">
+    <div class="editorial-container">
+      <!-- Active Last Pass Banner (Hydrated if found in localStorage) -->
+      <div id="recentPassBanner" class="hidden mb-6 p-4 rounded-2xl bg-ice-50 border border-ice-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shrink-0">
+            <i class="bx bx-qr text-xl"></i>
+          </span>
+          <div>
+            <p class="text-xs font-mono text-cobalt-600 font-semibold">Pase guardado en este dispositivo</p>
+            <p class="text-sm font-display font-bold text-navy-900">Código <span id="recentPassCodeText" class="font-mono"></span></p>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Ubicación</h3>
-          <p class="text-gray-400">Malecón del Río, Vía 40 con calle 79, Barranquilla</p>
         </div>
-        <div class="text-center">
-          <div class="w-16 h-16 rounded-full bg-secondary/20 flex items-center justify-center mx-auto mb-4">
-            <i class="bx bx-time text-secondary text-2xl"></i>
+        <button type="button" id="openRecentPassBtn" class="btn-outline-blue !px-4 !py-2 !text-xs">
+          Ver pase digital
+        </button>
+      </div>
+
+      <!-- MODE 1: 3-Step Booking Configurator -->
+      <div id="createModePanel">
+        <!-- Stepper Progress Bar -->
+        <div class="grid grid-cols-3 gap-3 mb-8 bg-white border border-slate-200 rounded-2xl p-3 sm:p-4">
+          <button type="button" data-step-jump="1" class="step-indicator text-left p-2.5 sm:p-3 rounded-xl bg-ice-50 border border-cobalt-600/30 transition-all">
+            <span class="block font-mono text-[11px] font-semibold text-cobalt-600">Paso 01</span>
+            <span class="block font-display text-xs sm:text-sm font-bold text-navy-900 truncate">Plan, cupos y cupón</span>
+          </button>
+          <button type="button" data-step-jump="2" class="step-indicator text-left p-2.5 sm:p-3 rounded-xl border border-transparent hover:bg-slate-50 transition-all">
+            <span class="block font-mono text-[11px] font-semibold text-ink-500">Paso 02</span>
+            <span class="block font-display text-xs sm:text-sm font-bold text-ink-600 truncate">Pre-check-in y cascos</span>
+          </button>
+          <div class="step-indicator text-left p-2.5 sm:p-3 rounded-xl border border-transparent">
+            <span class="block font-mono text-[11px] font-semibold text-ink-500">Paso 03</span>
+            <span class="block font-display text-xs sm:text-sm font-bold text-ink-600 truncate">Pase QR confirmado</span>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Horario</h3>
-          <p class="text-gray-400">Lun-Vie: 3PM-10PM<br/>Sáb-Dom: 2PM-11PM</p>
         </div>
-        <div class="text-center">
-          <div class="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-4">
-            <i class="bx bx-phone text-accent text-2xl"></i>
+
+        <form id="bookingForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Main Column -->
+          <div class="lg:col-span-8 space-y-6">
+            <!-- STEP 1 PANEL -->
+            <div id="stepPanel1" class="space-y-6">
+              <!-- Plan Selection -->
+              <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-4 mb-6">
+                  <h2 class="font-display text-xl font-bold text-navy-900">01. Elige tu plan o ruta guiada</h2>
+                  <span class="text-xs text-ink-500">Casco e inducción incluidos</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                  {allOptions.map((opt) => (
+                    <label class="relative cursor-pointer block">
+                      <input
+                        type="radio"
+                        name="plan"
+                        value={opt.id}
+                        data-name={opt.name}
+                        data-price={opt.price}
+                        data-duration={opt.duration}
+                        class="peer sr-only"
+                      />
+                      <div class="h-full p-4 rounded-xl border border-slate-200 bg-white transition-all duration-200 hover:border-cobalt-500/50 peer-checked:border-cobalt-600 peer-checked:bg-ice-50 peer-checked:ring-2 peer-checked:ring-cobalt-600/20">
+                        <p class="text-[11px] font-mono text-cobalt-600 mb-1">{opt.group} · {opt.duration}</p>
+                        <p class="font-display text-base font-bold text-navy-900 leading-snug mb-3">{opt.name}</p>
+                        <p class="font-display text-xl font-extrabold text-navy-900 tabular-price">
+                          ${opt.price.toLocaleString('es-CO')}
+                          <span class="text-xs font-normal text-ink-500">COP</span>
+                        </p>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+                <p id="error-plan" class="hidden mt-3 text-xs font-medium text-red-600">
+                  Selecciona un plan o ruta para continuar.
+                </p>
+              </div>
+
+              <!-- Date, Live Slot Availability, Quantity & Coupon -->
+              <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="font-display text-xl font-bold text-navy-900">02. Fecha, franja horaria y cupos</h2>
+                  <span id="slotSyncStatus" class="font-mono text-xs text-cobalt-600">Consultando cupos en línea...</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  <div>
+                    <label for="booking-date" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Fecha *
+                    </label>
+                    <input
+                      type="date"
+                      id="booking-date"
+                      name="date"
+                      min={new Date().toISOString().split('T')[0]}
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    />
+                    <p id="error-date" class="hidden mt-1.5 text-xs text-red-600">Selecciona una fecha válida.</p>
+                  </div>
+
+                  <div>
+                    <label for="booking-time" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Hora de salida *
+                    </label>
+                    <select
+                      id="booking-time"
+                      name="time"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    >
+                      <option value="">Selecciona una hora</option>
+                      {timeSlots.map((slot) => (
+                        <option value={slot.value} data-base-label={slot.label}>
+                          {slot.label}
+                        </option>
+                      ))}
+                    </select>
+                    <p id="slotAvailabilityHint" class="mt-1.5 font-mono text-xs text-ink-500">Capacidad máxima por franja: 12 scooters</p>
+                    <p id="error-time" class="hidden mt-1.5 text-xs text-red-600">Selecciona una hora disponible.</p>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Scooters (1–10)
+                    </label>
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        id="qtyDecrement"
+                        aria-label="Disminuir scooters"
+                        class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-bold hover:bg-ice-100 transition-colors"
+                      >
+                        −
+                      </button>
+                      <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="10"
+                        readonly
+                        class="w-full h-11 text-center font-mono font-semibold text-navy-900 border border-slate-200 rounded-xl bg-subtle tabular-price"
+                      />
+                      <button
+                        type="button"
+                        id="qtyIncrement"
+                        aria-label="Aumentar scooters"
+                        class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-bold hover:bg-ice-100 transition-colors"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <p id="groupDiscountHint" class="mt-1.5 text-xs text-cobalt-600 font-medium hidden">
+                      10% de descuento grupal automático aplicado (5+ scooters)
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Coupon Code Box -->
+                <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div class="flex-1 max-w-sm">
+                    <label for="coupon-code" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Código promocional (opcional · ej. SEGUNDAVUELTA10)
+                    </label>
+                    <div class="flex gap-2">
+                      <input
+                        type="text"
+                        id="coupon-code"
+                        name="coupon"
+                        placeholder="Ej. SEGUNDAVUELTA10"
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-sm uppercase text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                      />
+                      <button type="button" id="applyCouponBtn" class="btn-outline-blue !px-4 !py-2.5 !text-xs">
+                        Aplicar
+                      </button>
+                    </div>
+                    <p id="couponFeedback" class="mt-1.5 text-xs text-ink-500"></p>
+                  </div>
+
+                  <button type="button" id="toStep2Btn" class="btn-primary-blue">
+                    <span>Continuar al Pre-Check-In</span>
+                    <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2 PANEL: Pre-Check-In & Waiver -->
+            <div id="stepPanel2" class="hidden space-y-6">
+              <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 class="font-display text-xl font-bold text-navy-900">03. Datos y Pre-Check-In Digital</h2>
+                    <p class="text-xs text-ink-500 mt-0.5">Agiliza tu entrega en Puerta de Oro y reserva tallas de casco.</p>
+                  </div>
+                  <button type="button" id="backToStep1Btn" class="text-xs font-display font-semibold text-cobalt-600 hover:text-navy-900">
+                    ← Cambiar plan o fecha
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="booking-name" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Nombre completo del titular *
+                    </label>
+                    <input
+                      type="text"
+                      id="booking-name"
+                      name="name"
+                      placeholder="Ej. Laura Martínez"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    />
+                    <p id="error-name" class="hidden mt-1.5 text-xs text-red-600">Ingresa tu nombre completo.</p>
+                  </div>
+
+                  <div>
+                    <label for="booking-phone" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      WhatsApp / Celular *
+                    </label>
+                    <input
+                      type="tel"
+                      id="booking-phone"
+                      name="phone"
+                      placeholder="+57 300 000 0000"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    />
+                    <p id="error-phone" class="hidden mt-1.5 text-xs text-red-600">Ingresa un número válido (mínimo 7 dígitos).</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  <div>
+                    <label for="booking-doctype" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Tipo de documento *
+                    </label>
+                    <select
+                      id="booking-doctype"
+                      name="docType"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    >
+                      <option value="CC">Cédula de Ciudadanía (CC)</option>
+                      <option value="CE">Cédula de Extranjería (CE)</option>
+                      <option value="Pasaporte">Pasaporte</option>
+                      <option value="TI">Tarjeta de Identidad (TI)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="booking-docnumber" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Número de documento *
+                    </label>
+                    <input
+                      type="text"
+                      id="booking-docnumber"
+                      name="docNumber"
+                      placeholder="Ej. 1045678912"
+                      required
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-mono text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    />
+                    <p id="error-docnumber" class="hidden mt-1.5 text-xs text-red-600">Ingresa tu documento (mín. 4 caracteres).</p>
+                  </div>
+
+                  <div>
+                    <label for="booking-email" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                      Correo electrónico (opcional)
+                    </label>
+                    <input
+                      type="email"
+                      id="booking-email"
+                      name="email"
+                      placeholder="correo@ejemplo.com"
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <!-- Dynamic Helmet Sizing per Scooter -->
+                <div class="p-5 rounded-2xl bg-subtle border border-slate-200/80 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="font-display text-sm font-bold text-navy-900">Tallas de casco higienizado</p>
+                    <span class="text-xs text-ink-500">Preparamos un casco por cada scooter</span>
+                  </div>
+                  <div id="helmetSelectorsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+                </div>
+
+                <div>
+                  <label for="booking-notes" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+                    Notas o preferencias (opcional)
+                  </label>
+                  <textarea
+                    id="booking-notes"
+                    name="notes"
+                    rows="2"
+                    placeholder="Primera vez en scooter, celebración especial o solicitud de Modo Eco..."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <!-- Digital Waiver Checkboxes -->
+                <div class="p-5 rounded-2xl bg-ice-50 border border-ice-200 space-y-3">
+                  <p class="font-display text-sm font-bold text-navy-900">Acuerdo de uso seguro en el Malecón</p>
+                  <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" id="waiverAdult" class="mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                    <span class="text-xs sm:text-sm text-ink-600 leading-relaxed">
+                      Confirmo ser mayor de edad (o acompañar presencialmente a conductores entre 12 y 17 años durante todo el recorrido).
+                    </span>
+                  </label>
+                  <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" id="waiverRules" class="mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
+                    <span class="text-xs sm:text-sm text-ink-600 leading-relaxed">
+                      Acepto usar el casco certificado en todo momento, respetar la velocidad máxima fija de 15 km/h en todo el Malecón y conducir 1 sola persona por scooter.
+                    </span>
+                  </label>
+                  <p id="error-waiver" class="hidden text-xs font-medium text-red-600">
+                    Debes aceptar ambas confirmaciones de seguridad para emitir tu pase digital.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3 PANEL: Digital Confirmed Pass & QR -->
+            <div id="stepPanel3" class="hidden">
+              <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-card">
+                <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-slate-100">
+                  <div>
+                    <p class="font-mono text-xs font-semibold text-cobalt-600 mb-1">Reserva guardada en sistema · Pase Oficial</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900">Tu pase digital está listo</h2>
+                    <p class="text-sm text-ink-600 mt-1">Presenta este código al llegar a la Estación Puerta de Oro.</p>
+                  </div>
+                  <div class="text-left sm:text-right">
+                    <p class="text-xs text-ink-500">Código de reserva</p>
+                    <p id="passCodeDisplay" class="font-mono text-2xl font-bold text-navy-900 tabular-price"></p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-7">
+                  <!-- QR SVG Box -->
+                  <div class="md:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-subtle border border-slate-200">
+                    <div id="passQrContainer" class="w-40 h-40 flex items-center justify-center"></div>
+                    <p class="font-mono text-xs text-ink-500 mt-3 text-center">Escaneo rápido en estación</p>
+                  </div>
+
+                  <!-- Pass Details -->
+                  <div class="md:col-span-7 space-y-3 text-sm">
+                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                      <span class="text-ink-500">Estado</span>
+                      <span id="passStatusText" class="font-mono font-semibold text-cobalt-600">Pendiente de salida</span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                      <span class="text-ink-500">Plan / Ruta</span>
+                      <span id="passPlanText" class="font-display font-bold text-navy-900 text-right"></span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                      <span class="text-ink-500">Fecha y hora</span>
+                      <span id="passDateTimeText" class="font-medium text-navy-900 text-right tabular-price"></span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
+                      <span class="text-ink-500">Scooters y cascos</span>
+                      <span id="passUnitsText" class="font-mono font-medium text-navy-900 text-right"></span>
+                    </div>
+                    <div class="flex items-center justify-between py-2">
+                      <span class="text-ink-500">Total a pagar en estación</span>
+                      <span id="passTotalText" class="font-display text-xl font-extrabold text-navy-900 tabular-price"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                  <a
+                    id="passWhatsappShare"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary-blue"
+                  >
+                    <i class="bx bxl-whatsapp text-lg"></i>
+                    <span>Enviar copia a nuestro WhatsApp</span>
+                  </a>
+                  <button type="button" id="createAnotherBtn" class="btn-outline-blue">
+                    Hacer otra reserva
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <h3 class="text-lg font-bold text-white mb-2">Contacto</h3>
-          <p class="text-gray-400">+57 300 123 4567<br/>scootercoopinfo@gmail.com</p>
+
+          <!-- Right Sticky Summary -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-navy-900 text-white rounded-3xl p-7 sm:p-8 shadow-elevated">
+            <p class="text-xs font-mono text-sky-400 mb-2">Resumen en tiempo real</p>
+            <h2 class="font-display text-2xl font-bold text-white mb-6">Tu reserva</h2>
+
+            <div class="space-y-3.5 text-sm pb-6 border-b border-white/15">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-400">Modalidad</span>
+                <span id="summary-plan" class="font-semibold text-white text-right">Sin seleccionar</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-400">Fecha</span>
+                <span id="summary-date" class="font-medium text-slate-200 text-right">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-400">Hora</span>
+                <span id="summary-time" class="font-medium text-slate-200 tabular-price text-right">—</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-400">Scooters</span>
+                <span id="summary-qty" class="font-mono font-semibold text-white tabular-price">1</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-slate-400">Subtotal</span>
+                <span id="summary-subtotal" class="font-mono text-slate-200 tabular-price">$0</span>
+              </div>
+              <div id="summaryDiscountRow" class="hidden items-center justify-between gap-4 text-sky-400">
+                <span id="summary-discount-label">Descuento</span>
+                <span id="summary-discount-val" class="font-mono font-semibold tabular-price">-$0</span>
+              </div>
+            </div>
+
+            <div class="py-6 flex items-baseline justify-between gap-4">
+              <span class="font-display font-semibold text-slate-200">Total estimado</span>
+              <span id="summary-total" class="font-display text-3xl font-extrabold text-sky-400 tabular-price">$0 COP</span>
+            </div>
+
+            <div id="bookingFormFeedback" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed"></div>
+
+            <button type="submit" id="submitBookingBtn" class="hidden btn-sky-on-dark w-full">
+              <span>Confirmar y Generar Pase QR</span>
+              <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+
+            <p id="step1AsideHint" class="text-xs text-slate-300 leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
+              Completa la selección de horario en el Paso 01 y haz clic en <strong class="text-white">Continuar al Pre-Check-In</strong> para finalizar y recibir tu QR.
+            </p>
+
+            <p class="text-xs text-slate-400 text-center mt-4 leading-relaxed">
+              Pago en estación (efectivo, Nequi, Daviplata o tarjeta). Cancelación sin costo hasta 2 horas antes.
+            </p>
+          </aside>
+        </form>
+      </div>
+
+      <!-- MODE 2: Pass Lookup Panel -->
+      <div id="lookupModePanel" class="hidden max-w-3xl mx-auto space-y-6">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-card">
+          <p class="eyebrow-label mb-2">Consulta instantánea</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mb-2">Verifica el estado de tu pase digital</h2>
+          <p class="text-sm text-ink-600 mb-6">
+            Ingresa el código emitido al finalizar tu reserva (por ejemplo <span class="font-mono font-semibold text-navy-900">SC-482910</span>) para ver tu horario, QR y tiempo en ruta.
+          </p>
+
+          <form id="passLookupForm" class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="lookupCodeInput"
+              placeholder="Ej. SC-A4B9K2"
+              class="flex-1 px-4 py-3.5 rounded-xl border border-slate-300 bg-white font-mono text-base uppercase text-navy-900 focus:border-cobalt-600 focus:outline-none"
+            />
+            <button type="submit" class="btn-primary-blue">
+              <span>Buscar pase</span>
+            </button>
+          </form>
+          <p id="lookupError" class="hidden mt-3 text-xs font-medium text-red-600"></p>
+        </div>
+
+        <div id="lookupResultCard" class="hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <p class="font-mono text-xs text-cobalt-600 font-semibold">Pase encontrado</p>
+              <h3 id="lookupPlanName" class="font-display text-2xl font-bold text-navy-900 mt-0.5"></h3>
+            </div>
+            <span id="lookupStatusBadge" class="font-mono text-xs font-bold px-3.5 py-2 rounded-xl bg-ice-100 text-cobalt-600"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center pt-6">
+            <div class="sm:col-span-5 flex flex-col items-center p-5 rounded-2xl bg-subtle border border-slate-200">
+              <div id="lookupQrContainer" class="w-36 h-36 flex items-center justify-center"></div>
+              <p id="lookupCodeLabel" class="font-mono text-sm font-bold text-navy-900 mt-2"></p>
+            </div>
+            <div class="sm:col-span-7 space-y-3 text-sm">
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-ink-500">Fecha y salida</span>
+                <span id="lookupDateTime" class="font-medium text-navy-900 tabular-price"></span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-ink-500">Scooters y cascos</span>
+                <span id="lookupUnits" class="font-mono font-medium text-navy-900"></span>
+              </div>
+              <div class="flex justify-between py-2 border-b border-slate-100">
+                <span class="text-ink-500">Total estimado</span>
+                <span id="lookupTotal" class="font-display font-bold text-navy-900 tabular-price"></span>
+              </div>
+              <div id="lookupTimerRow" class="hidden flex justify-between py-2">
+                <span class="text-ink-500">Tiempo restante en ruta</span>
+                <span id="lookupCountdown" class="font-mono font-bold text-cobalt-600 tabular-price"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 </Layout>
 
-<script is:inline>
-  const plans = {
-    '30min': { name: '30 Minutos', price: 25000 },
-    '40min': { name: '40 Minutos', price: 30000 },
-    '60min': { name: '1 Hora', price: 40000 }
+<script>
+  import {
+    calculatePricing,
+    createBookingTransaction,
+    getSlotCapacitiesForDate,
+    lookupPublicPass,
+    MAX_UNITS_PER_SLOT,
+    type PlanId,
+    type PublicPassRecord,
+  } from '../lib/bookingService';
+  import { buildPassQrSvg } from '../lib/qrPass';
+
+  const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.booking-mode-btn'));
+  const createModePanel = document.getElementById('createModePanel');
+  const lookupModePanel = document.getElementById('lookupModePanel');
+
+  const stepPanel1 = document.getElementById('stepPanel1');
+  const stepPanel2 = document.getElementById('stepPanel2');
+  const stepPanel3 = document.getElementById('stepPanel3');
+  const stepIndicators = Array.from(document.querySelectorAll<HTMLElement>('.step-indicator'));
+
+  const form = document.getElementById('bookingForm') as HTMLFormElement | null;
+  const radios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="plan"]'));
+  const dateInput = document.getElementById('booking-date') as HTMLInputElement | null;
+  const timeSelect = document.getElementById('booking-time') as HTMLSelectElement | null;
+  const qtyInput = document.getElementById('quantity') as HTMLInputElement | null;
+  const decBtn = document.getElementById('qtyDecrement');
+  const incBtn = document.getElementById('qtyIncrement');
+  const couponInput = document.getElementById('coupon-code') as HTMLInputElement | null;
+  const applyCouponBtn = document.getElementById('applyCouponBtn');
+  const couponFeedback = document.getElementById('couponFeedback');
+  const groupDiscountHint = document.getElementById('groupDiscountHint');
+
+  const slotSyncStatus = document.getElementById('slotSyncStatus');
+  const slotAvailabilityHint = document.getElementById('slotAvailabilityHint');
+
+  const nameInput = document.getElementById('booking-name') as HTMLInputElement | null;
+  const phoneInput = document.getElementById('booking-phone') as HTMLInputElement | null;
+  const docTypeSelect = document.getElementById('booking-doctype') as HTMLSelectElement | null;
+  const docNumberInput = document.getElementById('booking-docnumber') as HTMLInputElement | null;
+  const emailInput = document.getElementById('booking-email') as HTMLInputElement | null;
+  const notesInput = document.getElementById('booking-notes') as HTMLTextAreaElement | null;
+  const helmetContainer = document.getElementById('helmetSelectorsContainer');
+  const waiverAdult = document.getElementById('waiverAdult') as HTMLInputElement | null;
+  const waiverRules = document.getElementById('waiverRules') as HTMLInputElement | null;
+
+  const toStep2Btn = document.getElementById('toStep2Btn');
+  const backToStep1Btn = document.getElementById('backToStep1Btn');
+  const submitBookingBtn = document.getElementById('submitBookingBtn') as HTMLButtonElement | null;
+  const step1AsideHint = document.getElementById('step1AsideHint');
+  const feedbackEl = document.getElementById('bookingFormFeedback');
+
+  const summaryPlan = document.getElementById('summary-plan');
+  const summaryDate = document.getElementById('summary-date');
+  const summaryTime = document.getElementById('summary-time');
+  const summaryQty = document.getElementById('summary-qty');
+  const summarySubtotal = document.getElementById('summary-subtotal');
+  const summaryDiscountRow = document.getElementById('summaryDiscountRow');
+  const summaryDiscountLabel = document.getElementById('summary-discount-label');
+  const summaryDiscountVal = document.getElementById('summary-discount-val');
+  const summaryTotal = document.getElementById('summary-total');
+
+  const recentPassBanner = document.getElementById('recentPassBanner');
+  const recentPassCodeText = document.getElementById('recentPassCodeText');
+  const openRecentPassBtn = document.getElementById('openRecentPassBtn');
+
+  let selectedRadio: HTMLInputElement | null = null;
+  let slotBookedMap: Record<string, number> = {};
+  let appliedCoupon = '';
+  let currentStep = 1;
+  let lookupTimerHandle: number | null = null;
+
+  const formatTime12 = (time24: string) => {
+    if (!time24) return '—';
+    const [hStr, mStr] = time24.split(':');
+    const h = parseInt(hStr, 10);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const h12 = h % 12 || 12;
+    return `${h12}:${mStr} ${ampm}`;
   };
 
-  let selectedPlan = null;
-  let currentPrice = 0;
-  let currentDuration = '';
+  const formatDateEs = (isoDate: string) => {
+    if (!isoDate) return '—';
+    const [y, m, d] = isoDate.split('-').map((n) => parseInt(n, 10));
+    const dt = new Date(y, m - 1, d);
+    return dt.toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
+  };
 
-  // Plan selection
-  document.querySelectorAll('input[name="plan"]').forEach(radio => {
-    radio.addEventListener('change', function() {
-      selectedPlan = this.value;
-      currentPrice = parseInt(this.dataset.price);
-      currentDuration = this.dataset.duration;
+  const statusLabels: Record<string, string> = {
+    pending: 'Pendiente en estación',
+    in_route: 'En ruta en el Malecón',
+    completed: 'Recorrido finalizado',
+    cancelled: 'Cancelada',
+  };
+
+  const setBookingMode = (mode: 'create' | 'lookup') => {
+    modeBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-booking-mode') === mode;
+      btn.setAttribute('aria-selected', String(active));
+      btn.className = active
+        ? 'booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap'
+        : 'booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition-all whitespace-nowrap';
+    });
+    createModePanel?.classList.toggle('hidden', mode !== 'create');
+    lookupModePanel?.classList.toggle('hidden', mode !== 'lookup');
+  };
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = btn.getAttribute('data-booking-mode') === 'lookup' ? 'lookup' : 'create';
+      setBookingMode(m);
+    });
+  });
+
+  const setStep = (step: number) => {
+    currentStep = step;
+    stepPanel1?.classList.toggle('hidden', step !== 1);
+    stepPanel2?.classList.toggle('hidden', step !== 2);
+    stepPanel3?.classList.toggle('hidden', step !== 3);
+
+    submitBookingBtn?.classList.toggle('hidden', step !== 2);
+    step1AsideHint?.classList.toggle('hidden', step !== 1);
+
+    stepIndicators.forEach((el, idx) => {
+      const stepNum = idx + 1;
+      const isCurrent = stepNum === step;
+      const isDone = stepNum < step;
+      const labelNum = el.querySelector('span:first-child');
+      const labelTitle = el.querySelector('span:last-child');
+      if (isCurrent) {
+        el.className = 'step-indicator text-left p-2.5 sm:p-3 rounded-xl bg-ice-50 border border-cobalt-600/30 transition-all';
+        if (labelNum) labelNum.className = 'block font-mono text-[11px] font-semibold text-cobalt-600';
+        if (labelTitle) labelTitle.className = 'block font-display text-xs sm:text-sm font-bold text-navy-900 truncate';
+      } else if (isDone) {
+        el.className = 'step-indicator text-left p-2.5 sm:p-3 rounded-xl bg-subtle border border-slate-200 transition-all';
+        if (labelNum) labelNum.className = 'block font-mono text-[11px] font-semibold text-cobalt-600';
+        if (labelTitle) labelTitle.className = 'block font-display text-xs sm:text-sm font-bold text-navy-900 truncate';
+      } else {
+        el.className = 'step-indicator text-left p-2.5 sm:p-3 rounded-xl border border-transparent transition-all';
+        if (labelNum) labelNum.className = 'block font-mono text-[11px] font-semibold text-ink-500';
+        if (labelTitle) labelTitle.className = 'block font-display text-xs sm:text-sm font-bold text-ink-600 truncate';
+      }
+    });
+    window.scrollTo({ top: 180, behavior: 'smooth' });
+  };
+
+  const renderHelmetSelectors = () => {
+    if (!helmetContainer) return;
+    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
+    const existingValues = Array.from(helmetContainer.querySelectorAll<HTMLSelectElement>('select')).map((s) => s.value);
+    helmetContainer.innerHTML = '';
+
+    for (let i = 0; i < qty; i++) {
+      const wrapper = document.createElement('div');
+      const label = document.createElement('label');
+      label.className = 'block text-[11px] font-mono text-ink-500 mb-1';
+      label.textContent = `Scooter ${i + 1}`;
+      const sel = document.createElement('select');
+      sel.className = 'helmet-size-select w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none';
+      ['S', 'M', 'L'].forEach((sz) => {
+        const opt = document.createElement('option');
+        opt.value = sz;
+        opt.textContent = sz === 'S' ? 'Talla S' : sz === 'M' ? 'Talla M' : 'Talla L';
+        if ((existingValues[i] || 'M') === sz) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      wrapper.appendChild(label);
+      wrapper.appendChild(sel);
+      helmetContainer.appendChild(wrapper);
+    }
+  };
+
+  const updateSlotOptionsUI = () => {
+    if (!timeSelect) return;
+    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
+    Array.from(timeSelect.options).forEach((opt) => {
+      if (!opt.value) return;
+      const base = opt.getAttribute('data-base-label') || opt.textContent || opt.value;
+      const booked = slotBookedMap[opt.value] || 0;
+      const remaining = Math.max(0, MAX_UNITS_PER_SLOT - booked);
+      opt.disabled = remaining < qty;
+      opt.textContent = remaining === 0 ? `${base} · Agotado` : `${base} · ${remaining} disp.`;
+    });
+
+    const selectedTime = timeSelect.value;
+    if (selectedTime && slotAvailabilityHint) {
+      const booked = slotBookedMap[selectedTime] || 0;
+      const remaining = Math.max(0, MAX_UNITS_PER_SLOT - booked);
+      slotAvailabilityHint.textContent =
+        remaining >= qty
+          ? `Quedan ${remaining} de ${MAX_UNITS_PER_SLOT} scooters disponibles en esta franja`
+          : `Solo quedan ${remaining} scooters disponibles; reduce cantidad o elige otra hora`;
+      slotAvailabilityHint.className =
+        remaining >= qty ? 'mt-1.5 font-mono text-xs text-cobalt-600' : 'mt-1.5 font-mono text-xs text-red-600';
+    }
+  };
+
+  const refreshSlotAvailability = async () => {
+    const dateVal = dateInput?.value;
+    if (!dateVal) return;
+    if (slotSyncStatus) slotSyncStatus.textContent = 'Actualizando cupos...';
+    try {
+      slotBookedMap = await getSlotCapacitiesForDate(dateVal);
+      if (slotSyncStatus) slotSyncStatus.textContent = 'Cupos sincronizados en vivo';
+    } catch {
+      slotBookedMap = {};
+      if (slotSyncStatus) slotSyncStatus.textContent = 'Capacidad estándar (12 unidades)';
+    }
+    updateSlotOptionsUI();
+  };
+
+  const updateSummary = () => {
+    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
+    if (qtyInput) qtyInput.value = String(qty);
+    groupDiscountHint?.classList.toggle('hidden', qty < 5);
+
+    const planId = (selectedRadio?.value || '40min') as PlanId;
+    const planName = selectedRadio?.getAttribute('data-name') || 'Sin seleccionar';
+    const pricing = calculatePricing(planId, qty, appliedCoupon);
+
+    if (summaryPlan) summaryPlan.textContent = planName;
+    if (summaryDate) summaryDate.textContent = formatDateEs(dateInput?.value || '');
+    if (summaryTime) summaryTime.textContent = formatTime12(timeSelect?.value || '');
+    if (summaryQty) summaryQty.textContent = String(qty);
+    if (summarySubtotal) summarySubtotal.textContent = `$${pricing.subtotal.toLocaleString('es-CO')}`;
+
+    if (pricing.discountAmount > 0 && summaryDiscountRow && summaryDiscountLabel && summaryDiscountVal) {
+      summaryDiscountRow.classList.remove('hidden');
+      summaryDiscountRow.classList.add('flex');
+      summaryDiscountLabel.textContent = pricing.discountLabel;
+      summaryDiscountVal.textContent = `-$${pricing.discountAmount.toLocaleString('es-CO')}`;
+    } else if (summaryDiscountRow) {
+      summaryDiscountRow.classList.add('hidden');
+      summaryDiscountRow.classList.remove('flex');
+    }
+
+    if (summaryTotal) summaryTotal.textContent = `$${pricing.totalPrice.toLocaleString('es-CO')} COP`;
+    renderHelmetSelectors();
+    updateSlotOptionsUI();
+  };
+
+  const validateStep1 = (): boolean => {
+    let valid = true;
+    const dateVal = dateInput?.value || '';
+    const timeVal = timeSelect?.value || '';
+    const qty = parseInt(qtyInput?.value || '1', 10);
+
+    if (!selectedRadio) {
+      document.getElementById('error-plan')?.classList.remove('hidden');
+      valid = false;
+    }
+    if (!dateVal) {
+      document.getElementById('error-date')?.classList.remove('hidden');
+      valid = false;
+    }
+    if (!timeVal) {
+      document.getElementById('error-time')?.classList.remove('hidden');
+      valid = false;
+    } else {
+      const remaining = Math.max(0, MAX_UNITS_PER_SLOT - (slotBookedMap[timeVal] || 0));
+      if (remaining < qty) {
+        document.getElementById('error-time')?.classList.remove('hidden');
+        valid = false;
+      }
+    }
+    return valid;
+  };
+
+  // Hydrate URL params & localStorage recent pass
+  const params = new URLSearchParams(window.location.search);
+  const paramPlan = params.get('plan');
+  const paramQty = parseInt(params.get('qty') || '1', 10);
+  const paramPass = params.get('codigo');
+
+  if (!Number.isNaN(paramQty) && qtyInput) {
+    qtyInput.value = String(Math.min(10, Math.max(1, paramQty)));
+  }
+
+  const defaultPlan = radios.find((r) => r.value === paramPlan) || radios.find((r) => r.value === '40min');
+  if (defaultPlan) {
+    defaultPlan.checked = true;
+    selectedRadio = defaultPlan;
+  }
+
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().split('T')[0];
+  }
+
+  try {
+    const savedPass = localStorage.getItem('scootercoop_last_pass');
+    if (savedPass && recentPassBanner && recentPassCodeText) {
+      recentPassCodeText.textContent = savedPass;
+      recentPassBanner.classList.remove('hidden');
+    }
+  } catch {
+    // Ignore storage read error
+  }
+
+  radios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      selectedRadio = radio;
+      document.getElementById('error-plan')?.classList.add('hidden');
       updateSummary();
     });
   });
 
-  // Date/Time selection
-  document.getElementById('booking-date').addEventListener('change', updateSummary);
-  document.getElementById('booking-time').addEventListener('change', updateSummary);
+  dateInput?.addEventListener('change', () => {
+    document.getElementById('error-date')?.classList.add('hidden');
+    updateSummary();
+    refreshSlotAvailability();
+  });
 
-  function updateSummary() {
-    const date = document.getElementById('booking-date').value;
-    const time = document.getElementById('booking-time').value;
-    const qty = parseInt(document.getElementById('quantity').value) || 1;
+  timeSelect?.addEventListener('change', () => {
+    document.getElementById('error-time')?.classList.add('hidden');
+    updateSummary();
+  });
 
-    document.getElementById('summary-plan').textContent = selectedPlan ? plans[selectedPlan].name : 'No seleccionado';
-    document.getElementById('summary-date').textContent = date ? new Date(date).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }) : '-';
-    document.getElementById('summary-time').textContent = time ? formatTime(time) : '-';
-    document.getElementById('summary-qty').textContent = qty;
-    document.getElementById('summary-price-unit').textContent = currentPrice ? `$${currentPrice.toLocaleString('es-CO')} COP` : '$0';
-    document.getElementById('summary-total').textContent = currentPrice ? `$${(currentPrice * qty).toLocaleString('es-CO')} COP` : '$0';
-  }
+  decBtn?.addEventListener('click', () => {
+    if (!qtyInput) return;
+    qtyInput.value = String(Math.max(1, parseInt(qtyInput.value || '1', 10) - 1));
+    updateSummary();
+  });
 
-  function formatTime(time) {
-    const [hours, minutes] = time.split(':');
-    const hour = parseInt(hours);
-    const ampm = hour >= 12 ? 'PM' : 'AM';
-    const hour12 = hour % 12 || 12;
-    return `${hour12}:${minutes} ${ampm}`;
-  }
+  incBtn?.addEventListener('click', () => {
+    if (!qtyInput) return;
+    qtyInput.value = String(Math.min(10, parseInt(qtyInput.value || '1', 10) + 1));
+    updateSummary();
+  });
 
-  function incrementQty() {
-    const input = document.getElementById('quantity');
-    if (parseInt(input.value) < 10) {
-      input.value = parseInt(input.value) + 1;
+  applyCouponBtn?.addEventListener('click', () => {
+    const code = (couponInput?.value || '').trim().toUpperCase();
+    if (!code) {
+      appliedCoupon = '';
+      if (couponFeedback) {
+        couponFeedback.textContent = 'Ingresa SEGUNDAVUELTA10 o MALECON15.';
+        couponFeedback.className = 'mt-1.5 text-xs text-ink-500';
+      }
       updateSummary();
+      return;
     }
-  }
-
-  function decrementQty() {
-    const input = document.getElementById('quantity');
-    if (parseInt(input.value) > 1) {
-      input.value = parseInt(input.value) - 1;
-      updateSummary();
+    if (code === 'SEGUNDAVUELTA10' || code === 'MALECON15') {
+      appliedCoupon = code;
+      if (couponFeedback) {
+        couponFeedback.textContent = `Cupón ${code} aplicado correctamente.`;
+        couponFeedback.className = 'mt-1.5 text-xs font-semibold text-cobalt-600';
+      }
+    } else {
+      appliedCoupon = '';
+      if (couponFeedback) {
+        couponFeedback.textContent = 'Código no reconocido. Prueba SEGUNDAVUELTA10.';
+        couponFeedback.className = 'mt-1.5 text-xs text-red-600';
+      }
     }
-  }
+    updateSummary();
+  });
 
-  function submitBooking() {
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const date = document.getElementById('booking-date').value;
-    const time = document.getElementById('booking-time').value;
-    const qty = document.getElementById('quantity').value;
+  toStep2Btn?.addEventListener('click', () => {
+    if (!validateStep1()) {
+      if (feedbackEl) {
+        feedbackEl.textContent = 'Selecciona fecha y una franja horaria con cupos disponibles.';
+        feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
+        feedbackEl.classList.remove('hidden');
+      }
+      return;
+    }
+    feedbackEl?.classList.add('hidden');
+    setStep(2);
+  });
 
-    if (!selectedPlan || !name || !phone || !date || !time) {
-      alert('Por favor completa todos los campos requeridos');
+  backToStep1Btn?.addEventListener('click', () => setStep(1));
+
+  document.querySelectorAll('[data-step-jump="1"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (currentStep === 2) setStep(1);
+    });
+  });
+
+  document.querySelectorAll('[data-step-jump="2"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (currentStep === 1 && validateStep1()) setStep(2);
+    });
+  });
+
+  nameInput?.addEventListener('input', () => document.getElementById('error-name')?.classList.add('hidden'));
+  phoneInput?.addEventListener('input', () => document.getElementById('error-phone')?.classList.add('hidden'));
+  docNumberInput?.addEventListener('input', () => document.getElementById('error-docnumber')?.classList.add('hidden'));
+
+  const renderConfirmedPass = (pass: PublicPassRecord) => {
+    const codeEl = document.getElementById('passCodeDisplay');
+    const qrEl = document.getElementById('passQrContainer');
+    const statusEl = document.getElementById('passStatusText');
+    const planEl = document.getElementById('passPlanText');
+    const dtEl = document.getElementById('passDateTimeText');
+    const unitsEl = document.getElementById('passUnitsText');
+    const totalEl = document.getElementById('passTotalText');
+    const waShare = document.getElementById('passWhatsappShare');
+
+    if (codeEl) codeEl.textContent = pass.code;
+    if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
+    if (statusEl) statusEl.textContent = statusLabels[pass.status] || pass.status;
+    if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
+    if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
+    if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos: ${pass.helmetSizes.join(', ')}`;
+    if (totalEl) totalEl.textContent = `$${pass.totalPrice.toLocaleString('es-CO')} COP`;
+
+    if (waShare) {
+      const msg = [
+        '*Reserva Confirmada - ScooterCoop*',
+        `*Código:* ${pass.code}`,
+        `*Plan:* ${pass.planName}`,
+        `*Fecha:* ${formatDateEs(pass.date)}`,
+        `*Hora:* ${formatTime12(pass.time)}`,
+        `*Scooters:* ${pass.qty} (Cascos ${pass.helmetSizes.join(', ')})`,
+        `*Total:* $${pass.totalPrice.toLocaleString('es-CO')} COP`,
+      ].join('\n');
+      waShare.setAttribute('href', `https://wa.me/573001234567?text=${encodeURIComponent(msg)}`);
+    }
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validateStep1()) {
+      setStep(1);
       return;
     }
 
-    const planName = plans[selectedPlan].name;
-    const total = (plans[selectedPlan].price * parseInt(qty)).toLocaleString('es-CO');
-    const formattedDate = new Date(date).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    const formattedTime = formatTime(time);
+    const name = (nameInput?.value || '').trim();
+    const phone = (phoneInput?.value || '').trim();
+    const docNum = (docNumberInput?.value || '').trim();
+    const email = (emailInput?.value || '').trim();
+    const notes = (notesInput?.value || '').trim();
+    const docType = (docTypeSelect?.value || 'CC') as 'CC' | 'CE' | 'Pasaporte' | 'TI';
+    const adultOk = Boolean(waiverAdult?.checked);
+    const rulesOk = Boolean(waiverRules?.checked);
 
-    const message = `*Nueva Reserva - ScooterCoop*%0A%0A*Nombre:* ${name}%0A*Teléfono:* ${phone}%0A*Plan:* ${planName}%0A*Fecha:* ${formattedDate}%0A*Hora:* ${formattedTime}%0A*Personas:* ${qty}%0A*Total:* $${total} COP`;
+    let hasErr = false;
+    if (name.length < 2) {
+      document.getElementById('error-name')?.classList.remove('hidden');
+      hasErr = true;
+    }
+    if (phone.replace(/\D/g, '').length < 7) {
+      document.getElementById('error-phone')?.classList.remove('hidden');
+      hasErr = true;
+    }
+    if (docNum.length < 4) {
+      document.getElementById('error-docnumber')?.classList.remove('hidden');
+      hasErr = true;
+    }
+    if (!adultOk || !rulesOk) {
+      document.getElementById('error-waiver')?.classList.remove('hidden');
+      hasErr = true;
+    } else {
+      document.getElementById('error-waiver')?.classList.add('hidden');
+    }
 
-    const whatsappUrl = `https://wa.me/573001234567?text=${message}`;
-    window.open(whatsappUrl, '_blank');
+    if (hasErr) {
+      if (feedbackEl) {
+        feedbackEl.textContent = 'Completa tus datos de pre-check-in y acepta el acuerdo de uso.';
+        feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
+        feedbackEl.classList.remove('hidden');
+      }
+      return;
+    }
+
+    const helmetSizes = Array.from(document.querySelectorAll<HTMLSelectElement>('.helmet-size-select')).map((s) => s.value);
+    const planId = (selectedRadio?.value || '40min') as PlanId;
+    const dateVal = dateInput?.value || '';
+    const timeVal = timeSelect?.value || '';
+    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
+
+    if (submitBookingBtn) {
+      submitBookingBtn.disabled = true;
+      submitBookingBtn.classList.add('opacity-70');
+    }
+    feedbackEl?.classList.add('hidden');
+
+    try {
+      const pass = await createBookingTransaction({
+        planId,
+        date: dateVal,
+        time: timeVal,
+        qty,
+        couponCode: appliedCoupon,
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: email,
+        docType,
+        docNumber: docNum,
+        helmetSizes,
+        notes,
+        adultConfirmed: true,
+        waiverAccepted: true,
+      });
+
+      try {
+        localStorage.setItem('scootercoop_last_pass', pass.code);
+        if (recentPassCodeText) recentPassCodeText.textContent = pass.code;
+        recentPassBanner?.classList.remove('hidden');
+      } catch {
+        // Ignore storage write issue
+      }
+
+      renderConfirmedPass(pass);
+      await refreshSlotAvailability();
+      setStep(3);
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : '';
+      if (feedbackEl) {
+        if (msg.startsWith('CAPACITY_EXCEEDED:')) {
+          const left = msg.split(':')[1] || '0';
+          feedbackEl.textContent = `Cupos insuficientes en este horario (quedan ${left} unidades). Elige otra hora en el Paso 01.`;
+          refreshSlotAvailability();
+        } else {
+          feedbackEl.textContent = 'No pudimos registrar la reserva en este momento. Intenta de nuevo o escríbenos por WhatsApp.';
+        }
+        feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
+        feedbackEl.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBookingBtn) {
+        submitBookingBtn.disabled = false;
+        submitBookingBtn.classList.remove('opacity-70');
+      }
+    }
+  });
+
+  document.getElementById('createAnotherBtn')?.addEventListener('click', () => {
+    setStep(1);
+  });
+
+  // Pass lookup flow
+  const lookupForm = document.getElementById('passLookupForm');
+  const lookupInput = document.getElementById('lookupCodeInput') as HTMLInputElement | null;
+  const lookupError = document.getElementById('lookupError');
+  const lookupResultCard = document.getElementById('lookupResultCard');
+
+  const performLookup = async (rawCode: string) => {
+    const code = rawCode.trim().toUpperCase();
+    lookupError?.classList.add('hidden');
+    if (lookupTimerHandle) {
+      window.clearInterval(lookupTimerHandle);
+      lookupTimerHandle = null;
+    }
+
+    if (!/^SC-[A-Z0-9]+$/.test(code)) {
+      if (lookupError) {
+        lookupError.textContent = 'Ingresa un código válido con formato SC-XXXXXX.';
+        lookupError.classList.remove('hidden');
+      }
+      lookupResultCard?.classList.add('hidden');
+      return;
+    }
+
+    try {
+      const pass = await lookupPublicPass(code);
+      if (!pass) {
+        if (lookupError) {
+          lookupError.textContent = `No encontramos un pase activo con el código ${code}.`;
+          lookupError.classList.remove('hidden');
+        }
+        lookupResultCard?.classList.add('hidden');
+        return;
+      }
+
+      const planEl = document.getElementById('lookupPlanName');
+      const statusEl = document.getElementById('lookupStatusBadge');
+      const qrEl = document.getElementById('lookupQrContainer');
+      const codeEl = document.getElementById('lookupCodeLabel');
+      const dtEl = document.getElementById('lookupDateTime');
+      const unitsEl = document.getElementById('lookupUnits');
+      const totalEl = document.getElementById('lookupTotal');
+      const timerRow = document.getElementById('lookupTimerRow');
+      const countdownEl = document.getElementById('lookupCountdown');
+
+      if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
+      if (statusEl) statusEl.textContent = statusLabels[pass.status] || pass.status;
+      if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
+      if (codeEl) codeEl.textContent = pass.code;
+      if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
+      if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos ${pass.helmetSizes.join(', ')}`;
+      if (totalEl) totalEl.textContent = `$${pass.totalPrice.toLocaleString('es-CO')} COP`;
+
+      if (pass.status === 'in_route' && pass.endsAt && timerRow && countdownEl) {
+        timerRow.classList.remove('hidden');
+        const endMs = pass.endsAt.toMillis();
+        const tick = () => {
+          const remSec = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
+          const mins = Math.floor(remSec / 60);
+          const secs = remSec % 60;
+          countdownEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        };
+        tick();
+        lookupTimerHandle = window.setInterval(tick, 1000);
+      } else {
+        timerRow?.classList.add('hidden');
+      }
+
+      lookupResultCard?.classList.remove('hidden');
+    } catch {
+      if (lookupError) {
+        lookupError.textContent = 'Error consultando el pase. Verifica tu conexión e intenta nuevamente.';
+        lookupError.classList.remove('hidden');
+      }
+    }
+  };
+
+  lookupForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    performLookup(lookupInput?.value || '');
+  });
+
+  openRecentPassBtn?.addEventListener('click', () => {
+    const saved = recentPassCodeText?.textContent || '';
+    if (saved && lookupInput) {
+      lookupInput.value = saved;
+      setBookingMode('lookup');
+      performLookup(saved);
+    }
+  });
+
+  if (paramPass && lookupInput) {
+    lookupInput.value = paramPass;
+    setBookingMode('lookup');
+    performLookup(paramPass);
   }
+
+  updateSummary();
+  refreshSlotAvailability();
 </script>

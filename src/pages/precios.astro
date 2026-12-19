@@ -1,368 +1,280 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import MemphisCard from "../components/MemphisCard.astro";
-import MemphisButton from "../components/MemphisButton.astro";
+import Layout from '../layouts/Layout.astro';
+import ActionButton from '../components/ActionButton.astro';
+import { RENTAL_PLANS, GUIDED_ROUTES } from '../data/catalog';
 ---
 
-<Layout title="Precios" description="Tarifas de alquiler de scooters eléctricos en el Malecón de Barranquilla">
-  <!-- Hero Section -->
-  <section class="hero-memphis">
-    <div class="hero-pattern"></div>
-    <div class="hero-deco hero-deco-1"></div>
-    <div class="hero-deco hero-deco-2"></div>
-
-    <div class="container mx-auto px-4 py-32 relative z-10">
-      <h1 class="hero-title-memphis text-center">
-        NUESTROS<br/>
-        <span class="text-yellow">PRECIOS</span>
+<Layout
+  title="Precios"
+  description="Tarifas transparentes para alquiler de scooters eléctricos y tours guiados en el Malecón de Barranquilla."
+  schemaType="product"
+>
+  <!-- Editorial Hero -->
+  <section class="bg-navy-900 text-white py-20 lg:py-24 border-b border-navy-800">
+    <div class="editorial-container max-w-4xl text-center" data-reveal>
+      <p class="text-xs font-mono font-semibold text-sky-400 mb-4">Tarifas Transparentes · Pesos Colombianos</p>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5">
+        Planes individuales y grupales sin cargos ocultos
       </h1>
-      <p class="hero-desc-memphis text-center">Tarifas transparentes para tu aventura por el Malecón</p>
+      <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+        Todos los planes incluyen casco certificado, inducción técnica y acompañamiento en ruta. Aceptamos efectivo, Nequi, Daviplata y tarjetas.
+      </p>
     </div>
   </section>
 
-  <!-- Pricing Section -->
-  <section class="py-24 bg-cream">
-    <div class="container mx-auto px-4">
-      <!-- Individual Plans -->
-      <div class="text-center mb-16">
-        <h2 class="section-title">PLANES INDIVIDUALES</h2>
-        <p class="section-subtitle">Elige la duración perfecta para tu recorrido</p>
+  <!-- Individual Plans -->
+  <section class="py-20 lg:py-24 bg-canvas">
+    <div class="editorial-container">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12" data-reveal>
+        <div>
+          <p class="eyebrow-label mb-2">Alquiler individual</p>
+          <h2 class="section-heading">Elige tu duración</h2>
+        </div>
+        <p class="text-sm text-ink-500">El tiempo inicia después de tu inducción práctica.</p>
       </div>
 
-      <div class="pricing-grid-memphis">
-        <!-- Plan Básico -->
-        <MemphisCard variant="blue" class="pricing-card-memphis" data-aos="fade-up" data-aos-delay="100">
-          <div class="pricing-header-memphis">
-            <h3 class="pricing-title-memphis">BÁSICO</h3>
-            <span class="pricing-duration-memphis">30 minutos</span>
-          </div>
-          <div class="pricing-price-memphis">
-            <span class="price-currency-memphis">$</span>
-            <span class="price-amount-memphis text-blue">25.000</span>
-            <span class="price-currency-memphis">COP</span>
-          </div>
-          <ul class="pricing-features-memphis pricing-features-blue">
-            <li><i class="bx bx-helmet"></i> Casco de seguridad</li>
-            <li><i class="bx bx-user-voice"></i> Inducción técnica</li>
-            <li><i class="bx bx-map"></i> Guía de puntos turísticos</li>
-            <li><i class="bx bx-user-follow"></i> Acompañamiento</li>
-          </ul>
-          <MemphisButton href="/contacto?servicio=30min" variant="outline" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {RENTAL_PLANS.map((plan, idx) => (
+          <div data-reveal="kinetic" style={`transition-delay: ${idx * 90}ms`}>
+            <article
+              data-tilt="4"
+              class:list={[
+                'ae-card-glow h-full rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 ease-editorial',
+                plan.featured
+                  ? 'bg-navy-900 text-white border border-navy-800 shadow-elevated'
+                  : 'surface-card',
+              ]}
+            >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class:list={['font-mono text-xs font-semibold', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}>
+                  {plan.tier}
+                </span>
+                {plan.featured && (
+                  <span class="text-xs font-medium text-sky-400">Recomendado</span>
+                )}
+              </div>
 
-        <!-- Plan Estándar -->
-        <MemphisCard variant="yellow" class="pricing-card-memphis featured" data-aos="fade-up" data-aos-delay="200">
-          <div class="popular-badge">MÁS POPULAR</div>
-          <div class="pricing-header-memphis">
-            <h3 class="pricing-title-memphis">ESTÁNDAR</h3>
-            <span class="pricing-duration-memphis">40 minutos</span>
-          </div>
-          <div class="pricing-price-memphis">
-            <span class="price-currency-memphis">$</span>
-            <span class="price-amount-memphis text-yellow">30.000</span>
-            <span class="price-currency-memphis">COP</span>
-          </div>
-          <ul class="pricing-features-memphis pricing-features-yellow">
-            <li><i class="bx bx-helmet"></i> Casco de seguridad</li>
-            <li><i class="bx bx-user-voice"></i> Inducción técnica</li>
-            <li><i class="bx bx-map"></i> Guía de puntos turísticos</li>
-            <li><i class="bx bx-user-follow"></i> Acompañamiento</li>
-          </ul>
-          <MemphisButton href="/contacto?servicio=40min" variant="primary" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
+              <h3 class:list={['font-display text-2xl font-bold mb-2', plan.featured ? 'text-white' : 'text-navy-900']}>
+                {plan.name}
+              </h3>
+              <p class:list={['text-sm leading-relaxed mb-6', plan.featured ? 'text-slate-300' : 'text-ink-600']}>
+                {plan.summary}
+              </p>
 
-        <!-- Plan Premium -->
-        <MemphisCard variant="pink" class="pricing-card-memphis" data-aos="fade-up" data-aos-delay="300">
-          <div class="pricing-header-memphis">
-            <h3 class="pricing-title-memphis">PREMIUM</h3>
-            <span class="pricing-duration-memphis">60 minutos</span>
-          </div>
-          <div class="pricing-price-memphis">
-            <span class="price-currency-memphis">$</span>
-            <span class="price-amount-memphis text-pink">40.000</span>
-            <span class="price-currency-memphis">COP</span>
-          </div>
-          <ul class="pricing-features-memphis pricing-features-pink">
-            <li><i class="bx bx-helmet"></i> Casco de seguridad</li>
-            <li><i class="bx bx-user-voice"></i> Inducción técnica</li>
-            <li><i class="bx bx-map"></i> Guía de puntos turísticos</li>
-            <li><i class="bx bx-user-follow"></i> Acompañamiento</li>
-          </ul>
-          <MemphisButton href="/contacto?servicio=60min" variant="outline" class="w-full">RESERVAR</MemphisButton>
-        </MemphisCard>
-      </div>
+              <div class:list={['pb-6 mb-6 border-b', plan.featured ? 'border-white/15' : 'border-slate-100']}>
+                <span class:list={['font-display text-4xl font-extrabold tabular-price', plan.featured ? 'text-white' : 'text-navy-900']}>
+                  ${plan.price.toLocaleString('es-CO')}
+                </span>
+                <span class:list={['text-sm ml-1.5', plan.featured ? 'text-slate-400' : 'text-ink-500']}>COP</span>
+              </div>
 
-      <!-- Group Plans -->
-      <div class="mt-24">
-        <div class="text-center mb-12">
-          <h2 class="section-title">PLANES GRUPALES</h2>
-          <p class="section-subtitle">Experiencias perfectas para compartir</p>
-        </div>
-
-        <div class="group-grid-memphis">
-          <!-- Tours Grupales -->
-          <MemphisCard variant="yellow" class="group-card-memphis" data-aos="fade-up" data-aos-delay="100">
-            <div class="group-icon-memphis group-icon-yellow">
-              <i class="bx bx-group text-2xl"></i>
+              <ul class="space-y-3 mb-8">
+                {plan.features.map((feat) => (
+                  <li class:list={['flex items-start gap-2.5 text-sm', plan.featured ? 'text-slate-200' : 'text-ink-600']}>
+                    <i class:list={['bx bx-check text-lg shrink-0 mt-0.5', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}></i>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h3 class="group-title-memphis">TOURS GUIADOS</h3>
-            <p class="group-subtitle-memphis">Amigos y Familia</p>
-            <div class="group-price-memphis">
-              <span class="price-amount-memphis text-yellow">$40.000</span>
-              <span class="price-unit-memphis">/ persona</span>
-            </div>
-            <p class="group-min-memphis">Mínimo 5 personas</p>
-            <ul class="group-features-memphis group-features-yellow">
-              <li><i class="bx bx-time-five"></i> 1h 30min de recorrido</li>
-              <li><i class="bx bx-user-voice"></i> Guía privado exclusivo</li>
-              <li><i class="bx bx-camera"></i> Fotos grupales incluidas</li>
-              <li><i class="bx bx-map-alt"></i> Ruta personalizada</li>
-            </ul>
-            <MemphisButton href="/contacto?servicio=tour-grupal" variant="primary" class="w-full">SOLICITAR INFO</MemphisButton>
-          </MemphisCard>
 
-          <!-- Corporativo -->
-          <MemphisCard variant="coral" class="group-card-memphis" data-aos="fade-up" data-aos-delay="200">
-            <div class="group-icon-memphis group-icon-coral">
-              <i class="bx bx-briefcase-alt-2 text-2xl"></i>
-            </div>
-            <h3 class="group-title-memphis">CORPORATIVO</h3>
-            <p class="group-subtitle-memphis">Empresas y Eventos</p>
-            <div class="group-price-memphis">
-              <span class="price-amount-memphis text-coral">A Medida</span>
-            </div>
-            <p class="group-min-memphis">Cotización personalizada</p>
-            <ul class="group-features-memphis group-features-coral">
-              <li><i class="bx bx-group"></i> Team Building</li>
-              <li><i class="bx bx-flag"></i> Branding con tu marca</li>
-              <li><i class="bx bx-video"></i> Cobertura drone y video</li>
-              <li><i class="bx bx-coffee"></i> Catering opcional</li>
-            </ul>
-            <MemphisButton href="/contacto?servicio=corporativo" variant="accent" class="w-full">COTIZAR</MemphisButton>
-          </MemphisCard>
-        </div>
+            <ActionButton
+              href={`/reservas?plan=${plan.id}`}
+              variant={plan.featured ? 'sky' : 'primary'}
+              class="w-full"
+            >
+              Elegir {plan.duration}
+            </ActionButton>
+            </article>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-24 relative overflow-hidden bg-cream">
-    <div class="cta-deco-memphis cta-deco-1"></div>
-    <div class="cta-deco-memphis cta-deco-2"></div>
-    <div class="cta-deco-memphis cta-deco-3"></div>
+  <!-- Interactive Quick Estimator -->
+  <section class="py-16 bg-ice-50 border-y border-ice-200">
+    <div class="editorial-container max-w-4xl">
+      <div class="bg-white border border-slate-200 rounded-3xl p-7 sm:p-10 shadow-card" data-reveal>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <div>
+              <p class="eyebrow-label mb-2">Calculadora rápida</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900">Estima el total para tu grupo</h2>
+            </div>
 
-    <div class="container mx-auto px-4 text-center relative z-10">
-      <h2 class="section-title">¿QUIÉN ERES?</h2>
-      <p class="section-subtitle mt-4">Tenemos el plan perfecto para ti</p>
-      <div class="mt-10">
-        <MemphisButton href="/contacto" variant="primary" size="lg">RESERVAR AHORA</MemphisButton>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="calcPlan" class="block text-xs font-display font-semibold text-ink-600 mb-2">Modalidad</label>
+                <select
+                  id="calcPlan"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                >
+                  <option value="30min" data-price="25000">30 Minutos ($25.000)</option>
+                  <option value="40min" data-price="30000" selected>40 Minutos ($30.000)</option>
+                  <option value="60min" data-price="40000">1 Hora ($40.000)</option>
+                  <option value="ruta-cultura" data-price="35000">Ruta Cultura ($35.000)</option>
+                  <option value="ruta-atardecer" data-price="40000">Ruta Atardecer ($40.000)</option>
+                  <option value="ruta-completa" data-price="50000">Ruta Completa ($50.000)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-display font-semibold text-ink-600 mb-2">Cantidad de personas</label>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="calcMinus"
+                    aria-label="Reducir personas"
+                    class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-bold hover:bg-ice-100 transition-colors"
+                  >
+                    −
+                  </button>
+                  <input
+                    id="calcQty"
+                    type="number"
+                    min="1"
+                    max="15"
+                    value="2"
+                    readonly
+                    class="w-full h-11 text-center font-mono font-semibold text-navy-900 border border-slate-200 rounded-xl bg-subtle tabular-price"
+                  />
+                  <button
+                    type="button"
+                    id="calcPlus"
+                    aria-label="Aumentar personas"
+                    class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-bold hover:bg-ice-100 transition-colors"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 bg-navy-900 text-white rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div>
+              <p class="text-xs text-slate-400">Estimado total</p>
+              <p id="calcTotal" class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 tabular-price">$60.000 COP</p>
+              <p id="calcPerPerson" class="text-xs text-sky-400 mt-1 tabular-price">$30.000 COP por scooter</p>
+            </div>
+            <a id="calcActionLink" href="/reservas?plan=40min&qty=2" class="btn-sky-on-dark w-full">
+              <span>Continuar con este plan</span>
+              <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Group & Corporate Plans -->
+  <section class="py-20 lg:py-24 bg-canvas">
+    <div class="editorial-container">
+      <div class="max-w-2xl mb-12" data-reveal>
+        <p class="eyebrow-label mb-2">Grupos y empresas</p>
+        <h2 class="section-heading">Experiencias compartidas</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-reveal="curtain">
+          <article data-tilt="4" class="surface-card ae-card-glow h-full p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs font-semibold text-cobalt-600">5 a 10 scooters</span>
+                <span class="text-xs text-ink-500">Beneficio automático</span>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-navy-900 mb-2">Descuento Grupal y Cupones</h3>
+              <div class="pb-5 mb-5 border-b border-slate-100">
+                <span class="font-display text-3xl font-extrabold text-navy-900 tabular-price">10% OFF</span>
+                <span class="text-sm text-ink-500 ml-1">sobre cualquier plan</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-ink-600 mb-8">
+                <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> 10% automático al reservar 5 o más scooters</li>
+                <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> Cupón <span class="font-mono font-semibold text-navy-900">SEGUNDAVUELTA10</span> válido en línea</li>
+                <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> Check-in unificado con un solo código QR</li>
+                <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> Velocidad fija segura de 15 km/h para todo el grupo</li>
+              </ul>
+            </div>
+            <ActionButton href="/reservas?plan=ruta-atardecer&qty=5" variant="primary" class="w-full">
+              Reservar para Grupo
+            </ActionButton>
+          </article>
+        </div>
+
+        <div data-reveal="curtain" style="transition-delay: 100ms">
+          <article data-tilt="4" class="surface-card ae-card-glow h-full p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-semibold text-cobalt-600">Cotización a medida</span>
+              <span class="text-xs text-ink-500">Empresas y eventos</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-navy-900 mb-2">Eventos Corporativos</h3>
+            <div class="pb-5 mb-5 border-b border-slate-100">
+              <span class="font-display text-3xl font-extrabold text-navy-900">Tarifa Personalizada</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-ink-600 mb-8">
+              <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> Jornadas de Team Building al aire libre</li>
+              <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> Señalización e imagen corporativa opcional</li>
+              <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> Cobertura en fotografía y drone disponible</li>
+              <li class="flex items-center gap-2.5"><i class="bx bx-check text-cobalt-600 text-lg"></i> Hidratación y refrigerio bajo pedido</li>
+            </ul>
+          </div>
+          <ActionButton href="/contacto?servicio=evento" variant="outline" class="w-full">
+            Solicitar Propuesta
+          </ActionButton>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
 
-<style>
-  .hero-memphis {
-    position: relative;
-    min-height: 50vh;
-    display: flex;
-    align-items: center;
-    background-color: var(--color-cream);
-    overflow: hidden;
-  }
+<script is:inline>
+  (() => {
+    const planSelect = document.getElementById('calcPlan');
+    const qtyInput = document.getElementById('calcQty');
+    const minusBtn = document.getElementById('calcMinus');
+    const plusBtn = document.getElementById('calcPlus');
+    const totalEl = document.getElementById('calcTotal');
+    const perPersonEl = document.getElementById('calcPerPerson');
+    const actionLink = document.getElementById('calcActionLink');
 
-  @media (prefers-color-scheme: dark) {
-    .hero-memphis {
-      background-color: var(--color-cream);
-    }
-  }
+    const updateCalc = () => {
+      if (!planSelect || !qtyInput || !totalEl || !perPersonEl || !actionLink) return;
+      const opt = planSelect.options[planSelect.selectedIndex];
+      const unitPrice = parseInt(opt?.getAttribute('data-price') || '30000', 10);
+      const qty = Math.min(15, Math.max(1, parseInt(qtyInput.value || '1', 10)));
+      qtyInput.value = String(qty);
 
-.hero-pattern {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, #FFE135 3px, transparent 3px);
-  background-size: 24px 24px;
-  opacity: 0.3;
-}
+      const subtotal = unitPrice * qty;
+      const discount = qty >= 5 ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+      totalEl.textContent = `$${total.toLocaleString('es-CO')} COP`;
+      perPersonEl.textContent = discount > 0
+        ? `Incluye 10% descuento grupal (-$${discount.toLocaleString('es-CO')} COP)`
+        : `$${unitPrice.toLocaleString('es-CO')} COP por scooter`;
 
-.hero-deco {
-  @apply absolute pointer-events-none rounded-full;
-}
+      const val = planSelect.value;
+      actionLink.setAttribute('href', `/reservas?plan=${val}&qty=${qty}`);
+    };
 
-.hero-deco-1 {
-  @apply w-32 h-32 rounded-full bg-yellow;
-  top: 10%;
-  right: 15%;
-  opacity: 0.2;
-}
+    planSelect?.addEventListener('change', updateCalc);
+    minusBtn?.addEventListener('click', () => {
+      if (!qtyInput) return;
+      qtyInput.value = String(Math.max(1, parseInt(qtyInput.value || '1', 10) - 1));
+      updateCalc();
+    });
+    plusBtn?.addEventListener('click', () => {
+      if (!qtyInput) return;
+      qtyInput.value = String(Math.min(15, parseInt(qtyInput.value || '1', 10) + 1));
+      updateCalc();
+    });
 
-.hero-deco-2 {
-  @apply w-20 h-20 rounded-full bg-pink;
-  bottom: 15%;
-  left: 10%;
-  opacity: 0.25;
-}
-
-.hero-title-memphis {
-    @apply font-heading text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4;
-    color: var(--color-text);
-  }
-
-  .hero-desc-memphis {
-    @apply font-body text-lg;
-    color: var(--color-gray-600);
-  }
-
-  .pricing-grid-memphis {
-    @apply grid grid-cols-1 md:grid-cols-3 gap-8 items-center;
-  }
-
-  .pricing-card-memphis {
-    @apply p-6 text-center;
-  }
-
-  .pricing-card-memphis.featured {
-    @apply md:scale-105;
-  }
-
-  .pricing-header-memphis {
-    @apply mb-4;
-  }
-
-  .pricing-title-memphis {
-    @apply font-heading text-2xl font-bold mb-1;
-    color: var(--color-text);
-  }
-
-  .pricing-duration-memphis {
-    @apply font-body text-sm;
-    color: var(--color-gray-500);
-  }
-
-  .pricing-price-memphis {
-    @apply mb-4 pb-4 border-b-2 border-dashed border-gray-200;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .pricing-price-memphis {
-      @apply border-gray-600;
-    }
-  }
-
-.price-currency-memphis {
-    @apply font-heading text-base;
-    vertical-align: top;
-    color: var(--color-text);
-  }
-
-  .price-amount-memphis {
-    @apply font-heading text-4xl font-bold;
-  }
-
-  .pricing-features-memphis {
-    @apply list-none p-0 m-0 mb-6 text-left space-y-2;
-  }
-
-  .pricing-features-memphis li {
-    @apply flex items-center gap-3 font-body text-sm;
-    color: var(--color-gray-600);
-  }
-
-  .pricing-features-memphis li i {
-  @apply text-lg;
-}
-
-.pricing-features-blue li i { color: #00ADEE; }
-.pricing-features-yellow li i { color: #FFE135; }
-.pricing-features-pink li i { color: #FF6B9D; }
-
-.group-grid-memphis {
-  @apply grid grid-cols-1 md:grid-cols-2 gap-8;
-}
-
-.group-card-memphis {
-  @apply p-6;
-}
-
-.group-icon-memphis {
-  @apply w-14 h-14 flex items-center justify-center border-4 border-solid rounded-full mb-4;
-}
-
-.group-icon-yellow {
-  @apply border-yellow text-yellow;
-}
-
-.group-icon-coral {
-  @apply border-coral text-coral;
-}
-
-.group-title-memphis {
-    @apply font-heading text-2xl font-bold mb-1;
-    color: var(--color-text);
-  }
-
-  .group-subtitle-memphis {
-    @apply font-body text-sm mb-2;
-    color: var(--color-gray-500);
-  }
-
-  .group-price-memphis {
-    @apply mb-2;
-  }
-
-  .price-unit-memphis {
-    @apply font-body text-sm;
-    color: var(--color-gray-500);
-  }
-
-  .group-min-memphis {
-    @apply font-subheading font-bold text-xs mb-4;
-    color: var(--color-yellow);
-  }
-
-  .group-features-memphis {
-  @apply list-none p-0 m-0 mb-6 space-y-2;
-}
-
-.group-features-memphis li {
-  @apply flex items-center gap-3 font-body text-sm text-gray-600;
-}
-
-.group-features-memphis li i {
-  @apply text-lg;
-}
-
-.group-features-yellow li i { color: #FFE135; }
-.group-features-coral li i { color: #FF6B35; }
-
-.cta-deco-memphis {
-  @apply absolute pointer-events-none rounded-full;
-}
-
-.cta-deco-1 {
-  @apply w-40 h-40 rounded-full bg-yellow;
-  top: -20px;
-  left: 10%;
-  opacity: 0.15;
-}
-
-.cta-deco-2 {
-  @apply w-24 h-24 rounded-full bg-pink;
-  bottom: 20%;
-  right: 15%;
-  opacity: 0.1;
-}
-
-.cta-deco-3 {
-  @apply w-16 h-16 rounded-full bg-blue;
-  top: 40%;
-  right: 5%;
-  opacity: 0.12;
-}
-
-.popular-badge {
-    @apply absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow font-subheading font-bold text-xs px-4 py-1;
-    color: var(--color-text);
-    box-shadow: 3px 3px 0 #8B4513;
-  }
-</style>
+    updateCalc();
+  })();
+</script>

@@ -1,385 +1,262 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import MemphisButton from "../components/MemphisButton.astro";
+import Layout from '../layouts/Layout.astro';
+import ActionButton from '../components/ActionButton.astro';
+import { GALLERY_ITEMS } from '../data/catalog';
 
-const galleryImages = [
-  { src: "/paisaje.jpg", category: "malecon", title: "Paisaje del Malecón", desc: "Vista panorámica del Malecón", tag: "MALECÓN" },
-  { src: "/monumentotiburon.jpg", category: "cultura", title: "Monumento Tiburón", desc: "Homenaje al Junior de Barranquilla", tag: "CULTURA" },
-  { src: "/atardecer.jpg", category: "experiencias", title: "Atardecer Mágico", desc: "Los colores del Caribe", tag: "EXPERIENCIAS" },
-  { src: "/equipo.jpg", category: "equipo", title: "Nuestro Equipo", desc: "Equipo profesional", tag: "EQUIPO" },
-  { src: "/mapa.jpg", category: "malecon", title: "Ubicación", desc: "En el Malecón del Río", tag: "MALECÓN" },
-  { src: "/atardecer.jpg", category: "experiencias", title: "Ruta Completa", desc: "Explora todo el Malecón", tag: "EXPERIENCIAS" },
-  { src: "/monumentotiburon.jpg", category: "cultura", title: "Cultura Barranquillera", desc: "Tradición y deporte", tag: "CULTURA" },
-  { src: "/paisaje.jpg", category: "malecon", title: "Atardecer en el Río", desc: "Magia del Magdalena", tag: "MALECÓN" },
+const filters = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'malecon', label: 'Malecón' },
+  { id: 'experiencias', label: 'Experiencias' },
+  { id: 'cultura', label: 'Cultura' },
+  { id: 'equipo', label: 'Flota y Equipo' },
 ];
 ---
 
-<Layout title="Galería" description="Galería de fotos de nuestros scooters eléctricos y experiencias en el Malecón de Barranquilla">
-  <!-- Hero Section -->
-  <section class="hero-memphis">
-    <div class="hero-pattern"></div>
-    <div class="hero-deco hero-deco-1"></div>
-    <div class="hero-deco hero-deco-2"></div>
-
-    <div class="container mx-auto px-4 py-32 relative z-10 text-center">
-      <h1 class="hero-title-memphis">
-        GALERÍA<br/>
-        <span class="text-pink">SCOOTERCOOP</span>
+<Layout
+  title="Galería"
+  description="Galería fotográfica de nuestras rutas en scooter eléctrico por el Malecón del Río en Barranquilla."
+  schemaType="website"
+>
+  <!-- Header -->
+  <section class="bg-navy-900 text-white py-20 lg:py-24 border-b border-navy-800">
+    <div class="editorial-container max-w-4xl text-center" data-reveal>
+      <p class="text-xs font-mono font-semibold text-sky-400 mb-4">Archivo Visual · Barranquilla</p>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5">
+        Galería ScooterCoop
       </h1>
-      <p class="hero-desc-memphis">Captura los mejores momentos de tu experiencia en el Malecón</p>
+      <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+        Paisajes frente al Magdalena, detalles de nuestra flota eléctrica y los momentos favoritos de cada recorrido.
+      </p>
     </div>
   </section>
 
-  <!-- Categories -->
-  <section class="py-6 bg-cream border-b-4 border-dashed border-text">
-    <div class="container mx-auto px-4">
-      <div class="flex flex-wrap justify-center gap-4">
-        <button class="filter-btn-memphis active" data-filter="todos">Todos</button>
-        <button class="filter-btn-memphis" data-filter="malecon">Malecón</button>
-        <button class="filter-btn-memphis" data-filter="cultura">Cultura</button>
-        <button class="filter-btn-memphis" data-filter="experiencias">Experiencias</button>
-        <button class="filter-btn-memphis" data-filter="equipo">Equipo</button>
+  <!-- Filter Bar + Photo Grid -->
+  <section class="py-16 lg:py-20 bg-canvas">
+    <div class="editorial-container">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
+        <div class="flex flex-wrap gap-1.5 p-1.5 bg-slate-100 rounded-xl border border-slate-200" role="tablist" aria-label="Filtrar galería">
+          {filters.map((filter, idx) => (
+            <button
+              type="button"
+              data-gallery-filter={filter.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'gallery-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold transition-all whitespace-nowrap',
+                idx === 0 ? 'bg-white text-navy-900 shadow-sm' : 'text-ink-600 hover:text-navy-900',
+              ]}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+
+        <p id="galleryCount" class="text-xs font-mono text-ink-500 tabular-price">
+          Mostrando {GALLERY_ITEMS.length} fotografías
+        </p>
       </div>
-    </div>
-  </section>
 
-  <!-- Gallery Grid -->
-  <section class="py-16 bg-cream">
-    <div class="container mx-auto px-4">
-      <div class="gallery-grid-memphis" id="galleryGrid">
-        {galleryImages.map((img, index) => (
-          <div class="gallery-item-memphis" data-category={img.category} style={`animation-delay: ${index * 100}ms`}>
-            <div class="gallery-image-container-memphis">
-              <img src={img.src} alt={img.title} class="gallery-image-memphis" />
-              <div class="gallery-overlay-memphis">
-                <span class="gallery-tag-memphis">{img.tag}</span>
-                <div class="gallery-info-memphis">
-                  <h3>{img.title}</h3>
-                  <p>{img.desc}</p>
-                </div>
-              </div>
+      <!-- Photo Grid -->
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {GALLERY_ITEMS.map((item, idx) => (
+          <button
+            type="button"
+            data-gallery-item
+            data-category={item.category}
+            data-index={idx}
+            data-src={item.src}
+            data-title={item.title}
+            data-desc={item.desc}
+            data-cat-label={item.categoryLabel}
+            data-tilt="5"
+            class="gallery-card ae-card-glow group relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 bg-subtle text-left media-fallback transition-all duration-300 ease-editorial hover:shadow-elevated focus-visible:outline-sky-500"
+          >
+            <img
+              src={item.src}
+              alt={item.title}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+              <p class="text-[11px] font-mono text-sky-400 mb-1">{item.categoryLabel}</p>
+              <h2 class="font-display text-base font-bold leading-snug">{item.title}</h2>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2">{item.desc}</p>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Instagram Section -->
-  <section class="instagram-section-memphis py-16">
-    <div class="instagram-deco"></div>
-    <div class="container mx-auto text-center px-4 relative z-10">
-      <h2 class="instagram-title-memphis">
-        <i class="bx bxl-instagram"></i>
-        Síguenos en Instagram
-      </h2>
-      <p class="instagram-desc-memphis">@scootercoop_</p>
-
-      <div class="insta-grid-memphis">
-        <a href="https://instagram.com/scootercoop_" target="_blank" class="insta-post-memphis">
-          <img src="/paisaje.jpg" alt="Instagram post" />
-          <div class="insta-overlay-memphis">
-            <i class="bx bxl-instagram"></i>
-          </div>
-        </a>
-        <a href="https://instagram.com/scootercoop_" target="_blank" class="insta-post-memphis">
-          <img src="/atardecer.jpg" alt="Instagram post" />
-          <div class="insta-overlay-memphis">
-            <i class="bx bxl-instagram"></i>
-          </div>
-        </a>
-        <a href="https://instagram.com/scootercoop_" target="_blank" class="insta-post-memphis">
-          <img src="/monumentotiburon.jpg" alt="Instagram post" />
-          <div class="insta-overlay-memphis">
-            <i class="bx bxl-instagram"></i>
-          </div>
-        </a>
-        <a href="https://instagram.com/scootercoop_" target="_blank" class="insta-post-memphis">
-          <img src="/equipo.jpg" alt="Instagram post" />
-          <div class="insta-overlay-memphis">
-            <i class="bx bxl-instagram"></i>
-          </div>
-        </a>
-        <a href="https://instagram.com/scootercoop_" target="_blank" class="insta-post-memphis">
-          <img src="/paisaje.jpg" alt="Instagram post" />
-          <div class="insta-overlay-memphis">
-            <i class="bx bxl-instagram"></i>
-          </div>
-        </a>
-        <a href="https://instagram.com/scootercoop_" target="_blank" class="insta-post-memphis">
-          <img src="/atardecer.jpg" alt="Instagram post" />
-          <div class="insta-overlay-memphis">
-            <i class="bx bxl-instagram"></i>
-          </div>
-        </a>
+  <!-- Instagram Community Strip -->
+  <section class="py-16 bg-navy-900 text-white">
+    <div class="editorial-container flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-2">Comunidad @scootercoop_</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Comparte tu recorrido en el Malecón</h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl">
+          Etiquétanos en tus historias frente al río Magdalena para aparecer en nuestra selección semanal.
+        </p>
       </div>
 
-      <a href="https://instagram.com/scootercoop_" target="_blank" class="insta-btn-memphis">
-        <i class="bx bxl-instagram"></i>
-        Ver más en Instagram
-      </a>
+      <ActionButton href="https://instagram.com/scootercoop_" variant="sky" class="shrink-0">
+        Seguir a @scootercoop_
+      </ActionButton>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section-memphis py-16 relative overflow-hidden bg-cream">
-    <div class="cta-deco-memphis cta-deco-1"></div>
-    <div class="cta-deco-memphis cta-deco-2"></div>
+  <!-- Accessible Lightbox Modal -->
+  <div
+    id="galleryLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-950/90 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-4xl bg-navy-900 border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 text-white">
+        <div>
+          <p id="lightboxCategory" class="text-xs font-mono text-sky-400"></p>
+          <h3 id="lightboxTitle" class="font-display text-lg font-bold"></h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="lightboxCounter" class="text-xs font-mono text-slate-400 tabular-price"></span>
+          <button
+            type="button"
+            id="lightboxClose"
+            aria-label="Cerrar visor"
+            class="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+          >
+            <i class="bx bx-x text-2xl"></i>
+          </button>
+        </div>
+      </div>
 
-    <div class="container mx-auto text-center relative z-10 px-4">
-      <h2 class="section-title">¿YA VIVISTE LA EXPERIENCIA?</h2>
-      <p class="section-subtitle mt-4">Comparte tu experiencia con el hashtag #ScooterCoopBarranquilla</p>
-      <div class="mt-8">
-        <MemphisButton href="/contacto" variant="primary" size="lg">RESERVAR AHORA</MemphisButton>
+      <div class="relative bg-navy-950 aspect-[16/10] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" class="w-full h-full object-contain" />
+
+        <button
+          type="button"
+          id="lightboxPrev"
+          aria-label="Imagen anterior"
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy-900/80 border border-white/20 text-white hover:bg-cobalt-600 transition-colors flex items-center justify-center"
+        >
+          <i class="bx bx-chevron-left text-2xl"></i>
+        </button>
+
+        <button
+          type="button"
+          id="lightboxNext"
+          aria-label="Siguiente imagen"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy-900/80 border border-white/20 text-white hover:bg-cobalt-600 transition-colors flex items-center justify-center"
+        >
+          <i class="bx bx-chevron-right text-2xl"></i>
+        </button>
+      </div>
+
+      <div class="px-6 py-4 bg-navy-900 text-sm text-slate-300">
+        <p id="lightboxDesc"></p>
       </div>
     </div>
-  </section>
-
-  <script>
-    document.querySelectorAll('.filter-btn-memphis').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn-memphis').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = (btn as HTMLElement).dataset.filter;
-        document.querySelectorAll('.gallery-item-memphis').forEach(item => {
-          const htmlItem = item as HTMLElement;
-          if (filter === 'todos' || htmlItem.dataset.category === filter) {
-            htmlItem.style.display = 'block';
-          } else {
-            htmlItem.style.display = 'none';
-          }
-        });
-      });
-    });
-  </script>
+  </div>
 </Layout>
 
-<style is:global>
-  .hero-memphis {
-    position: relative;
-    min-height: 50vh;
-    display: flex;
-    align-items: center;
-    background-color: var(--color-cream);
-    overflow: hidden;
-  }
+<script is:inline>
+  (() => {
+    const filterButtons = Array.from(document.querySelectorAll('[data-gallery-filter]'));
+    const cards = Array.from(document.querySelectorAll('[data-gallery-item]'));
+    const countEl = document.getElementById('galleryCount');
 
-  .hero-pattern {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, var(--color-text-dots) 2px, transparent 2px);
-    background-size: 20px 20px;
-    opacity: 0.3;
-  }
+    const lightbox = document.getElementById('galleryLightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbTitle = document.getElementById('lightboxTitle');
+    const lbDesc = document.getElementById('lightboxDesc');
+    const lbCat = document.getElementById('lightboxCategory');
+    const lbCounter = document.getElementById('lightboxCounter');
+    const lbClose = document.getElementById('lightboxClose');
+    const lbPrev = document.getElementById('lightboxPrev');
+    const lbNext = document.getElementById('lightboxNext');
 
-  @media (prefers-color-scheme: dark) {
-    .hero-memphis {
-      background-color: var(--color-cream);
-    }
+    let visibleCards = [...cards];
+    let activeIdx = 0;
 
-    .hero-pattern {
-      --color-text-dots: rgba(245,245,245,0.15);
-    }
-  }
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-gallery-filter');
+        filterButtons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', String(isCurrent));
+          if (isCurrent) {
+            b.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
+            b.classList.remove('text-ink-600');
+          } else {
+            b.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
+            b.classList.add('text-ink-600');
+          }
+        });
 
-  :root {
-    --color-text-dots: rgba(45,45,45,0.05);
-  }
+        visibleCards = [];
+        cards.forEach((card) => {
+          const matches = filter === 'todos' || card.getAttribute('data-category') === filter;
+          if (matches) {
+            card.classList.remove('hidden');
+            visibleCards.push(card);
+          } else {
+            card.classList.add('hidden');
+          }
+        });
 
-.hero-deco {
-  @apply absolute pointer-events-none rounded-full;
-}
+        if (countEl) {
+          countEl.textContent = `Mostrando ${visibleCards.length} ${visibleCards.length === 1 ? 'fotografía' : 'fotografías'}`;
+        }
+      });
+    });
 
-.hero-deco-1 {
-  @apply w-32 h-32 rounded-full bg-pink;
-  top: 10%;
-  right: 15%;
-  opacity: 0.2;
-}
+    const renderLightbox = (index) => {
+      if (!visibleCards.length || !lbImg || !lbTitle || !lbDesc || !lbCat || !lbCounter) return;
+      activeIdx = (index + visibleCards.length) % visibleCards.length;
+      const card = visibleCards[activeIdx];
+      lbImg.setAttribute('src', card.getAttribute('data-src') || '');
+      lbImg.setAttribute('alt', card.getAttribute('data-title') || '');
+      lbTitle.textContent = card.getAttribute('data-title') || '';
+      lbDesc.textContent = card.getAttribute('data-desc') || '';
+      lbCat.textContent = card.getAttribute('data-cat-label') || '';
+      lbCounter.textContent = `${activeIdx + 1} / ${visibleCards.length}`;
+    };
 
-.hero-deco-2 {
-  @apply w-20 h-20 rounded-full bg-blue;
-  bottom: 15%;
-  left: 10%;
-  opacity: 0.25;
-}
+    const openLightbox = (card) => {
+      const idx = visibleCards.indexOf(card);
+      renderLightbox(idx >= 0 ? idx : 0);
+      lightbox?.classList.remove('hidden');
+      lightbox?.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lbClose?.focus();
+    };
 
-.hero-title-memphis {
-  @apply font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-text leading-tight mb-4;
-}
+    const closeLightbox = () => {
+      lightbox?.classList.add('hidden');
+      lightbox?.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
 
-.hero-desc-memphis {
-  @apply font-body text-lg text-gray-600;
-}
+    cards.forEach((card) => {
+      card.addEventListener('click', () => openLightbox(card));
+    });
 
-.filter-btn-memphis {
-  @apply px-4 py-2 bg-white border-4 border-solid border-text font-subheading font-bold text-sm text-text;
-  transition: all 0.2s ease;
-}
+    lbClose?.addEventListener('click', closeLightbox);
+    lbPrev?.addEventListener('click', () => renderLightbox(activeIdx - 1));
+    lbNext?.addEventListener('click', () => renderLightbox(activeIdx + 1));
 
-.filter-btn-memphis:hover,
-.filter-btn-memphis.active {
-  @apply bg-pink border-pink text-white;
-  transform: scale(1.05);
-}
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
 
-.gallery-grid-memphis {
-  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
-}
-
-.gallery-item-memphis {
-    @apply relative overflow-hidden border-4 border-solid border-text bg-white;
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.1);
-    animation: drop-in 0.4s ease-out backwards;
-    transition: all 0.3s ease;
-  }
-
-  .gallery-item-memphis:hover {
-    transform: translateY(-4px) rotate(1deg);
-    box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.12);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .gallery-item-memphis {
-      box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.1);
-    }
-
-    .gallery-item-memphis:hover {
-      box-shadow: 10px 10px 0 rgba(255, 255, 255, 0.12);
-    }
-  }
-
-.gallery-image-container-memphis {
-  @apply relative h-64;
-}
-
-.gallery-image-memphis {
-  @apply w-full h-full object-cover transition-transform duration-500;
-}
-
-.gallery-item-memphis:hover .gallery-image-memphis {
-  transform: scale(1.1);
-}
-
-.gallery-overlay-memphis {
-  @apply absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex flex-col justify-between p-4 opacity-0 transition-opacity duration-300;
-}
-
-.gallery-item-memphis:hover .gallery-overlay-memphis {
-  @apply opacity-100;
-}
-
-.gallery-tag-memphis {
-  @apply self-start px-3 py-1 bg-pink text-white font-subheading font-bold text-xs rounded-full;
-}
-
-.gallery-info-memphis h3 {
-  @apply font-heading text-lg text-white mb-1;
-}
-
-.gallery-info-memphis p {
-  @apply font-body text-sm text-gray-300;
-}
-
-.instagram-section-memphis {
-  @apply relative bg-dark overflow-hidden;
-}
-
-.instagram-deco {
-  @apply absolute inset-0 pointer-events-none;
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 107, 157, 0.05),
-    rgba(255, 107, 157, 0.05) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-}
-
-.instagram-title-memphis {
-  @apply font-heading text-2xl text-white mb-2 flex items-center justify-center gap-3;
-}
-
-.instagram-title-memphis i {
-  @apply text-pink text-3xl;
-}
-
-.instagram-desc-memphis {
-  @apply font-body text-gray-400 mb-8;
-}
-
-.insta-grid-memphis {
-  @apply grid grid-cols-3 md:grid-cols-6 gap-3 max-w-4xl mx-auto mb-8;
-}
-
-.insta-post-memphis {
-  @apply relative aspect-square overflow-hidden;
-  border: 4px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
-}
-
-.insta-post-memphis:hover {
-  @apply border-pink;
-  transform: scale(1.05);
-}
-
-.insta-post-memphis img {
-  @apply w-full h-full object-cover transition-all duration-300;
-  filter: grayscale(50%);
-}
-
-.insta-post-memphis:hover img {
-  filter: grayscale(0%);
-}
-
-.insta-overlay-memphis {
-  @apply absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300;
-  background-color: rgba(255, 107, 157, 0.8);
-}
-
-.insta-post-memphis:hover .insta-overlay-memphis {
-  @apply opacity-100;
-}
-
-.insta-overlay-memphis i {
-  @apply text-white text-3xl;
-}
-
-.insta-btn-memphis {
-  @apply inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple to-pink text-white font-subheading font-bold text-sm rounded-full;
-  transition: all 0.3s ease;
-}
-
-.insta-btn-memphis:hover {
-  @apply shadow-lg transform scale-105;
-  box-shadow: 0 10px 30px rgba(155, 89, 246, 0.3);
-}
-
-.cta-section-memphis {
-  @apply relative;
-}
-
-.cta-deco-memphis {
-  @apply absolute pointer-events-none rounded-full;
-}
-
-.cta-deco-1 {
-  @apply w-40 h-40 rounded-full bg-yellow;
-  top: -20px;
-  left: 10%;
-  opacity: 0.15;
-}
-
-.cta-deco-2 {
-  @apply w-24 h-24 rounded-full bg-pink;
-  bottom: 20%;
-  right: 15%;
-  opacity: 0.1;
-}
-
-@keyframes drop-in {
-  0% { transform: translateY(-20px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-</style>
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') renderLightbox(activeIdx - 1);
+      if (e.key === 'ArrowRight') renderLightbox(activeIdx + 1);
+    });
+  })();
+</script>
