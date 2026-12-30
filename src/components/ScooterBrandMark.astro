@@ -1,0 +1,78 @@
+---
+interface Props {
+  variant?: 'navy' | 'cobalt';
+  size?: 'sm' | 'md';
+}
+
+const { variant = 'navy', size = 'md' } = Astro.props;
+---
+
+<span
+  class:list={[
+    'relative inline-flex items-center justify-center shrink-0 rounded-xl overflow-hidden transition-all duration-300 group-hover/brand:scale-[1.06]',
+    size === 'sm' ? 'w-8 h-8' : 'w-9 h-9',
+    variant === 'navy'
+      ? 'bg-gradient-to-br from-navy-900 to-navy-950 text-white shadow-sm ring-1 ring-navy-900/10 group-hover/brand:from-cobalt-600 group-hover/brand:to-navy-900'
+      : 'bg-gradient-to-br from-cobalt-600 to-cobalt-700 text-white shadow-sm ring-1 ring-sky-400/25 group-hover/brand:from-sky-500 group-hover/brand:to-cobalt-600',
+  ]}
+>
+  <svg
+    class="ae-brand-logo w-5 h-5 overflow-visible"
+    viewBox="0 0 28 28"
+    fill="none"
+    aria-hidden="true"
+  >
+    <!-- Dynamic breeze streaks (draw on hover) -->
+    <path
+      class="streak"
+      d="M2.5 11.5h4M1.5 15h3.5"
+      stroke="#38BDF8"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+
+    <!-- Headlight beam glint (illuminates on hover) -->
+    <path
+      class="beam"
+      d="M21.8 9.2L26 8.2L25.6 11.4Z"
+      fill="#7DD3FC"
+    />
+
+    <!-- Precision stand-up deck & stem -->
+    <path
+      d="M9.8 19.6H17.2L19.6 8.2H22.2"
+      stroke="currentColor"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Sky-blue 75 km lithium deck bar -->
+    <path
+      d="M11 19.6H16.2"
+      stroke="#38BDF8"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
+
+    <!-- Front fork accent -->
+    <path
+      d="M18.8 13.8L20.6 19.6"
+      stroke="#7DD3FC"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+
+    <!-- Rear spoked wheel -->
+    <g class="wheel">
+      <circle cx="8" cy="20.4" r="3.1" stroke="currentColor" stroke-width="1.9" />
+      <circle cx="8" cy="20.4" r="1" fill="#38BDF8" />
+    </g>
+
+    <!-- Front spoked wheel -->
+    <g class="wheel">
+      <circle cx="20.8" cy="20.4" r="3.1" stroke="currentColor" stroke-width="1.9" />
+      <circle cx="20.8" cy="20.4" r="1" fill="#38BDF8" />
+    </g>
+  </svg>
+</span>

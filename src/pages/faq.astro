@@ -1,7 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ActionButton from '../components/ActionButton.astro';
+import SubpageHero from '../components/SubpageHero.astro';
 import { FAQ_CATEGORIES } from '../data/catalog';
+import { normalizeSearchText } from '../lib/supportTools';
+
+const totalQuestions = FAQ_CATEGORIES.reduce((acc, g) => acc + g.items.length, 0);
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -26,63 +30,109 @@ const faqSchema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-  <!-- Hero -->
-  <section class="bg-navy-900 text-white py-20 border-b border-navy-800">
-    <div class="editorial-container max-w-4xl text-center" data-reveal>
-      <p class="text-xs font-mono font-semibold text-sky-400 mb-4">Centro de Ayuda · ScooterCoop</p>
-      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5">
-        Preguntas frecuentes
-      </h1>
-      <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-        Todo lo que necesitas saber antes de llegar a nuestra estación en el Gran Malecón del Río.
-      </p>
-    </div>
-  </section>
+  <SubpageHero
+    breadcrumb="Preguntas Frecuentes"
+    eyebrow="Centro de Ayuda · Estación Puerta de Oro"
+    title="Preguntas frecuentes"
+    subtitle="Respuestas claras sobre reservas con pase QR, tarifas, edad mínima, clima y seguridad a 15 km/h en el Gran Malecón."
+    align="left"
+  />
 
-  <!-- Search & Accordions -->
+  <!-- Interactive Search, Category Tabs & Accordions -->
   <section class="py-16 lg:py-20 bg-canvas">
-    <div class="editorial-container max-w-3xl">
-      <!-- Live Search -->
-      <div class="mb-10" data-reveal>
-        <label for="faqSearch" class="sr-only">Buscar pregunta</label>
+    <div class="editorial-container max-w-4xl">
+      <!-- Search & Filter Controls -->
+      <div class="space-y-5 mb-12" data-reveal>
         <div class="relative">
-          <i class="bx bx-search absolute left-4 top-1/2 -translate-y-1/2 text-xl text-ink-500"></i>
+          <label for="faqSearch" class="sr-only">Buscar pregunta frecuente</label>
+          <svg
+            class="w-5 h-5 text-ink-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
           <input
             type="search"
             id="faqSearch"
-            placeholder="Busca por tema: casco, lluvia, edad, Nequi, horarios..."
-            class="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-300 bg-subtle text-sm sm:text-base text-navy-900 placeholder-ink-500 focus:bg-white focus:border-cobalt-600 focus:outline-none transition-colors"
+            placeholder="Busca por tema: casco, batería, lluvia, edad, Nequi, horarios..."
+            class="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-300 bg-subtle text-sm sm:text-base text-navy-900 placeholder:text-ink-500 focus:bg-white focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
           />
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div
+            class="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/80"
+            role="group"
+            aria-label="Filtrar preguntas por categoría"
+          >
+            <button
+              type="button"
+              data-faq-cat="all"
+              aria-pressed="true"
+              class="faq-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0 transition-colors"
+            >
+              Todas
+            </button>
+            {FAQ_CATEGORIES.map((group) => (
+              <button
+                type="button"
+                data-faq-cat={group.category}
+                aria-pressed="false"
+                class="faq-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0 transition-colors"
+              >
+                {group.category}
+              </button>
+            ))}
+          </div>
+
+          <p id="faqCountLabel" class="font-mono text-xs text-ink-500 tabular-price whitespace-nowrap">
+            {totalQuestions} respuestas disponibles
+          </p>
         </div>
       </div>
 
       <!-- Categorized FAQs -->
-      <div id="faqGroups" class="space-y-10">
-        {FAQ_CATEGORIES.map((group) => (
-          <div class="faq-group" data-reveal>
-            <h2 class="font-display text-xl font-bold text-navy-900 mb-4 pb-2 border-b border-slate-200">
-              {group.category}
-            </h2>
-            <div class="space-y-3">
+      <div id="faqGroups" class="space-y-12">
+        {FAQ_CATEGORIES.map((group, groupIdx) => (
+          <div class="faq-group" data-group-cat={group.category} data-reveal>
+            <div class="flex items-baseline justify-between gap-4 pb-3 mb-4 border-b border-slate-200">
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-navy-900">
+                <span class="font-mono text-sm text-cobalt-600 mr-2">0{groupIdx + 1}.</span>
+                {group.category}
+              </h2>
+              <span class="font-mono text-xs text-ink-500 tabular-price whitespace-nowrap">
+                {group.items.length} temas
+              </span>
+            </div>
+
+            <div class="divide-y divide-slate-200/90 border-b border-slate-200/90">
               {group.items.map((item) => (
                 <article
-                  class="faq-item border border-slate-200 rounded-2xl bg-white overflow-hidden transition-colors hover:border-cobalt-500/40"
-                  data-faq-text={`${item.question} ${item.answer}`.toLowerCase()}
+                  class="faq-item transition-colors"
+                  data-faq-cat={group.category}
+                  data-faq-text={normalizeSearchText(`${item.question} ${item.answer} ${group.category}`)}
                 >
                   <button
                     type="button"
                     aria-expanded="false"
-                    class="faq-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-display font-semibold text-base text-navy-900 group"
+                    class="faq-trigger w-full py-5 flex items-center justify-between gap-5 text-left font-display font-semibold text-base sm:text-lg text-navy-900 hover:text-cobalt-600 transition-colors group"
                   >
                     <span>{item.question}</span>
                     <span class="w-8 h-8 rounded-lg bg-ice-50 border border-ice-200 text-cobalt-600 flex items-center justify-center shrink-0 transition-colors group-hover:bg-cobalt-600 group-hover:text-white group-hover:border-cobalt-600">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
                         <path d="M5 12h14" />
-                        <path class="ae-plus-v" d="M12 5v14" />
+                        <path class="faq-plus-v" d="M12 5v14" />
                       </svg>
                     </span>
                   </button>
-                  <div class="faq-answer hidden px-6 pb-5 text-sm sm:text-base text-ink-600 leading-relaxed border-t border-slate-100 pt-4">
+                  <div class="faq-answer hidden pb-6 pr-8 text-sm sm:text-base text-ink-600 leading-relaxed max-w-[68ch]">
                     {item.answer}
                   </div>
                 </article>
@@ -93,89 +143,144 @@ const faqSchema = {
       </div>
 
       <!-- Empty Search State -->
-      <div id="faqEmpty" class="hidden text-center py-12 px-6 rounded-2xl bg-subtle border border-slate-200">
+      <div id="faqEmpty" class="hidden text-center py-14 px-6 rounded-3xl bg-subtle border border-slate-200">
         <p class="font-display text-lg font-bold text-navy-900 mb-2">No encontramos coincidencias</p>
-        <p class="text-sm text-ink-600 mb-5">Prueba con otro término o restablece la búsqueda.</p>
+        <p class="text-sm text-ink-600 mb-6">Prueba con otro término o restablece los filtros para ver todas las respuestas.</p>
         <button type="button" id="faqResetBtn" class="btn-outline-blue !py-2.5 !px-5 !text-sm">
           Mostrar todas las preguntas
         </button>
       </div>
 
-      <!-- Bottom CTA -->
-      <div class="mt-16 rounded-3xl bg-navy-900 text-white p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6" data-reveal>
+      <!-- Closing Support Band -->
+      <div
+        class="mt-16 rounded-3xl bg-navy-950 text-white p-8 sm:p-10 border border-navy-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+        data-reveal
+      >
         <div>
-          <h3 class="font-display text-2xl font-bold text-white mb-2">¿Tienes otra consulta?</h3>
-          <p class="text-sm text-slate-300">Nuestro equipo te atiende en minutos por WhatsApp o formulario.</p>
+          <p class="font-mono text-xs text-sky-400 mb-1.5">Atención en estación · Puerta de Oro</p>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">¿Tienes otra consulta sobre tu paseo?</h3>
+          <p class="text-sm text-slate-300">Nuestro equipo responde en minutos por WhatsApp o mediante el formulario de contacto.</p>
         </div>
-        <ActionButton href="/contacto" variant="sky" class="shrink-0">
-          Contáctanos
-        </ActionButton>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <ActionButton href="/contacto" variant="sky">
+            Contáctanos
+          </ActionButton>
+          <ActionButton href="/reservas" variant="ghost">
+            Reservar turno
+          </ActionButton>
+        </div>
       </div>
     </div>
   </section>
 </Layout>
 
-<script is:inline>
-  (() => {
-    const triggers = Array.from(document.querySelectorAll('.faq-trigger'));
-    const searchInput = document.getElementById('faqSearch');
-    const items = Array.from(document.querySelectorAll('.faq-item'));
-    const groups = Array.from(document.querySelectorAll('.faq-group'));
-    const emptyEl = document.getElementById('faqEmpty');
-    const resetBtn = document.getElementById('faqResetBtn');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<style>
+  .faq-plus-v {
+    transform-origin: center;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+  }
 
-    triggers.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        const answer = btn.nextElementSibling;
-        btn.setAttribute('aria-expanded', String(!expanded));
-        if (expanded) {
-          answer?.classList.add('hidden');
-        } else {
-          answer?.classList.remove('hidden');
-          if (!reducedMotion && answer) {
-            answer.animate(
-              [
-                { opacity: 0, transform: 'translate3d(0, -6px, 0)' },
-                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-              ],
-              { duration: 280, easing: 'cubic-bezier(0.19, 1, 0.22, 1)' }
-            );
-          }
+  .faq-trigger[aria-expanded='true'] .faq-plus-v {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+</style>
+
+<script>
+  import { normalizeSearchText } from '../lib/supportTools';
+
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('.faq-trigger'));
+  const searchInput = document.getElementById('faqSearch') as HTMLInputElement | null;
+  const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.faq-cat-btn'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.faq-item'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.faq-group'));
+  const emptyEl = document.getElementById('faqEmpty');
+  const countLabel = document.getElementById('faqCountLabel');
+  const resetBtn = document.getElementById('faqResetBtn');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let activeCat = 'all';
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const answer = btn.nextElementSibling as HTMLElement | null;
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) {
+        answer?.classList.add('hidden');
+      } else {
+        answer?.classList.remove('hidden');
+        if (!reducedMotion && answer) {
+          answer.animate(
+            [
+              { opacity: 0, transform: 'translate3d(0, -6px, 0)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+            ],
+            { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
         }
-      });
-    });
-
-    const filterFaqs = (rawQuery) => {
-      const q = rawQuery.trim().toLowerCase();
-      let visibleTotal = 0;
-
-      items.forEach((item) => {
-        const haystack = item.getAttribute('data-faq-text') || '';
-        const match = !q || haystack.includes(q);
-        item.classList.toggle('hidden', !match);
-        if (match) visibleTotal += 1;
-      });
-
-      groups.forEach((group) => {
-        const visibleInGroup = group.querySelectorAll('.faq-item:not(.hidden)').length;
-        group.classList.toggle('hidden', visibleInGroup === 0);
-      });
-
-      if (emptyEl) {
-        emptyEl.classList.toggle('hidden', visibleTotal > 0);
       }
-    };
+    });
+  });
 
-    searchInput?.addEventListener('input', (e) => {
-      filterFaqs(e.target.value || '');
+  const applyFilters = () => {
+    const q = normalizeSearchText(searchInput?.value || '');
+    let visibleTotal = 0;
+
+    items.forEach((item) => {
+      const itemCat = item.getAttribute('data-faq-cat') || '';
+      const haystack = item.getAttribute('data-faq-text') || '';
+      const catOk = activeCat === 'all' || itemCat === activeCat;
+      const queryOk = !q || haystack.includes(q);
+      const match = catOk && queryOk;
+      item.classList.toggle('hidden', !match);
+      if (match) visibleTotal += 1;
     });
 
-    resetBtn?.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
-      filterFaqs('');
-      searchInput?.focus();
+    groups.forEach((group) => {
+      const visibleInGroup = group.querySelectorAll('.faq-item:not(.hidden)').length;
+      group.classList.toggle('hidden', visibleInGroup === 0);
     });
-  })();
+
+    if (emptyEl) {
+      emptyEl.classList.toggle('hidden', visibleTotal > 0);
+    }
+
+    if (countLabel) {
+      countLabel.textContent =
+        visibleTotal === 1
+          ? '1 respuesta disponible'
+          : `${visibleTotal} respuestas disponibles`;
+    }
+  };
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.getAttribute('data-faq-cat') || 'all';
+      catButtons.forEach((b) => {
+        const isActive = b === btn;
+        b.setAttribute('aria-pressed', String(isActive));
+        b.className = isActive
+          ? 'faq-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0 transition-colors'
+          : 'faq-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0 transition-colors';
+      });
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener('input', applyFilters);
+
+  resetBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    activeCat = 'all';
+    catButtons.forEach((b) => {
+      const isAll = b.getAttribute('data-faq-cat') === 'all';
+      b.setAttribute('aria-pressed', String(isAll));
+      b.className = isAll
+        ? 'faq-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0 transition-colors'
+        : 'faq-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0 transition-colors';
+    });
+    applyFilters();
+    searchInput?.focus();
+  });
 </script>

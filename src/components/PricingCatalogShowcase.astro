@@ -1,0 +1,315 @@
+---
+import ActionButton from './ActionButton.astro';
+import { RENTAL_PLANS, GUIDED_ROUTES } from '../data/catalog';
+import { PRICING_PLAN_SPECS, computePricePerMinute, type PricingPlanId } from '../lib/pricingMath';
+
+const durationArcOffsets: Record<string, number> = {
+  '30min': 44, // 50% of 88
+  '40min': 29, // 67% of 88
+  '60min': 0,  // 100% of 88
+};
+
+const reachBarWidths: Record<string, number> = {
+  '30min': 38,
+  '40min': 56,
+  '60min': 100,
+};
+---
+
+<section id="catalogo-tarifas" class="py-20 lg:py-24 bg-canvas">
+  <div class="editorial-container">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-2.5">Tarifas por persona · Pesos Colombianos</p>
+        <h2 class="section-heading">Elige tiempo libre o ruta con anfitrión</h2>
+        <p class="text-sm sm:text-base text-ink-600 mt-3 leading-relaxed">
+          El cronómetro inicia únicamente cuando terminas tu inducción práctica de 5 minutos en Estación Puerta de Oro.
+        </p>
+      </div>
+
+      <!-- Segmented Tab Control -->
+      <div
+        class="inline-flex p-1.5 bg-slate-100 rounded-xl border border-slate-200 self-start lg:self-end shrink-0"
+        role="tablist"
+        aria-label="Categorías de tarifas"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="pricingPanelIndividual"
+          data-pricing-tab="individual"
+          class="pricing-tab-btn px-4 py-2.5 rounded-lg text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap shrink-0"
+        >
+          Alquiler por Tiempo
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pricingPanelGuided"
+          data-pricing-tab="guided"
+          class="pricing-tab-btn px-4 py-2.5 rounded-lg text-sm font-display font-semibold text-ink-600 hover:text-navy-900 transition-all whitespace-nowrap shrink-0"
+        >
+          Rutas Guiadas
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Panel 1: Individual Time Plans -->
+    <div id="pricingPanelIndividual" role="tabpanel" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {RENTAL_PLANS.map((plan, idx) => {
+        const spec = PRICING_PLAN_SPECS[plan.id as PricingPlanId];
+        const perMin = computePricePerMinute(plan.price, spec.durationMinutes);
+        const arcOffset = durationArcOffsets[plan.id] ?? 29;
+        const reachWidth = reachBarWidths[plan.id] ?? 60;
+
+        return (
+          <div data-reveal="kinetic" style={`transition-delay: ${idx * 80}ms`}>
+            <article
+              data-tilt="3"
+              class:list={[
+                'ae-card-glow h-full rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ease-editorial',
+                plan.featured
+                  ? 'bg-navy-950 text-white border border-navy-800 shadow-elevated'
+                  : 'surface-card',
+              ]}
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-5">
+                  <div>
+                    <p class:list={['font-mono text-xs font-semibold', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}>
+                      {plan.tier}
+                      {plan.featured && (
+                        <span class="text-slate-300 font-normal"> · Más elegido</span>
+                      )}
+                    </p>
+                    <h3 class:list={['font-display text-2xl font-bold mt-1.5', plan.featured ? 'text-white' : 'text-navy-900']}>
+                      {plan.name}
+                    </h3>
+                  </div>
+
+                  <!-- Precision SVG Duration Dial Ring -->
+                  <div class="relative w-12 h-12 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" class="w-full h-full -rotate-90">
+                      <circle
+                        cx="20"
+                        cy="20"
+                        r="14"
+                        fill="none"
+                        stroke={plan.featured ? 'rgba(255,255,255,0.14)' : '#E2E8F0'}
+                        stroke-width="3"
+                      />
+                      <circle
+                        cx="20"
+                        cy="20"
+                        r="14"
+                        fill="none"
+                        stroke={plan.featured ? '#38BDF8' : '#1D4ED8'}
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-dasharray="88"
+                        stroke-dashoffset={arcOffset}
+                      />
+                    </svg>
+                    <span
+                      class:list={[
+                        'absolute font-mono text-[11px] font-bold tabular-price',
+                        plan.featured ? 'text-white' : 'text-navy-900',
+                      ]}
+                    >
+                      {plan.duration.replace(' min', 'm')}
+                    </span>
+                  </div>
+                </div>
+
+                <p class:list={['text-sm leading-relaxed mb-6', plan.featured ? 'text-slate-300' : 'text-ink-600']}>
+                  {plan.summary}
+                </p>
+
+                <!-- Price + COP/min Readout -->
+                <div class:list={['pb-5 mb-5 border-b', plan.featured ? 'border-white/15' : 'border-slate-100']}>
+                  <div class="flex items-baseline gap-2">
+                    <span class:list={['font-display text-4xl font-extrabold tabular-price', plan.featured ? 'text-white' : 'text-navy-900']}>
+                      ${plan.price.toLocaleString('es-CO')}
+                    </span>
+                    <span class:list={['text-sm font-mono', plan.featured ? 'text-slate-400' : 'text-ink-500']}>COP</span>
+                  </div>
+                  <p class:list={['text-xs font-mono mt-1.5 tabular-price', plan.featured ? 'text-sky-300' : 'text-ink-500']}>
+                    ${perMin.toLocaleString('es-CO')} COP por minuto · 15 km/h fija
+                  </p>
+                </div>
+
+                <!-- Mini North -> South Corridor Reach Bar SVG -->
+                <div class="mb-6">
+                  <div class="flex items-center justify-between text-[11px] font-mono mb-2">
+                    <span class:list={[plan.featured ? 'text-slate-300' : 'text-ink-600']}>
+                      {spec.reachLabel}
+                    </span>
+                    <span class:list={['tabular-price font-semibold', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}>
+                      ~{spec.estimatedKm.toFixed(1)} km
+                    </span>
+                  </div>
+                  <svg viewBox="0 0 240 12" class="w-full h-3" aria-hidden="true">
+                    <line
+                      x1="6"
+                      y1="6"
+                      x2="234"
+                      y2="6"
+                      stroke={plan.featured ? 'rgba(255,255,255,0.16)' : '#E2E8F0'}
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="6"
+                      y1="6"
+                      x2={6 + Math.round((228 * reachWidth) / 100)}
+                      y2="6"
+                      stroke={plan.featured ? '#38BDF8' : '#1D4ED8'}
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                    <circle cx="6" cy="6" r="3.5" fill={plan.featured ? '#38BDF8' : '#1D4ED8'} />
+                    <circle
+                      cx={6 + Math.round((228 * reachWidth) / 100)}
+                      cy="6"
+                      r="3.5"
+                      fill={plan.featured ? '#FFFFFF' : '#0B1F3A'}
+                      stroke={plan.featured ? '#38BDF8' : '#1D4ED8'}
+                      stroke-width="1.5"
+                    />
+                  </svg>
+                </div>
+
+                <ul class="space-y-2.5 mb-8">
+                  {plan.features.map((feat) => (
+                    <li class:list={['flex items-start gap-2.5 text-sm', plan.featured ? 'text-slate-200' : 'text-ink-600']}>
+                      <svg
+                        class:list={['w-4 h-4 shrink-0 mt-1', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="space-y-2.5">
+                <ActionButton
+                  href={`/reservas?plan=${plan.id}`}
+                  variant={plan.featured ? 'sky' : 'primary'}
+                  class="w-full"
+                >
+                  Reservar {plan.duration}
+                </ActionButton>
+                <button
+                  type="button"
+                  data-select-estimator={plan.id}
+                  class:list={[
+                    'w-full py-2.5 px-4 rounded-xl text-xs font-display font-semibold transition-colors whitespace-nowrap',
+                    plan.featured
+                      ? 'text-sky-300 hover:text-white hover:bg-white/10'
+                      : 'text-ink-600 hover:text-cobalt-600 hover:bg-ice-50',
+                  ]}
+                >
+                  Simular este plan en calculadora
+                </button>
+              </div>
+            </article>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Tab Panel 2: Guided Routes -->
+    <div id="pricingPanelGuided" role="tabpanel" class="hidden grid-cols-1 md:grid-cols-3 gap-6">
+      {GUIDED_ROUTES.map((route) => {
+        const spec = PRICING_PLAN_SPECS[route.formValue as PricingPlanId];
+        const perMin = computePricePerMinute(route.price, spec.durationMinutes);
+
+        return (
+          <article data-tilt="3" class="surface-card ae-card-glow overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="h-48 media-fallback overflow-hidden relative">
+                <img
+                  src={route.image}
+                  alt={route.alt}
+                  referrerPolicy="no-referrer"
+                  class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                />
+                <div
+                  class="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div class="absolute inset-x-5 bottom-3.5 flex items-center justify-between text-[11px] font-mono text-white">
+                  <span>{route.duration} · Guía local</span>
+                  <span class="text-sky-300 tabular-price">~{spec.estimatedKm.toFixed(1)} km</span>
+                </div>
+              </div>
+
+              <div class="p-7">
+                <p class="text-xs font-mono font-semibold text-cobalt-600 mb-2">{route.kicker}</p>
+                <h3 class="font-display text-xl font-bold text-navy-900 mb-2">{route.title}</h3>
+                <p class="text-sm text-ink-600 leading-relaxed mb-5">{route.description}</p>
+
+                <div class="pb-5 mb-5 border-b border-slate-100">
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-display text-3xl font-extrabold text-navy-900 tabular-price">
+                      ${route.price.toLocaleString('es-CO')}
+                    </span>
+                    <span class="text-xs font-mono text-ink-500">COP / persona</span>
+                  </div>
+                  <p class="text-xs font-mono text-ink-500 mt-1 tabular-price">
+                    ${perMin.toLocaleString('es-CO')} COP por minuto · Casco y fotos en ruta
+                  </p>
+                </div>
+
+                <ul class="space-y-2 mb-6">
+                  {route.stops.map((stop) => (
+                    <li class="flex items-start gap-2.5 text-sm text-ink-600">
+                      <svg
+                        class="w-4 h-4 text-cobalt-600 shrink-0 mt-1"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+                        <circle cx="12" cy="11" r="2" />
+                      </svg>
+                      <span>{stop.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="px-7 pb-7 space-y-2.5">
+              <ActionButton href={`/reservas?plan=${route.formValue}`} variant="primary" class="w-full">
+                Reservar Ruta
+              </ActionButton>
+              <button
+                type="button"
+                data-select-estimator={route.formValue}
+                class="w-full py-2.5 px-4 rounded-xl text-xs font-display font-semibold text-ink-600 hover:text-cobalt-600 hover:bg-ice-50 transition-colors whitespace-nowrap"
+              >
+                Simular esta ruta en calculadora
+              </button>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

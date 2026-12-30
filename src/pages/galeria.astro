@@ -1,262 +1,194 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ActionButton from '../components/ActionButton.astro';
-import { GALLERY_ITEMS } from '../data/catalog';
-
-const filters = [
-  { id: 'todos', label: 'Todos' },
-  { id: 'malecon', label: 'Malecón' },
-  { id: 'experiencias', label: 'Experiencias' },
-  { id: 'cultura', label: 'Cultura' },
-  { id: 'equipo', label: 'Flota y Equipo' },
-];
+import SubpageHero from '../components/SubpageHero.astro';
+import GalleryShowcaseGrid from '../components/GalleryShowcaseGrid.astro';
+import GalleryPhotoSpotsStrip from '../components/GalleryPhotoSpotsStrip.astro';
+import GalleryLightbox from '../components/GalleryLightbox.astro';
+import { MEDIA } from '../data/catalog';
 ---
 
 <Layout
   title="Galería"
-  description="Galería fotográfica de nuestras rutas en scooter eléctrico por el Malecón del Río en Barranquilla."
+  description="Archivo visual de nuestros recorridos en scooter eléctrico por el Gran Malecón del Río en Barranquilla: Luna del Río, Caimán, esculturas y Aleta del Tiburón."
   schemaType="website"
 >
-  <!-- Header -->
-  <section class="bg-navy-900 text-white py-20 lg:py-24 border-b border-navy-800">
-    <div class="editorial-container max-w-4xl text-center" data-reveal>
-      <p class="text-xs font-mono font-semibold text-sky-400 mb-4">Archivo Visual · Barranquilla</p>
-      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5">
-        Galería ScooterCoop
-      </h1>
-      <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-        Paisajes frente al Magdalena, detalles de nuestra flota eléctrica y los momentos favoritos de cada recorrido.
-      </p>
-    </div>
-  </section>
-
-  <!-- Filter Bar + Photo Grid -->
-  <section class="py-16 lg:py-20 bg-canvas">
-    <div class="editorial-container">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
-        <div class="flex flex-wrap gap-1.5 p-1.5 bg-slate-100 rounded-xl border border-slate-200" role="tablist" aria-label="Filtrar galería">
-          {filters.map((filter, idx) => (
-            <button
-              type="button"
-              data-gallery-filter={filter.id}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-              class:list={[
-                'gallery-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold transition-all whitespace-nowrap',
-                idx === 0 ? 'bg-white text-navy-900 shadow-sm' : 'text-ink-600 hover:text-navy-900',
-              ]}
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-
-        <p id="galleryCount" class="text-xs font-mono text-ink-500 tabular-price">
-          Mostrando {GALLERY_ITEMS.length} fotografías
-        </p>
-      </div>
-
-      <!-- Photo Grid -->
-      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {GALLERY_ITEMS.map((item, idx) => (
-          <button
-            type="button"
-            data-gallery-item
-            data-category={item.category}
-            data-index={idx}
-            data-src={item.src}
-            data-title={item.title}
-            data-desc={item.desc}
-            data-cat-label={item.categoryLabel}
-            data-tilt="5"
-            class="gallery-card ae-card-glow group relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 bg-subtle text-left media-fallback transition-all duration-300 ease-editorial hover:shadow-elevated focus-visible:outline-sky-500"
-          >
-            <img
-              src={item.src}
-              alt={item.title}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <div class="absolute inset-x-0 bottom-0 p-5 text-white">
-              <p class="text-[11px] font-mono text-sky-400 mb-1">{item.categoryLabel}</p>
-              <h2 class="font-display text-base font-bold leading-snug">{item.title}</h2>
-              <p class="text-xs text-slate-300 mt-1 line-clamp-2">{item.desc}</p>
-            </div>
-          </button>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Instagram Community Strip -->
-  <section class="py-16 bg-navy-900 text-white">
-    <div class="editorial-container flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <p class="text-xs font-mono font-semibold text-sky-400 mb-2">Comunidad @scootercoop_</p>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">Comparte tu recorrido en el Malecón</h2>
-        <p class="text-sm sm:text-base text-slate-300 max-w-xl">
-          Etiquétanos en tus historias frente al río Magdalena para aparecer en nuestra selección semanal.
-        </p>
-      </div>
-
-      <ActionButton href="https://instagram.com/scootercoop_" variant="sky" class="shrink-0">
-        Seguir a @scootercoop_
-      </ActionButton>
-    </div>
-  </section>
-
-  <!-- Accessible Lightbox Modal -->
-  <div
-    id="galleryLightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="lightboxTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-950/90 backdrop-blur-md"
+  <SubpageHero
+    breadcrumb="Galería"
+    eyebrow="Archivo Visual · Gran Malecón del Río"
+    title="Postales reales frente al río Magdalena"
+    subtitle="Recorre en imágenes nuestros puntos favoritos de norte a sur: hora dorada, noria Luna del Río iluminada, monumentos culturales y detalles de nuestra flota."
+    image={MEDIA.galleryLunaNight}
+    imageAlt="Scooters eléctricos ScooterCoop frente a la noria iluminada Luna del Río en Barranquilla"
   >
-    <div class="relative w-full max-w-4xl bg-navy-900 border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 text-white">
-        <div>
-          <p id="lightboxCategory" class="text-xs font-mono text-sky-400"></p>
-          <h3 id="lightboxTitle" class="font-display text-lg font-bold"></h3>
-        </div>
-        <div class="flex items-center gap-3">
-          <span id="lightboxCounter" class="text-xs font-mono text-slate-400 tabular-price"></span>
-          <button
-            type="button"
-            id="lightboxClose"
-            aria-label="Cerrar visor"
-            class="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
-          >
-            <i class="bx bx-x text-2xl"></i>
-          </button>
-        </div>
-      </div>
-
-      <div class="relative bg-navy-950 aspect-[16/10] flex items-center justify-center">
-        <img id="lightboxImg" src="" alt="" class="w-full h-full object-contain" />
-
-        <button
-          type="button"
-          id="lightboxPrev"
-          aria-label="Imagen anterior"
-          class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy-900/80 border border-white/20 text-white hover:bg-cobalt-600 transition-colors flex items-center justify-center"
-        >
-          <i class="bx bx-chevron-left text-2xl"></i>
-        </button>
-
-        <button
-          type="button"
-          id="lightboxNext"
-          aria-label="Siguiente imagen"
-          class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy-900/80 border border-white/20 text-white hover:bg-cobalt-600 transition-colors flex items-center justify-center"
-        >
-          <i class="bx bx-chevron-right text-2xl"></i>
-        </button>
-      </div>
-
-      <div class="px-6 py-4 bg-navy-900 text-sm text-slate-300">
-        <p id="lightboxDesc"></p>
-      </div>
+    <div class="mt-7 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-mono text-slate-300">
+      <span>9 fotografías curadas</span>
+      <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
+      <span>Corredor Km 0.0 a Km 5.0</span>
+      <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
+      <span>Visor interactivo con teclado</span>
     </div>
-  </div>
+  </SubpageHero>
+
+  <GalleryShowcaseGrid />
+
+  <GalleryPhotoSpotsStrip />
+
+  <GalleryLightbox />
 </Layout>
 
-<script is:inline>
-  (() => {
-    const filterButtons = Array.from(document.querySelectorAll('[data-gallery-filter]'));
-    const cards = Array.from(document.querySelectorAll('[data-gallery-item]'));
-    const countEl = document.getElementById('galleryCount');
+<script>
+  import {
+    computeKmProgressPct,
+    stepLightboxIndex,
+    type GalleryCategoryId,
+  } from '../lib/galleryArchive';
 
-    const lightbox = document.getElementById('galleryLightbox');
-    const lbImg = document.getElementById('lightboxImg');
-    const lbTitle = document.getElementById('lightboxTitle');
-    const lbDesc = document.getElementById('lightboxDesc');
-    const lbCat = document.getElementById('lightboxCategory');
-    const lbCounter = document.getElementById('lightboxCounter');
-    const lbClose = document.getElementById('lightboxClose');
-    const lbPrev = document.getElementById('lightboxPrev');
-    const lbNext = document.getElementById('lightboxNext');
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]'));
+  const countEl = document.getElementById('galleryCount');
 
-    let visibleCards = [...cards];
-    let activeIdx = 0;
+  const lightbox = document.getElementById('galleryLightbox');
+  const lbImg = document.getElementById('lightboxImg') as HTMLImageElement | null;
+  const lbTitle = document.getElementById('lightboxTitle');
+  const lbDesc = document.getElementById('lightboxDesc');
+  const lbMetaLine = document.getElementById('lightboxMetaLine');
+  const lbCounter = document.getElementById('lightboxCounter');
+  const lbSector = document.getElementById('lightboxSector');
+  const lbKmLabel = document.getElementById('lightboxKmLabel');
+  const lbKmFill = document.getElementById('lightboxKmFill');
+  const lbKmPin = document.getElementById('lightboxKmPin');
+  const lbPlanCta = document.getElementById('lightboxPlanCta') as HTMLAnchorElement | null;
+  const lbPlanLabel = document.getElementById('lightboxPlanLabel');
+  const lbClose = document.getElementById('lightboxClose');
+  const lbPrev = document.getElementById('lightboxPrev');
+  const lbNext = document.getElementById('lightboxNext');
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-gallery-filter');
-        filterButtons.forEach((b) => {
-          const isCurrent = b === btn;
-          b.setAttribute('aria-pressed', String(isCurrent));
-          if (isCurrent) {
-            b.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
-            b.classList.remove('text-ink-600');
-          } else {
-            b.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
-            b.classList.add('text-ink-600');
-          }
-        });
+  let visibleCards = [...cards];
+  let activeIdx = 0;
 
-        visibleCards = [];
-        cards.forEach((card) => {
-          const matches = filter === 'todos' || card.getAttribute('data-category') === filter;
-          if (matches) {
-            card.classList.remove('hidden');
-            visibleCards.push(card);
-          } else {
-            card.classList.add('hidden');
-          }
-        });
+  const filteredSpanClasses = ['lg:col-span-6', 'lg:col-span-4', 'lg:col-span-8', 'lg:h-[390px]', 'lg:h-[350px]', 'lg:h-[320px]', 'aspect-[16/10]', 'aspect-[4/3]', 'lg:aspect-auto'];
 
-        if (countEl) {
-          countEl.textContent = `Mostrando ${visibleCards.length} ${visibleCards.length === 1 ? 'fotografía' : 'fotografías'}`;
-        }
-      });
-    });
-
-    const renderLightbox = (index) => {
-      if (!visibleCards.length || !lbImg || !lbTitle || !lbDesc || !lbCat || !lbCounter) return;
-      activeIdx = (index + visibleCards.length) % visibleCards.length;
-      const card = visibleCards[activeIdx];
-      lbImg.setAttribute('src', card.getAttribute('data-src') || '');
-      lbImg.setAttribute('alt', card.getAttribute('data-title') || '');
-      lbTitle.textContent = card.getAttribute('data-title') || '';
-      lbDesc.textContent = card.getAttribute('data-desc') || '';
-      lbCat.textContent = card.getAttribute('data-cat-label') || '';
-      lbCounter.textContent = `${activeIdx + 1} / ${visibleCards.length}`;
-    };
-
-    const openLightbox = (card) => {
-      const idx = visibleCards.indexOf(card);
-      renderLightbox(idx >= 0 ? idx : 0);
-      lightbox?.classList.remove('hidden');
-      lightbox?.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-      lbClose?.focus();
-    };
-
-    const closeLightbox = () => {
-      lightbox?.classList.add('hidden');
-      lightbox?.classList.remove('flex');
-      document.body.style.overflow = '';
-    };
+  const applyFilter = (category: GalleryCategoryId) => {
+    visibleCards = [];
 
     cards.forEach((card) => {
-      card.addEventListener('click', () => openLightbox(card));
+      const matches = category === 'todos' || card.getAttribute('data-category') === category;
+      card.classList.toggle('hidden', !matches);
+
+      if (matches) {
+        visibleCards.push(card);
+        // Restore bento layout for "todos", or use uniform responsive tiles when filtered
+        card.classList.remove(...filteredSpanClasses);
+        if (category === 'todos') {
+          const defaultClasses = (card.getAttribute('data-default-span') || '').split(' ').filter(Boolean);
+          card.classList.add(...defaultClasses);
+        } else {
+          const colClass = visibleCards.length <= 2 ? 'lg:col-span-6' : 'lg:col-span-4';
+          card.classList.add(colClass, 'aspect-[4/3]');
+        }
+      }
     });
 
-    lbClose?.addEventListener('click', closeLightbox);
-    lbPrev?.addEventListener('click', () => renderLightbox(activeIdx - 1));
-    lbNext?.addEventListener('click', () => renderLightbox(activeIdx + 1));
+    // If filtered view has exactly 2 items, ensure both use lg:col-span-6
+    if (category !== 'todos' && visibleCards.length === 2) {
+      visibleCards.forEach((card) => {
+        card.classList.remove('lg:col-span-4');
+        card.classList.add('lg:col-span-6');
+      });
+    } else if (category !== 'todos' && visibleCards.length >= 3) {
+      visibleCards.forEach((card) => {
+        card.classList.remove('lg:col-span-6');
+        card.classList.add('lg:col-span-4');
+      });
+    }
 
-    lightbox?.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
+    if (countEl) {
+      countEl.textContent = `Mostrando ${visibleCards.length} ${visibleCards.length === 1 ? 'fotografía' : 'fotografías'}`;
+    }
+  };
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox || lightbox.classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') renderLightbox(activeIdx - 1);
-      if (e.key === 'ArrowRight') renderLightbox(activeIdx + 1);
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = (btn.getAttribute('data-gallery-filter') || 'todos') as GalleryCategoryId;
+      filterButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.setAttribute('aria-selected', String(isCurrent));
+        b.classList.toggle('bg-white', isCurrent);
+        b.classList.toggle('text-navy-900', isCurrent);
+        b.classList.toggle('shadow-sm', isCurrent);
+        b.classList.toggle('text-ink-600', !isCurrent);
+      });
+      applyFilter(filter);
     });
-  })();
+  });
+
+  const renderLightbox = (index: number) => {
+    if (!visibleCards.length) return;
+    activeIdx = stepLightboxIndex(index, 0, visibleCards.length);
+    const card = visibleCards[activeIdx];
+
+    const src = card.getAttribute('data-src') || '';
+    const title = card.getAttribute('data-title') || '';
+    const desc = card.getAttribute('data-desc') || '';
+    const catLabel = card.getAttribute('data-cat-label') || '';
+    const sector = card.getAttribute('data-sector') || '';
+    const kmNum = parseFloat(card.getAttribute('data-km') || '0');
+    const lightHour = card.getAttribute('data-light-hour') || '';
+    const planId = card.getAttribute('data-plan-id') || '40min';
+    const planLabel = card.getAttribute('data-plan-label') || 'Reservar';
+
+    if (lbImg) {
+      lbImg.src = src;
+      lbImg.alt = `${title} — ${sector}`;
+    }
+    if (lbTitle) lbTitle.textContent = title;
+    if (lbDesc) lbDesc.textContent = desc;
+    if (lbMetaLine) lbMetaLine.textContent = `${catLabel} · ${lightHour}`;
+    if (lbCounter) lbCounter.textContent = `${activeIdx + 1} / ${visibleCards.length}`;
+    if (lbSector) lbSector.textContent = sector;
+    if (lbKmLabel) lbKmLabel.textContent = `Km ${kmNum.toFixed(1)}`;
+
+    // Update North -> South SVG coordinate pin (x range: 8..192)
+    const pct = computeKmProgressPct(kmNum);
+    const pinX = Math.round(8 + (184 * pct) / 100);
+    lbKmFill?.setAttribute('x2', String(pinX));
+    lbKmPin?.setAttribute('cx', String(pinX));
+
+    if (lbPlanCta) lbPlanCta.setAttribute('href', `/reservas?plan=${planId}`);
+    if (lbPlanLabel) lbPlanLabel.textContent = `Reservar ${planLabel}`;
+  };
+
+  const openLightbox = (card: HTMLButtonElement) => {
+    const idx = visibleCards.indexOf(card);
+    renderLightbox(idx >= 0 ? idx : 0);
+    lightbox?.classList.remove('hidden');
+    lightbox?.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    lbClose?.focus();
+  };
+
+  const closeLightbox = () => {
+    lightbox?.classList.add('hidden');
+    lightbox?.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener('click', () => openLightbox(card));
+  });
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => renderLightbox(stepLightboxIndex(activeIdx, -1, visibleCards.length)));
+  lbNext?.addEventListener('click', () => renderLightbox(stepLightboxIndex(activeIdx, 1, visibleCards.length)));
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderLightbox(stepLightboxIndex(activeIdx, -1, visibleCards.length));
+    if (e.key === 'ArrowRight') renderLightbox(stepLightboxIndex(activeIdx, 1, visibleCards.length));
+  });
 </script>

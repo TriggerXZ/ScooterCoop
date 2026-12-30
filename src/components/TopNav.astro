@@ -1,4 +1,6 @@
 ---
+import ScooterBrandMark from './ScooterBrandMark.astro';
+
 interface Props {
   currentPath?: string;
 }
@@ -21,45 +23,47 @@ const isActive = (href: string) => {
 
 <header
   id="siteHeader"
-  class="fixed top-0 inset-x-0 z-50 h-16 md:h-[72px] bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300"
+  class="fixed top-0 inset-x-0 z-50 h-16 md:h-[72px] bg-white/88 backdrop-blur-md border-b border-slate-200/75 transition-all duration-300"
 >
   <div class="editorial-container h-full flex items-center justify-between gap-8">
     <!-- Zone 1: Brand Wordmark -->
     <a
       href="/"
-      class="group/brand inline-flex items-center gap-2.5 font-display text-lg md:text-xl font-bold tracking-tight text-navy-900 whitespace-nowrap shrink-0 hover:text-cobalt-600 transition-colors"
+      class="group/brand inline-flex items-center gap-2.5 font-display text-lg md:text-xl font-extrabold tracking-tight text-navy-900 whitespace-nowrap shrink-0 hover:text-cobalt-600 transition-colors"
     >
-      <span class="w-8 h-8 rounded-lg bg-navy-900 text-white inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover/brand:scale-105 group-hover/brand:bg-cobalt-600">
-        <svg class="ae-brand-logo w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path class="streak" d="M2 12h3M1 15h2.5" stroke="#38BDF8" stroke-width="1.6" />
-          <circle class="wheel" cx="6.5" cy="18" r="2.4" />
-          <circle class="wheel" cx="18" cy="18" r="2.4" />
-          <path d="M9 18h6.5l-2.3-10h-2.5" />
-          <path d="M13 8h3.5" />
-        </svg>
-      </span>
-      <span>ScooterCoop</span>
+      <ScooterBrandMark variant="navy" size="md" />
+      <span>Scooter<span class="text-cobalt-600 group-hover/brand:text-navy-900 transition-colors">Coop</span></span>
     </a>
 
-    <!-- Zone 2: Primary Navigation Links -->
-    <nav class="hidden lg:flex items-center gap-7" aria-label="Navegación principal">
+    <!-- Zone 2: Primary Navigation Links with Liquid Gliding Indicator -->
+    <nav
+      id="desktopPrimaryNav"
+      class="relative hidden lg:flex items-center gap-7"
+      aria-label="Navegación principal"
+    >
       {navItems.map((item) => {
         const active = isActive(item.href);
         return (
           <a
             href={item.href}
+            data-nav-link
+            data-active={active ? 'true' : 'false'}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'relative py-1 text-sm font-display font-semibold whitespace-nowrap shrink-0 transition-colors duration-200',
+              'relative py-2 text-sm font-display font-semibold whitespace-nowrap shrink-0 transition-colors duration-200',
               active ? 'text-cobalt-600' : 'text-ink-600 hover:text-navy-900',
-              'after:content-[""] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-cobalt-600 after:origin-left after:transition-transform after:duration-200',
-              active ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100',
             ]}
           >
             {item.label}
           </a>
         );
       })}
+      <span
+        id="navGlideInk"
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full bg-gradient-to-r from-cobalt-600 to-sky-400 opacity-0 transition-all duration-300 ease-editorial"
+        style="width: 0px; transform: translate3d(0, 0, 0);"
+      ></span>
     </nav>
 
     <!-- Zone 3: Single Primary Action + Mobile Trigger -->
@@ -81,7 +85,7 @@ const isActive = (href: string) => {
         aria-label="Abrir menú de navegación"
         aria-expanded="false"
         aria-controls="mobileNavDrawer"
-        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200 text-navy-900 hover:bg-ice-100 transition-colors"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200/90 bg-white text-navy-900 hover:bg-ice-50 hover:border-cobalt-500/40 transition-colors"
       >
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path class="ae-burger-top" d="M4 7h16" />
@@ -99,30 +103,37 @@ const isActive = (href: string) => {
   class="fixed inset-0 z-40 lg:hidden pointer-events-none opacity-0 transition-opacity duration-300"
   aria-hidden="true"
 >
-  <div id="mobileNavBackdrop" class="absolute inset-0 bg-navy-950/45 backdrop-blur-sm"></div>
+  <div id="mobileNavBackdrop" class="absolute inset-0 bg-navy-950/50 backdrop-blur-sm"></div>
   <nav
     aria-label="Menú móvil"
-    class="absolute top-16 inset-x-4 bg-white border border-slate-200 rounded-2xl shadow-elevated p-5 flex flex-col gap-1 transform -translate-y-3 transition-transform duration-300"
+    class="absolute top-[72px] inset-x-4 bg-white border border-slate-200 rounded-2xl shadow-elevated p-5 flex flex-col gap-1 transform -translate-y-4 transition-transform duration-300 ease-editorial"
     id="mobileNavPanel"
   >
-    {navItems.map((item) => {
+    <div class="flex items-center justify-between gap-2 px-3 pb-3 mb-1 border-b border-slate-100">
+      <span class="font-mono text-[11px] text-cobalt-600 font-semibold whitespace-nowrap">Puerta de Oro · Vía 40</span>
+      <span class="font-mono text-[11px] text-ink-500 tabular-price whitespace-nowrap">15 km/h · 75 km</span>
+    </div>
+
+    {navItems.map((item, idx) => {
       const active = isActive(item.href);
       return (
         <a
           href={item.href}
           class:list={[
-            'px-4 py-3 rounded-xl font-display font-semibold text-base transition-colors flex items-center justify-between',
-            active ? 'bg-ice-100 text-cobalt-600' : 'text-navy-900 hover:bg-slate-50',
+            'mobile-nav-item px-3.5 py-3 rounded-xl font-display font-semibold text-base transition-all duration-200 flex items-center justify-between',
+            active ? 'bg-ice-50 text-cobalt-600' : 'text-navy-900 hover:bg-slate-50',
           ]}
+          style={`transition-delay: ${idx * 35}ms;`}
         >
           <span>{item.label}</span>
-          <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class:list={['w-4 h-4 transition-transform', active ? 'text-cobalt-600' : 'text-slate-400']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </a>
       );
     })}
-    <div class="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2">
+
+    <div class="pt-3 mt-2 border-t border-slate-100 space-y-3">
       <a href="/reservas" class="btn-primary-blue w-full">
         <span>Reservar Ahora</span>
         <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -130,6 +141,11 @@ const isActive = (href: string) => {
           <path d="m12 5 7 7-7 7" />
         </svg>
       </a>
+      <div class="flex items-center justify-center gap-5 pt-1 text-xs font-display font-semibold text-ink-500">
+        <a href="/faq" class="hover:text-cobalt-600 transition-colors">Preguntas Frecuentes</a>
+        <span aria-hidden="true" class="text-slate-300">·</span>
+        <a href="/contacto" class="hover:text-cobalt-600 transition-colors">Contacto</a>
+      </div>
     </div>
   </nav>
 </div>
@@ -141,31 +157,69 @@ const isActive = (href: string) => {
     const drawer = document.getElementById('mobileNavDrawer');
     const panel = document.getElementById('mobileNavPanel');
     const backdrop = document.getElementById('mobileNavBackdrop');
+    const desktopNav = document.getElementById('desktopPrimaryNav');
+    const glideInk = document.getElementById('navGlideInk');
 
+    // Scroll elevation state
     const updateScrollState = () => {
       if (!header) return;
-      if (window.scrollY > 12) {
-        header.classList.add('shadow-sm');
+      if (window.scrollY > 16) {
+        header.classList.add('bg-white/95', 'shadow-[0_10px_30px_-14px_rgba(7,20,38,0.14)]', 'border-slate-200');
+        header.classList.remove('bg-white/88', 'border-slate-200/75');
       } else {
-        header.classList.remove('shadow-sm');
+        header.classList.remove('bg-white/95', 'shadow-[0_10px_30px_-14px_rgba(7,20,38,0.14)]', 'border-slate-200');
+        header.classList.add('bg-white/88', 'border-slate-200/75');
       }
     };
     window.addEventListener('scroll', updateScrollState, { passive: true });
     updateScrollState();
 
+    // Liquid gliding indicator for desktop navigation
+    if (desktopNav && glideInk) {
+      const links = Array.from(desktopNav.querySelectorAll('[data-nav-link]'));
+      const activeLink = links.find((l) => l.getAttribute('data-active') === 'true') || null;
+
+      const moveInk = (target) => {
+        if (!target) {
+          glideInk.style.opacity = '0';
+          return;
+        }
+        const navRect = desktopNav.getBoundingClientRect();
+        const linkRect = target.getBoundingClientRect();
+        const left = linkRect.left - navRect.left;
+        glideInk.style.width = `${linkRect.width.toFixed(1)}px`;
+        glideInk.style.transform = `translate3d(${left.toFixed(1)}px, 0, 0)`;
+        glideInk.style.opacity = '1';
+      };
+
+      if (activeLink) {
+        requestAnimationFrame(() => moveInk(activeLink));
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('mouseenter', () => moveInk(link));
+        link.addEventListener('focus', () => moveInk(link));
+      });
+
+      desktopNav.addEventListener('mouseleave', () => moveInk(activeLink));
+      window.addEventListener('resize', () => moveInk(activeLink), { passive: true });
+    }
+
+    // Mobile drawer controller
     const setMenuOpen = (isOpen) => {
       if (!drawer || !panel || !toggle) return;
       toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
       drawer.setAttribute('aria-hidden', String(!isOpen));
       if (isOpen) {
         drawer.classList.remove('pointer-events-none', 'opacity-0');
         drawer.classList.add('pointer-events-auto', 'opacity-100');
-        panel.classList.remove('-translate-y-3');
+        panel.classList.remove('-translate-y-4');
         panel.classList.add('translate-y-0');
       } else {
         drawer.classList.add('pointer-events-none', 'opacity-0');
         drawer.classList.remove('pointer-events-auto', 'opacity-100');
-        panel.classList.add('-translate-y-3');
+        panel.classList.add('-translate-y-4');
         panel.classList.remove('translate-y-0');
       }
     };

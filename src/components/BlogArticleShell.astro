@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import ActionButton from './ActionButton.astro';
 import { BLOG_POSTS } from '../data/catalog';
+import { formatSpanishDate } from '../lib/supportTools';
 
 interface Props {
   slug: string;
@@ -44,46 +45,77 @@ const articleSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 
   <!-- Editorial Article Header -->
-  <section class="relative bg-navy-950 text-white py-20 lg:py-24 overflow-hidden border-b border-navy-800">
-    <img src={image} alt={title} class="absolute inset-0 w-full h-full object-cover opacity-25" />
+  <section class="relative bg-navy-950 text-white pt-16 pb-20 lg:pt-20 lg:pb-24 overflow-hidden border-b border-navy-800">
+    <img
+      src={image}
+      alt={title}
+      referrerPolicy="no-referrer"
+      class="absolute inset-0 w-full h-full object-cover opacity-25"
+    />
     <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/85 to-navy-950/75"></div>
 
     <div class="editorial-container relative z-10 max-w-3xl" data-reveal>
-      <a href="/blog" class="inline-flex items-center gap-2 text-sm font-display font-semibold text-sky-400 hover:text-white transition-colors mb-8">
-        <i class="bx bx-arrow-back"></i>
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-2 text-sm font-display font-semibold text-sky-400 hover:text-white transition-colors mb-8"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
+        </svg>
         <span>Volver al Blog</span>
       </a>
 
       <div class="flex flex-wrap items-center gap-2 text-xs text-slate-300 mb-4">
         <span class="font-semibold text-sky-400">{category}</span>
         <span aria-hidden="true">·</span>
-        <time datetime={date}>
-          {new Date(date).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}
-        </time>
+        <time datetime={date}>{formatSpanishDate(date, 'long')}</time>
         <span aria-hidden="true">·</span>
         <span>{readTime}</span>
         <span aria-hidden="true">·</span>
         <span>{author}</span>
       </div>
 
-      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1] text-balance">
         {title}
       </h1>
     </div>
   </section>
 
   <!-- Reading Body -->
-  <section class="py-16 lg:py-20 bg-canvas">
+  <section class="py-14 lg:py-20 bg-canvas">
     <div class="editorial-container max-w-3xl">
-      <article class="article-prose space-y-6 text-ink-600 text-base sm:text-lg leading-relaxed" data-reveal>
+      <!-- Featured Editorial Visual Frame -->
+      <figure class="mb-10 rounded-3xl overflow-hidden border border-slate-200/90 media-fallback aspect-[16/9]" data-reveal>
+        <img
+          src={image}
+          alt={title}
+          referrerPolicy="no-referrer"
+          class="w-full h-full object-cover"
+        />
+      </figure>
+
+      <article
+        id="articleBody"
+        class="article-prose space-y-6 text-ink-600 text-base sm:text-lg leading-relaxed max-w-[68ch]"
+        data-reveal
+      >
         <slot />
       </article>
 
-      <div class="mt-12 rounded-3xl bg-navy-900 text-white p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6" data-reveal>
+      <!-- Route Conversion Band -->
+      <div
+        class="mt-14 rounded-3xl bg-navy-950 text-white p-7 sm:p-9 border border-navy-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+        data-reveal
+      >
         <div>
-          <p class="text-xs font-mono text-sky-400 mb-1.5">Estación Puerta de Oro</p>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">Reserva tu recorrido en el Malecón</h2>
-          <p class="text-sm text-slate-300">Planes desde $25.000 COP con casco e inducción incluidos.</p>
+          <p class="text-xs font-mono text-sky-400 mb-1.5">Estación Puerta de Oro · Km 0.0</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-1">
+            Reserva tu recorrido en el Malecón
+          </h2>
+          <p class="text-sm text-slate-300">
+            Planes desde $25.000 COP con casco certificado, inducción y velocidad fija de 15 km/h.
+          </p>
         </div>
         <ActionButton href="/reservas" variant="sky" class="shrink-0">
           Reservar Ahora
@@ -95,15 +127,43 @@ const articleSchema = {
   <!-- Related Articles -->
   <section class="py-16 bg-subtle border-t border-slate-200/80">
     <div class="editorial-container">
-      <h2 class="font-display text-2xl font-bold text-navy-900 mb-8">Otros artículos recomendados</h2>
+      <div class="flex items-baseline justify-between gap-4 mb-8">
+        <h2 class="font-display text-2xl font-bold text-navy-900">Otros artículos recomendados</h2>
+        <a href="/blog" class="text-sm font-display font-semibold text-cobalt-600 hover:text-navy-900 transition-colors whitespace-nowrap">
+          Ver todo el blog
+        </a>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {relatedPosts.map((item) => (
-          <a href={`/blog/${item.slug}`} class="surface-card p-6 block group">
-            <p class="text-xs font-mono text-cobalt-600 mb-2">{item.category} · {item.readTime}</p>
-            <h3 class="font-display text-lg font-bold text-navy-900 group-hover:text-cobalt-600 transition-colors mb-2">
-              {item.title}
-            </h3>
-            <p class="text-sm text-ink-600 line-clamp-2">{item.excerpt}</p>
+          <a href={`/blog/${item.slug}`} class="surface-card overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="aspect-[16/10] media-fallback overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
+                />
+              </div>
+              <div class="p-6">
+                <p class="text-xs font-mono text-cobalt-600 mb-2">
+                  {item.category} · {item.readTime}
+                </p>
+                <h3 class="font-display text-lg font-bold text-navy-900 group-hover:text-cobalt-600 transition-colors mb-2 leading-snug">
+                  {item.title}
+                </h3>
+                <p class="text-sm text-ink-600 line-clamp-2 leading-relaxed">{item.excerpt}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 inline-flex items-center gap-1.5 text-xs font-display font-semibold text-cobalt-600 group-hover:text-navy-900">
+              <span>Leer guía</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </div>
           </a>
         ))}
       </div>
@@ -117,8 +177,10 @@ const articleSchema = {
     font-size: 1.5rem;
     font-weight: 700;
     color: #0B1F3A;
-    margin-top: 2.25rem;
+    margin-top: 2.5rem;
     margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   }
 
   .article-prose h3 {
@@ -126,14 +188,13 @@ const articleSchema = {
     font-size: 1.15rem;
     font-weight: 700;
     color: #0F172A;
-    margin-top: 1.5rem;
-    margin-bottom: 0.4rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.45rem;
   }
 
   .article-prose ul,
   .article-prose ol {
-    padding-left: 1.25rem;
-    space-y: 0.5rem;
+    padding-left: 1.35rem;
   }
 
   .article-prose ul {
@@ -145,7 +206,7 @@ const articleSchema = {
   }
 
   .article-prose li {
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.55rem;
   }
 
   .article-prose strong {

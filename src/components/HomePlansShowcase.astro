@@ -1,0 +1,196 @@
+---
+import ActionButton from './ActionButton.astro';
+import { RENTAL_PLANS, GUIDED_ROUTES } from '../data/catalog';
+
+const durationArcOffsets: Record<string, number> = {
+  '30min': 44, // 50% of 88
+  '40min': 29, // 67% of 88
+  '60min': 0,  // 100% of 88
+};
+---
+
+<section class="py-20 lg:py-24 bg-canvas">
+  <div class="editorial-container">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-3">Tarifas claras · Sin cargos ocultos</p>
+        <h2 class="section-heading">Elige tu modalidad de recorrido</h2>
+      </div>
+
+      <!-- Interactive Segmented Filter -->
+      <div
+        class="inline-flex p-1.5 bg-slate-100 rounded-xl border border-slate-200 self-start"
+        role="tablist"
+        aria-label="Modalidades de alquiler"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-home-tab="rental"
+          class="home-tab-btn px-4 py-2 rounded-lg text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap shrink-0"
+        >
+          Alquiler por Tiempo
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-home-tab="routes"
+          class="home-tab-btn px-4 py-2 rounded-lg text-sm font-display font-semibold text-ink-600 hover:text-navy-900 transition-all whitespace-nowrap shrink-0"
+        >
+          Rutas Guiadas
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Panel 1: Rental Plans -->
+    <div id="homePanelRental" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {RENTAL_PLANS.map((plan, idx) => {
+        const arcOffset = durationArcOffsets[plan.id] ?? 29;
+        return (
+          <div data-reveal="kinetic" style={`transition-delay: ${idx * 85}ms`}>
+            <article
+              data-tilt="3"
+              class:list={[
+                'ae-card-glow h-full rounded-2xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ease-editorial',
+                plan.featured
+                  ? 'bg-navy-950 text-white border border-navy-800 shadow-elevated'
+                  : 'surface-card',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div>
+                    <span class:list={['text-xs font-mono font-semibold block', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}>
+                      {plan.tier}
+                    </span>
+                    {plan.featured && (
+                      <span class="text-[11px] font-mono text-slate-300 mt-0.5 block">Más elegido en el Malecón</span>
+                    )}
+                  </div>
+
+                  <!-- Precision SVG Duration Dial Ring -->
+                  <div class="relative w-10 h-10 flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90">
+                      <circle
+                        cx="18"
+                        cy="18"
+                        r="14"
+                        fill="none"
+                        stroke={plan.featured ? 'rgba(255,255,255,0.14)' : '#E2E8F0'}
+                        stroke-width="3"
+                      />
+                      <circle
+                        cx="18"
+                        cy="18"
+                        r="14"
+                        fill="none"
+                        stroke={plan.featured ? '#38BDF8' : '#1D4ED8'}
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-dasharray="88"
+                        stroke-dashoffset={arcOffset}
+                      />
+                    </svg>
+                    <span
+                      class:list={[
+                        'absolute font-mono text-[10px] font-bold tabular-price',
+                        plan.featured ? 'text-white' : 'text-navy-900',
+                      ]}
+                    >
+                      {plan.duration.replace(' min', 'm')}
+                    </span>
+                  </div>
+                </div>
+
+                <h3 class:list={['font-display text-2xl font-bold mb-2', plan.featured ? 'text-white' : 'text-navy-900']}>
+                  {plan.name}
+                </h3>
+                <p class:list={['text-sm leading-relaxed mb-6', plan.featured ? 'text-slate-300' : 'text-ink-600']}>
+                  {plan.summary}
+                </p>
+
+                <div class:list={['pb-6 mb-6 border-b', plan.featured ? 'border-white/15' : 'border-slate-100']}>
+                  <span class:list={['font-display text-4xl font-extrabold tabular-price', plan.featured ? 'text-white' : 'text-navy-900']}>
+                    ${plan.price.toLocaleString('es-CO')}
+                  </span>
+                  <span class:list={['text-sm ml-1.5', plan.featured ? 'text-slate-400' : 'text-ink-500']}>COP</span>
+                </div>
+
+                <ul class="space-y-3 mb-8">
+                  {plan.features.map((feat) => (
+                    <li class:list={['flex items-start gap-2.5 text-sm', plan.featured ? 'text-slate-200' : 'text-ink-600']}>
+                      <svg
+                        class:list={['w-4 h-4 shrink-0 mt-1', plan.featured ? 'text-sky-400' : 'text-cobalt-600']}
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <ActionButton
+                href={`/reservas?plan=${plan.id}`}
+                variant={plan.featured ? 'sky' : 'outline'}
+                class="w-full"
+              >
+                Reservar {plan.duration}
+              </ActionButton>
+            </article>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Tab Panel 2: Guided Routes -->
+    <div id="homePanelRoutes" class="hidden grid-cols-1 md:grid-cols-3 gap-6">
+      {GUIDED_ROUTES.map((route) => (
+        <article data-tilt="3" class="surface-card ae-card-glow overflow-hidden flex flex-col justify-between group">
+          <div>
+            <div class="h-48 media-fallback overflow-hidden relative">
+              <img
+                src={route.image}
+                alt={route.alt}
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-transparent to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <span class="absolute left-5 bottom-3.5 font-mono text-[11px] text-white/95">
+                {route.duration} · Con anfitrión local
+              </span>
+            </div>
+            <div class="p-7">
+              <p class="text-xs font-mono font-semibold text-cobalt-600 mb-2">{route.kicker}</p>
+              <h3 class="font-display text-xl font-bold text-navy-900 mb-2">{route.title}</h3>
+              <p class="text-sm text-ink-600 leading-relaxed mb-5">{route.description}</p>
+              <div class="pt-4 border-t border-slate-100 flex items-baseline justify-between">
+                <span class="font-display text-2xl font-extrabold text-navy-900 tabular-price">
+                  ${route.price.toLocaleString('es-CO')}
+                </span>
+                <span class="text-xs font-mono text-ink-500">COP / persona</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-7 pb-7">
+            <ActionButton href={`/reservas?plan=${route.formValue}`} variant="primary" class="w-full">
+              Reservar Ruta
+            </ActionButton>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

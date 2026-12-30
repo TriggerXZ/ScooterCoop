@@ -176,7 +176,26 @@
   }
 
   .btn-primary-blue:hover .btn-arrow {
-    transform: translateX(5px);
+    transform: translateX(4px);
+  }
+
+  .btn-arrow-shaft {
+    transform-origin: left center;
+    transition: transform 240ms var(--ease-ae-expo);
+  }
+
+  .btn-arrow-head {
+    transition: transform 240ms var(--ease-ae-spring);
+  }
+
+  a:hover .btn-arrow-shaft,
+  button:hover .btn-arrow-shaft {
+    transform: scaleX(1.12);
+  }
+
+  a:hover .btn-arrow-head,
+  button:hover .btn-arrow-head {
+    transform: translateX(2px);
   }
 
   .btn-navy-solid {
@@ -273,6 +292,13 @@
 
   /* After Effects Choreography Reveals (compositor-friendly) */
   [data-reveal] {
+    will-change: transform, opacity;
+    transition:
+      opacity 780ms var(--ease-ae-expo),
+      transform 840ms var(--ease-ae-expo);
+  }
+
+  [data-reveal="curtain"] {
     will-change: transform, opacity, clip-path;
     transition:
       opacity 780ms var(--ease-ae-expo),
@@ -292,7 +318,7 @@
 
   html.reveal-ready [data-reveal="curtain"]:not(.is-visible) {
     opacity: 0;
-    clip-path: inset(0 0 100% 0 round 1.25rem);
+    clip-path: inset(0 0 100% 0);
     transform: translate3d(0, 24px, 0) scale(1.03);
   }
 
@@ -313,8 +339,11 @@
 
   [data-reveal].is-visible {
     opacity: 1;
-    clip-path: inset(0 0 0 0 round 1.25rem);
     transform: none;
+  }
+
+  [data-reveal="curtain"].is-visible {
+    clip-path: inset(0 0 0 0);
   }
 
   /* Kinetic Word Mask Wipe (Hero Headline AE Animator) */
@@ -354,11 +383,13 @@
     stroke-dasharray: 283;
     stroke-dashoffset: 68;
     transform-origin: center;
+    transform-box: fill-box;
     animation: aeHudSweep 4.2s var(--ease-ae-expo) infinite alternate;
   }
 
   .ae-hud-spin {
     transform-origin: center;
+    transform-box: fill-box;
     animation: aeSlowSpin 18s linear infinite;
   }
 
@@ -421,6 +452,14 @@
     transition: stroke-dashoffset 450ms var(--ease-ae-expo), opacity 250ms ease;
   }
 
+  .ae-brand-logo .beam {
+    opacity: 0;
+    transform-origin: left center;
+    transform-box: fill-box;
+    transform: scaleX(0.4);
+    transition: opacity 280ms ease, transform 360ms var(--ease-ae-expo);
+  }
+
   .group\/brand:hover .ae-brand-logo .wheel {
     transform: rotate(360deg);
   }
@@ -428,6 +467,11 @@
   .group\/brand:hover .ae-brand-logo .streak {
     stroke-dashoffset: 0;
     opacity: 1;
+  }
+
+  .group\/brand:hover .ae-brand-logo .beam {
+    opacity: 0.9;
+    transform: scaleX(1);
   }
 
   /* Speedometer needle & Battery ascending charge bars */
@@ -522,6 +566,23 @@
     opacity: 0;
   }
 
+  /* Precision QR Scanner Sweep, Energy Conduit & Suspension Coil */
+  .ae-scan-beam {
+    animation: aeScanSweep 2.8s var(--ease-ae-expo) infinite alternate;
+    will-change: transform, opacity;
+  }
+
+  .ae-energy-pulse {
+    stroke-dasharray: 18 46;
+    animation: aeEnergyFlow 2.2s linear infinite;
+  }
+
+  .ae-coil-pulse {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: aeCoilFlex 3.2s ease-in-out infinite;
+  }
+
   /* Fallback image container */
   .media-fallback {
     background: radial-gradient(circle at 20% 20%, #EFF6FF 0%, #DBEAFE 45%, #0B1F3A 100%);
@@ -531,6 +592,35 @@
 @keyframes aeDashFlow {
   to {
     stroke-dashoffset: -36;
+  }
+}
+
+@keyframes aeEnergyFlow {
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes aeScanSweep {
+  0% {
+    transform: translateY(-9px);
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(11px);
+    opacity: 0.55;
+  }
+}
+
+@keyframes aeCoilFlex {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.88);
   }
 }
 
@@ -647,6 +737,9 @@
   .ae-burger-mid,
   .ae-burger-bot,
   .ae-plus-v,
+  .ae-scan-beam,
+  .ae-energy-pulse,
+  .ae-coil-pulse,
   .scroll-progress-fill,
   .btn-primary-blue,
   .btn-navy-solid,

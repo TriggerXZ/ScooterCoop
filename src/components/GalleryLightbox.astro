@@ -1,0 +1,123 @@
+---
+---
+
+<!-- Accessible Monograph Lightbox Modal -->
+<div
+  id="galleryLightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightboxTitle"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-navy-950/95 backdrop-blur-md"
+>
+  <div class="relative w-full max-w-5xl bg-navy-900 border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+    <!-- Top Monograph Header -->
+    <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-white/10 text-white shrink-0">
+      <div class="min-w-0">
+        <p id="lightboxMetaLine" class="text-xs font-mono text-sky-400 truncate"></p>
+        <h3 id="lightboxTitle" class="font-display text-lg sm:text-xl font-bold text-white truncate mt-0.5"></h3>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="lightboxCounter" class="text-xs font-mono text-slate-300 tabular-price"></span>
+        <button
+          type="button"
+          id="lightboxClose"
+          aria-label="Cerrar visor fotográfico"
+          class="w-10 h-10 rounded-xl border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Unobstructed Photo Stage -->
+    <div class="relative bg-navy-950 flex-1 min-h-[280px] sm:min-h-[420px] max-h-[62vh] flex items-center justify-center overflow-hidden">
+      <img
+        id="lightboxImg"
+        src=""
+        alt=""
+        referrerPolicy="no-referrer"
+        class="w-full h-full object-contain"
+      />
+
+      <button
+        type="button"
+        id="lightboxPrev"
+        aria-label="Fotografía anterior"
+        class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy-900/85 border border-white/20 text-white hover:bg-cobalt-600 transition-colors flex items-center justify-center"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="lightboxNext"
+        aria-label="Fotografía siguiente"
+        class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-navy-900/85 border border-white/20 text-white hover:bg-cobalt-600 transition-colors flex items-center justify-center"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Editorial Notes + Live Malecón Km Coordinate Bar SVG -->
+    <div class="px-5 sm:px-7 py-5 bg-navy-900 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shrink-0">
+      <div class="lg:col-span-6">
+        <p id="lightboxDesc" class="text-sm text-slate-200 leading-relaxed"></p>
+      </div>
+
+      <!-- Mini North -> South Corridor Pin SVG -->
+      <div class="lg:col-span-3">
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-300 mb-1.5">
+          <span id="lightboxSector">Puerta de Oro</span>
+          <span id="lightboxKmLabel" class="text-sky-400 font-semibold tabular-price">Km 0.0</span>
+        </div>
+        <svg viewBox="0 0 200 16" class="w-full h-4" aria-hidden="true">
+          <line x1="8" y1="8" x2="192" y2="8" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-linecap="round" />
+          <line
+            id="lightboxKmFill"
+            x1="8"
+            y1="8"
+            x2="8"
+            y2="8"
+            stroke="#38BDF8"
+            stroke-width="3"
+            stroke-linecap="round"
+            class="transition-all duration-300"
+          />
+          <circle cx="8" cy="8" r="3" fill="#7DD3FC" />
+          <circle cx="192" cy="8" r="2.5" fill="#64748B" />
+          <circle
+            id="lightboxKmPin"
+            cx="8"
+            cy="8"
+            r="5"
+            fill="#FFFFFF"
+            stroke="#38BDF8"
+            stroke-width="2"
+            class="transition-all duration-300"
+          />
+        </svg>
+        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mt-0.5">
+          <span>Norte 0.0</span>
+          <span>Sur 5.0 km</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 flex lg:justify-end">
+        <a id="lightboxPlanCta" href="/reservas" class="btn-sky-on-dark w-full lg:w-auto px-5 py-2.5 text-xs sm:text-sm">
+          <span id="lightboxPlanLabel">Reservar esta ruta</span>
+          <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="btn-arrow-shaft" d="M5 12h14" />
+            <path class="btn-arrow-head" d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

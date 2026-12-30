@@ -1,0 +1,151 @@
+---
+import { MEDIA } from '../data/catalog';
+import {
+  computeCategoryCounts,
+  GALLERY_ARCHIVE_META,
+  GALLERY_FILTER_TABS,
+} from '../lib/galleryArchive';
+
+const counts = computeCategoryCounts(GALLERY_ARCHIVE_META);
+
+const bentoSpanClasses: Record<'wide' | 'half' | 'third', string> = {
+  wide: 'lg:col-span-8 aspect-[16/10] lg:aspect-auto lg:h-[390px]',
+  half: 'lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:h-[350px]',
+  third: 'lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[390px]',
+};
+
+const galleryFrames = GALLERY_ARCHIVE_META.map((item, idx) => {
+  const isRow3Third = idx >= 4 && idx <= 6;
+  return {
+    ...item,
+    idx,
+    isEager: idx < 3,
+    src: MEDIA[item.mediaKey],
+    defaultSpanClass: isRow3Third
+      ? 'lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[320px]'
+      : bentoSpanClasses[item.bentoSpan],
+  };
+});
+---
+
+<section id="archivo-visual" class="py-16 lg:py-20 bg-canvas">
+  <div class="editorial-container">
+    <!-- Filter Toolbar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
+      <div
+        class="inline-flex flex-wrap gap-1.5 p-1.5 bg-slate-100 rounded-xl border border-slate-200 self-start"
+        role="tablist"
+        aria-label="Filtrar fotografías por categoría"
+      >
+        {GALLERY_FILTER_TABS.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            data-gallery-filter={tab.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'gallery-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-semibold transition-all whitespace-nowrap shrink-0',
+              idx === 0
+                ? 'bg-white text-navy-900 shadow-sm'
+                : 'text-ink-600 hover:text-navy-900',
+            ]}
+          >
+            {tab.label}
+            <span class="ml-1.5 font-mono text-[11px] opacity-70 tabular-price">
+              {counts[tab.id]}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="flex items-center gap-3 text-xs font-mono text-ink-500">
+        <span id="galleryCount" class="tabular-price">
+          Mostrando {GALLERY_ARCHIVE_META.length} fotografías
+        </span>
+        <span aria-hidden="true" class="hidden sm:inline text-slate-300">·</span>
+        <span class="hidden sm:inline">Haz clic en cualquier toma para abrir visor</span>
+      </div>
+    </div>
+
+    <!-- Asymmetric Editorial Bento Grid -->
+    <div id="galleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+      {galleryFrames.map((item) => (
+        <button
+          type="button"
+          data-gallery-item
+          data-category={item.category}
+          data-default-span={item.defaultSpanClass}
+          data-index={item.idx}
+          data-src={item.src}
+          data-title={item.title}
+          data-desc={item.desc}
+          data-cat-label={item.categoryLabel}
+          data-sector={item.sector}
+          data-km={item.km.toFixed(1)}
+          data-light-hour={item.lightHour}
+          data-plan-id={item.recommendedPlanId}
+          data-plan-label={item.recommendedPlanLabel}
+          class:list={[
+            'gallery-card group relative rounded-2xl overflow-hidden border border-slate-200 bg-navy-950 text-left media-fallback transition-all duration-300 ease-editorial hover:shadow-elevated hover:border-cobalt-600/40 focus-visible:outline-sky-500',
+            item.defaultSpanClass,
+          ]}
+        >
+          <img
+            src={item.src}
+            alt={`${item.title} — ${item.sector}`}
+            loading={item.isEager ? 'eager' : 'lazy'}
+            referrerPolicy="no-referrer"
+            class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+          />
+
+            <!-- Measured High-Contrast Marine Scrim (valid Tailwind v3 opacity stops) -->
+            <div
+              class="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent transition-opacity duration-300 pointer-events-none"
+              aria-hidden="true"
+            />
+
+            <!-- Subtle Camera Viewfinder Corner Reticle SVG (Reveals on Hover) -->
+            <svg
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              class="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M 0 10 L 0 0 L 10 0" stroke="#38BDF8" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+              <path d="M 90 0 L 100 0 L 100 10" stroke="#38BDF8" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+              <path d="M 0 90 L 0 100 L 10 100" stroke="#38BDF8" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+              <path d="M 90 100 L 100 100 L 100 90" stroke="#38BDF8" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+            </svg>
+
+            <!-- Top-Right Expand Affordance Icon SVG -->
+            <div
+              class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-navy-950/75 text-white border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+            </div>
+
+            <!-- Unboxed Editorial Metadata & Caption -->
+            <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] font-mono text-sky-300 mb-1.5">
+                <span>{item.categoryLabel}</span>
+                <span aria-hidden="true" class="text-white/40">·</span>
+                <span class="tabular-price">Km {item.km.toFixed(1)}</span>
+                <span aria-hidden="true" class="text-white/40">·</span>
+                <span class="text-slate-200">{item.lightHour}</span>
+              </div>
+              <h2 class="font-display text-lg sm:text-xl font-bold leading-snug text-white">
+                {item.title}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1 line-clamp-2 max-w-xl">
+                {item.desc}
+              </p>
+            </div>
+          </button>
+      ))}
+    </div>
+  </div>
+</section>

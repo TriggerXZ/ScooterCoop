@@ -1,20 +1,38 @@
 import heroMaleconScooter from '../assets/images/hero_malecon_scooter_1797108968393.jpg';
-import fleetScooterDetail from '../assets/images/fleet_scooter_detail_1797108968616.jpg';
-import guidedTourSunset from '../assets/images/guided_tour_sunset_1797108969429.jpg';
-import safetyHelmetKit from '../assets/images/safety_helmet_kit_1797108969338.jpg';
-import maleconAerialRoute from '../assets/images/malecon_aerial_route_1797108969779.jpg';
+import cockpitTelemetryMacro from '../assets/images/cockpit_telemetry_macro_1798665499598.jpg';
+import sunsetGuidedRide from '../assets/images/sunset_guided_ride_1798665500269.jpg';
+import safetyHelmetStudio from '../assets/images/safety_helmet_studio_1798665499468.jpg';
+import monumentFinTwilight from '../assets/images/monument_fin_twilight_1798665501437.jpg';
+import maleconTwilightAerial from '../assets/images/malecon_twilight_aerial_1798665502180.jpg';
+import serviceInductionStation from '../assets/images/service_induction_station_1798668494144.jpg';
+import serviceCorporateFleet from '../assets/images/service_corporate_fleet_1798668496048.jpg';
+import pricingMaleconLineup from '../assets/images/pricing_malecon_lineup_1798669541764.jpg';
+import experienceCulturalTour from '../assets/images/experience_cultural_tour_1798670420966.jpg';
+import experienceGoldenMoment from '../assets/images/experience_golden_moment_1798670420112.jpg';
+import galleryLunaFerrisNight from '../assets/images/gallery_luna_ferris_night_1798671138713.jpg';
+import galleryCaimanGastronomy from '../assets/images/gallery_caiman_gastronomy_1798671139730.jpg';
+import stationPuertaOroBase from '../assets/images/station_puerta_oro_base_1798673576455.jpg';
 
 export const MEDIA = {
   heroMalecon: heroMaleconScooter.src,
-  fleetDetail: fleetScooterDetail.src,
-  guidedTourSunset: guidedTourSunset.src,
-  safetyKit: safetyHelmetKit.src,
-  maleconAerial: maleconAerialRoute.src,
-  localAtardecer: '/atardecer.jpg',
+  fleetDetail: cockpitTelemetryMacro.src,
+  guidedTourSunset: sunsetGuidedRide.src,
+  safetyKit: safetyHelmetStudio.src,
+  monumentFin: monumentFinTwilight.src,
+  maleconAerial: maleconTwilightAerial.src,
+  serviceInduction: serviceInductionStation.src,
+  serviceCorporateFleet: serviceCorporateFleet.src,
+  pricingLineup: pricingMaleconLineup.src,
+  experienceCulturalTour: experienceCulturalTour.src,
+  experienceGoldenMoment: experienceGoldenMoment.src,
+  galleryLunaNight: galleryLunaFerrisNight.src,
+  galleryCaimanGastronomy: galleryCaimanGastronomy.src,
+  stationPuertaOro: stationPuertaOroBase.src,
+  localAtardecer: sunsetGuidedRide.src,
   localEquipo: '/equipo.jpg',
   localMapa: '/mapa.jpg',
-  localTiburon: '/monumentotiburon.jpg',
-  localPaisaje: '/paisaje.jpg',
+  localTiburon: monumentFinTwilight.src,
+  localPaisaje: heroMaleconScooter.src,
 };
 
 export interface RentalPlan {

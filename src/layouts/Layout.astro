@@ -51,7 +51,6 @@ const currentPath = Astro.url.pathname;
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" />
 
   <!-- SEO Local -->
   <meta name="geo.region" content="CO-ATL" />
@@ -143,7 +142,7 @@ const currentPath = Astro.url.pathname;
               }
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -28px 0px' }
+          { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
         );
 
         targets.forEach((el) => {
@@ -169,7 +168,15 @@ const currentPath = Astro.url.pathname;
         setTimeout(revealAll, 2200);
       }
 
-      // GPU Scroll Progress + Smooth Scrollytelling Parallax
+      // GPU Scroll Progress + Circular Back-to-Top SVG Ring + Smooth Parallax
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      const backToTopRing = document.getElementById('backToTopRing');
+      const ringCircumference = 122.5;
+
+      backToTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+
       let scrollTicking = false;
       const updateScrollFx = () => {
         scrollTicking = false;
@@ -177,6 +184,18 @@ const currentPath = Astro.url.pathname;
         const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
         if (progressFill) {
           progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
+        if (backToTopRing) {
+          backToTopRing.style.strokeDashoffset = (ringCircumference * (1 - progress)).toFixed(1);
+        }
+        if (backToTopBtn) {
+          const show = window.scrollY > 420;
+          backToTopBtn.classList.toggle('opacity-0', !show);
+          backToTopBtn.classList.toggle('translate-y-3', !show);
+          backToTopBtn.classList.toggle('pointer-events-none', !show);
+          backToTopBtn.classList.toggle('opacity-100', show);
+          backToTopBtn.classList.toggle('translate-y-0', show);
+          backToTopBtn.classList.toggle('pointer-events-auto', show);
         }
 
         if (reducedMotion || !parallaxEls.length) return;

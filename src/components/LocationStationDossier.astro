@@ -1,0 +1,154 @@
+---
+import { MEDIA } from '../data/catalog';
+import {
+  OPERATING_HOURS,
+  STATION_AMENITIES,
+  STATION_COORDS,
+} from '../lib/locationAccess';
+---
+
+<section class="py-16 lg:py-20 bg-subtle border-y border-slate-200/80">
+  <div class="editorial-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <!-- Left: Architectural Station Photography -->
+      <figure
+        class="lg:col-span-6 relative rounded-3xl overflow-hidden bg-navy-950 min-h-[340px] lg:min-h-[480px] media-fallback shadow-card"
+        data-reveal="scale"
+      >
+        <img
+          src={MEDIA.stationPuertaOro}
+          alt="Estación base ScooterCoop en el Sector Puerta de Oro del Gran Malecón del Río, Barranquilla"
+          class="w-full h-full object-cover"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/25 to-transparent pointer-events-none"></div>
+
+        <figcaption class="absolute bottom-6 left-6 right-6 text-white">
+          <p class="font-mono text-xs text-sky-300 mb-1.5">
+            {STATION_COORDS.kmLabel} · Sector 1
+          </p>
+          <h3 class="font-display text-2xl font-bold tracking-tight text-white">
+            Estación Base Puerta de Oro
+          </h3>
+          <p class="text-sm text-slate-200 mt-1.5 max-w-md leading-relaxed">
+            Pabellón azul marino con salida directa sobre la ciclovía peatonal frente al río Magdalena.
+          </p>
+        </figcaption>
+      </figure>
+
+      <!-- Right: Operating Status, Schedule, Direct Contact & On-Site Readiness -->
+      <div class="lg:col-span-6 flex flex-col justify-between" data-reveal style="transition-delay: 80ms">
+        <div>
+          <p class="eyebrow-label mb-2.5">Información de la estación</p>
+          <h2 class="section-heading text-balance mb-6">Horarios y atención en punto</h2>
+
+          <!-- Live Barranquilla Status Readout (Explicit Text + Icon, Never Hue-Only) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200/80">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-navy-900 text-sky-300 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 20 20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5" />
+                  <path d="M10 6v4.2l2.8 1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <p id="stationStatusLabel" class="font-display text-base font-bold text-navy-900">
+                  Horario regular en Barranquilla
+                </p>
+                <p id="stationStatusDetail" class="text-xs sm:text-sm text-ink-600 tabular-nums">
+                  Lunes a Viernes desde 3:00 PM · Fines de semana desde 2:00 PM
+                </p>
+              </div>
+            </div>
+            <span class="font-mono text-xs text-ink-500">Hora COT (UTC-5)</span>
+          </div>
+
+          <!-- Clean Hairline Data Rows -->
+          <dl class="divide-y divide-slate-200/80 border-b border-slate-200/80">
+            {OPERATING_HOURS.map((row) => (
+              <div class="py-3.5 flex flex-wrap items-baseline justify-between gap-2">
+                <dt class="font-display text-sm font-semibold text-navy-900">{row.label}</dt>
+                <dd class="font-mono text-sm font-medium text-ink-700 tabular-nums">{row.hours}</dd>
+              </div>
+            ))}
+
+            <div class="py-3.5 flex flex-wrap items-baseline justify-between gap-2">
+              <dt class="font-display text-sm font-semibold text-navy-900">Dirección</dt>
+              <dd class="text-sm text-ink-700 text-right">{STATION_COORDS.addressFull}</dd>
+            </div>
+
+            <div class="py-3.5 flex flex-wrap items-baseline justify-between gap-2">
+              <dt class="font-display text-sm font-semibold text-navy-900">Contacto directo</dt>
+              <dd class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                <a
+                  href={STATION_COORDS.phoneHref}
+                  class="font-mono font-medium text-cobalt-600 hover:text-navy-900 tabular-nums transition-colors"
+                >
+                  {STATION_COORDS.phoneDisplay}
+                </a>
+                <span aria-hidden="true" class="text-slate-300">·</span>
+                <a
+                  href={STATION_COORDS.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-display font-semibold text-cobalt-600 hover:text-navy-900 transition-colors"
+                >
+                  WhatsApp
+                </a>
+                <span aria-hidden="true" class="text-slate-300">·</span>
+                <a
+                  href={`mailto:${STATION_COORDS.email}`}
+                  class="text-ink-600 hover:text-navy-900 transition-colors"
+                >
+                  {STATION_COORDS.email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 4 On-Site Readiness Highlights (Unboxed Hairline Grid) -->
+        <div class="pt-7">
+          <p class="font-mono text-xs text-ink-500 mb-4">Al llegar a Km 0.0 encuentras</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-5">
+            {STATION_AMENITIES.map((item) => (
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 text-cobalt-600 shrink-0" aria-hidden="true">
+                  {item.id === 'induction' && (
+                    <svg viewBox="0 0 20 20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <circle cx="10" cy="10" r="7.5" />
+                      <path d="M7.2 10.2l2 2 3.8-4.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                  {item.id === 'helmets' && (
+                    <svg viewBox="0 0 20 20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M4 11.5a6 6 0 0 1 12 0v1.5H4v-1.5Z" stroke-linejoin="round" />
+                      <path d="M4 13l1.5 2.5h9L16 13" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                  {item.id === 'battery' && (
+                    <svg viewBox="0 0 20 20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="2.5" y="6" width="13.5" height="8" rx="2" />
+                      <path d="M17.5 8.5v3M8.5 8l-1.5 2.5h3L8.5 13" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                  {item.id === 'rain' && (
+                    <svg viewBox="0 0 20 20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M5.5 11.5h9a3 3 0 0 0 .4-6 4.5 4.5 0 0 0-8.6-1A3.2 3.2 0 0 0 5.5 11.5Z" stroke-linejoin="round" />
+                      <path d="M7.5 14.5l-.8 2M10.5 14.5l-.8 2M13.5 14.5l-.8 2" stroke-linecap="round" />
+                    </svg>
+                  )}
+                </span>
+                <div>
+                  <h3 class="font-display text-sm font-bold text-navy-900">{item.title}</h3>
+                  <p class="text-xs text-ink-600 mt-1 leading-relaxed">{item.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,165 @@
+---
+import ActionButton from './ActionButton.astro';
+import { DEPARTURE_SLOTS, type DepartureSlotId } from '../lib/experiencePlanner';
+
+const slotIds: DepartureSlotId[] = ['tarde', 'dorada', 'noche'];
+---
+
+<section class="py-20 lg:py-24 bg-subtle border-t border-slate-200">
+  <div class="editorial-container">
+    <!-- Part 1: 3-Window Caribbean Light & Breeze Guide -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-2.5">Luz del Caribe y brisa fluvial</p>
+        <h2 class="section-heading">Elige el mejor momento para rodar</h2>
+      </div>
+      <p class="text-sm text-ink-500">
+        Operamos todos los días desde Puerta de Oro (Vía 40 con calle 79).
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      {slotIds.map((slotId, idx) => {
+        const slot = DEPARTURE_SLOTS[slotId];
+        const isGolden = slotId === 'dorada';
+        return (
+          <div data-reveal="kinetic" style={`transition-delay: ${idx * 80}ms`}>
+            <article
+              class:list={[
+                'h-full rounded-2xl p-7 flex flex-col justify-between transition-all duration-300',
+                isGolden
+                  ? 'bg-navy-950 text-white border border-navy-800 shadow-elevated'
+                  : 'bg-white border border-slate-200',
+              ]}
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-5">
+                  <div>
+                    <p class:list={['font-mono text-xs font-semibold', isGolden ? 'text-sky-400' : 'text-cobalt-600']}>
+                      {slot.shortLabel}
+                      {isGolden && <span class="text-slate-300 font-normal"> · Más solicitada</span>}
+                    </p>
+                    <h3 class:list={['font-display text-xl font-bold mt-1', isGolden ? 'text-white' : 'text-navy-900']}>
+                      {slot.label.split(' · ')[1]}
+                    </h3>
+                  </div>
+
+                  <!-- Bespoke Atmospheric Window SVG -->
+                  {slotId === 'tarde' && (
+                    <svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
+                      <circle cx="22" cy="22" r="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6" />
+                      <path d="M22 6v4M22 34v4M6 22h4M34 22h4M10.7 10.7l2.8 2.8M30.5 30.5l2.8 2.8M33.3 10.7l-2.8 2.8M13.5 30.5l-2.8 2.8" stroke="#0EA5E9" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {slotId === 'dorada' && (
+                    <svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
+                      <path d="M12 27a10 10 0 0 1 20 0" fill="#FB923C" />
+                      <path d="M22 10v4M12 14l2.5 2.5M32 14l-2.5 2.5" stroke="#FDBA74" stroke-width="1.6" stroke-linecap="round" />
+                      <path d="M8 29h28M12 34q5-2.5 10 0t10 0" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {slotId === 'noche' && (
+                    <svg viewBox="0 0 44 44" class="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
+                      <path d="M28.5 26.5A9.5 9.5 0 0 1 17.5 15.5a9.5 9.5 0 1 0 11 11Z" fill="#0B1F3A" stroke="#0EA5E9" stroke-width="1.6" />
+                      <circle cx="30" cy="14" r="1.6" fill="#1D4ED8" />
+                      <circle cx="34" cy="20" r="1.2" fill="#0EA5E9" />
+                    </svg>
+                  )}
+                </div>
+
+                <p class:list={['font-display text-sm font-semibold mb-2', isGolden ? 'text-sky-200' : 'text-navy-900']}>
+                  {slot.breezeLabel}
+                </p>
+                <p class:list={['text-sm leading-relaxed', isGolden ? 'text-slate-300' : 'text-ink-600']}>
+                  {slot.lightNote}
+                </p>
+              </div>
+
+              <div class:list={['mt-6 pt-4 border-t', isGolden ? 'border-white/15' : 'border-slate-100']}>
+                <button
+                  type="button"
+                  data-jump-slot={slotId}
+                  class:list={[
+                    'text-xs font-mono font-semibold inline-flex items-center gap-2 transition-colors',
+                    isGolden ? 'text-sky-400 hover:text-white' : 'text-cobalt-600 hover:text-navy-900',
+                  ]}
+                >
+                  <span>Simular salida {slot.shortLabel}</span>
+                  <span aria-hidden="true">↑</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Part 2: What Every Guided Experience Includes (4-Column Hairline Strip) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden mb-14" data-reveal>
+      <div class="bg-white p-6">
+        <svg class="w-6 h-6 text-cobalt-600 mb-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+        <h3 class="font-display text-base font-bold text-navy-900">Anfitrión barranquillero</h3>
+        <p class="text-sm text-ink-600 mt-1.5 leading-relaxed">
+          Guía local en pista que abre paso, cuida el ritmo del grupo y comparte datos históricos en cada parada.
+        </p>
+      </div>
+
+      <div class="bg-white p-6">
+        <svg class="w-6 h-6 text-cobalt-600 mb-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+          <circle cx="12" cy="14" r="3.2" />
+        </svg>
+        <h3 class="font-display text-base font-bold text-navy-900">Paradas fotográficas</h3>
+        <p class="text-sm text-ink-600 mt-1.5 leading-relaxed">
+          Pausas diseñadas con los mejores ángulos frente a Sofía Vergara, Shakira, Luna del Río y la Aleta.
+        </p>
+      </div>
+
+      <div class="bg-white p-6">
+        <svg class="w-6 h-6 text-cobalt-600 mb-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <h3 class="font-display text-base font-bold text-navy-900">Ritmo seguro 15 km/h</h3>
+        <p class="text-sm text-ink-600 mt-1.5 leading-relaxed">
+          Toda la flota mantiene velocidad fija calibrada, casco certificado y 75 km de autonomía real.
+        </p>
+      </div>
+
+      <div class="bg-white p-6">
+        <svg class="w-6 h-6 text-cobalt-600 mb-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2" />
+          <path d="M8 19v2M12 17v4M16 19v2" />
+        </svg>
+        <h3 class="font-display text-base font-bold text-navy-900">Flexibilidad climática</h3>
+        <p class="text-sm text-ink-600 mt-1.5 leading-relaxed">
+          Si llueve en el Malecón, reprogramamos tu tour guiado sin ningún recargo adicional.
+        </p>
+      </div>
+    </div>
+
+    <!-- Compact Closing Conversion Band -->
+    <div class="bg-navy-950 text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border border-navy-800" data-reveal>
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs text-sky-400 mb-2">¿Vienes con 5 o más personas?</p>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+          Reserva tu ruta privada con 10% de descuento automático
+        </h3>
+        <p class="text-sm text-slate-300 mt-2">
+          Aplica en cualquiera de nuestras tres rutas guiadas reservando directamente en línea con pase QR inmediato.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <ActionButton href="/reservas?plan=ruta-atardecer&qty=5" variant="sky">
+          Reservar ruta grupal
+        </ActionButton>
+        <ActionButton href="/precios" variant="ghost">
+          Comparar tarifas
+        </ActionButton>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,98 +1,168 @@
 ---
+import ScooterBrandMark from './ScooterBrandMark.astro';
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-navy-900 text-slate-300 border-t border-navy-800">
-  <div class="editorial-container py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-      <!-- Brand -->
-      <div class="space-y-4">
-        <a href="/" class="group/brand inline-flex items-center gap-2.5 font-display text-xl font-bold text-white whitespace-nowrap">
-          <span class="w-8 h-8 rounded-lg bg-cobalt-600 text-white inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover/brand:scale-105">
-            <svg class="ae-brand-logo w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path class="streak" d="M2 12h3M1 15h2.5" stroke="#38BDF8" stroke-width="1.6" />
-              <circle class="wheel" cx="6.5" cy="18" r="2.4" />
-              <circle class="wheel" cx="18" cy="18" r="2.4" />
-              <path d="M9 18h6.5l-2.3-10h-2.5" />
-              <path d="M13 8h3.5" />
-            </svg>
-          </span>
-          <span>ScooterCoop</span>
+<footer class="relative bg-navy-950 text-slate-300 border-t border-navy-800 overflow-hidden">
+  <!-- Subtle Cohesive Marine Architectural Grid SVG -->
+  <svg class="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" aria-hidden="true">
+    <defs>
+      <pattern id="footerMarineGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+        <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#38BDF8" stroke-width="0.8" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#footerMarineGrid)" />
+  </svg>
+
+  <!-- Soft Marine Radial Ambient Glow -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background: radial-gradient(720px circle at 12% 10%, rgba(14, 165, 233, 0.12), transparent 60%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Top Seamless Flowing Magdalena River Wave Signature -->
+  <div class="relative h-8 w-full overflow-hidden pointer-events-none opacity-45" aria-hidden="true">
+    <svg viewBox="0 0 1200 32" preserveAspectRatio="none" class="w-[200%] h-full ae-wave-shift">
+      <path
+        d="M0 16 Q 150 4, 300 16 T 600 16 T 900 16 T 1200 16"
+        fill="none"
+        stroke="rgba(56, 189, 248, 0.45)"
+        stroke-width="1.6"
+      />
+    </svg>
+    <svg viewBox="0 0 1200 32" preserveAspectRatio="none" class="absolute inset-0 w-[200%] h-full ae-wave-shift-slow">
+      <path
+        d="M0 22 Q 150 10, 300 22 T 600 22 T 900 22 T 1200 22"
+        fill="none"
+        stroke="rgba(29, 78, 216, 0.45)"
+        stroke-width="1.2"
+      />
+    </svg>
+  </div>
+
+  <div class="editorial-container relative z-10 pt-10 pb-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-5">
+        <a
+          href="/"
+          class="group/brand inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-white whitespace-nowrap"
+        >
+          <ScooterBrandMark variant="cobalt" size="md" />
+          <span>Scooter<span class="text-sky-400">Coop</span></span>
         </a>
         <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
-          Movilidad eléctrica limpia, segura y guiada para recorrer el Gran Malecón del Río en Barranquilla.
+          Movilidad eléctrica limpia, silenciosa y guiada para recorrer los 5 km del Gran Malecón del Río en Barranquilla.
         </p>
-        <div class="flex items-center gap-3 pt-1">
+
+        <!-- Custom Inline SVG Social Links -->
+        <div class="flex items-center gap-2.5 pt-1">
           <a
             href="https://instagram.com/scootercoop_"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de ScooterCoop"
-            class="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center text-slate-300 hover:bg-cobalt-600 hover:border-cobalt-600 hover:text-white transition-all"
+            class="w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] flex items-center justify-center text-slate-300 hover:bg-cobalt-600 hover:border-cobalt-500 hover:text-white hover:-translate-y-0.5 transition-all"
           >
-            <i class="bx bxl-instagram text-lg"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
           </a>
           <a
             href="https://facebook.com/scootercoop"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook de ScooterCoop"
-            class="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center text-slate-300 hover:bg-cobalt-600 hover:border-cobalt-600 hover:text-white transition-all"
+            class="w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] flex items-center justify-center text-slate-300 hover:bg-cobalt-600 hover:border-cobalt-500 hover:text-white hover:-translate-y-0.5 transition-all"
           >
-            <i class="bx bxl-facebook text-lg"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z" />
+            </svg>
           </a>
           <a
             href="https://wa.me/573001234567"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp de ScooterCoop"
-            class="w-10 h-10 rounded-xl border border-white/15 flex items-center justify-center text-slate-300 hover:bg-sky-500 hover:border-sky-500 hover:text-white transition-all"
+            class="w-10 h-10 rounded-xl border border-white/15 bg-white/[0.03] flex items-center justify-center text-slate-300 hover:bg-sky-500 hover:border-sky-400 hover:text-navy-950 hover:-translate-y-0.5 transition-all"
           >
-            <i class="bx bxl-whatsapp text-lg"></i>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 20.5l1.4-4.2A8.5 8.5 0 1 1 7.8 19.6L3 20.5z" />
+              <path d="M9.6 9.5c.4 1.8 2.2 3.8 4.4 4.5" />
+            </svg>
           </a>
         </div>
       </div>
 
       <!-- Explorar -->
-      <div>
-        <h3 class="font-display text-sm font-semibold text-white mb-4">Explorar</h3>
+      <div class="lg:col-span-2">
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4">Explorar</h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/servicios" class="text-slate-400 hover:text-sky-400 transition-colors">Servicios</a></li>
-          <li><a href="/precios" class="text-slate-400 hover:text-sky-400 transition-colors">Precios y Planes</a></li>
-          <li><a href="/experiencias" class="text-slate-400 hover:text-sky-400 transition-colors">Rutas Guiadas</a></li>
-          <li><a href="/galeria" class="text-slate-400 hover:text-sky-400 transition-colors">Galería Fotográfica</a></li>
-          <li><a href="/ubicacion" class="text-slate-400 hover:text-sky-400 transition-colors">Cómo Llegar</a></li>
+          <li><a href="/servicios" class="text-slate-300 hover:text-sky-300 transition-colors">Servicios</a></li>
+          <li><a href="/precios" class="text-slate-300 hover:text-sky-300 transition-colors">Precios y Planes</a></li>
+          <li><a href="/experiencias" class="text-slate-300 hover:text-sky-300 transition-colors">Rutas Guiadas</a></li>
+          <li><a href="/galeria" class="text-slate-300 hover:text-sky-300 transition-colors">Galería Fotográfica</a></li>
+          <li><a href="/ubicacion" class="text-slate-300 hover:text-sky-300 transition-colors">Cómo Llegar</a></li>
         </ul>
       </div>
 
-      <!-- Soporte & Reservas -->
-      <div>
-        <h3 class="font-display text-sm font-semibold text-white mb-4">Atención</h3>
+      <!-- Atención -->
+      <div class="lg:col-span-3">
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4">Atención</h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/reservas" class="text-slate-400 hover:text-sky-400 transition-colors">Reservar Scooter</a></li>
-          <li><a href="/contacto" class="text-slate-400 hover:text-sky-400 transition-colors">Contacto Directo</a></li>
-          <li><a href="/faq" class="text-slate-400 hover:text-sky-400 transition-colors">Preguntas Frecuentes</a></li>
-          <li><a href="/blog" class="text-slate-400 hover:text-sky-400 transition-colors">Guía del Malecón (Blog)</a></li>
-          <li><a href="/operador" class="text-slate-400 hover:text-sky-400 transition-colors">Panel de Operación</a></li>
+          <li><a href="/reservas" class="text-slate-300 hover:text-sky-300 transition-colors">Reservar Scooter</a></li>
+          <li><a href="/contacto" class="text-slate-300 hover:text-sky-300 transition-colors">Contacto Directo</a></li>
+          <li><a href="/faq" class="text-slate-300 hover:text-sky-300 transition-colors">Preguntas Frecuentes</a></li>
+          <li><a href="/blog" class="text-slate-300 hover:text-sky-300 transition-colors">Guía del Malecón (Blog)</a></li>
+          <li><a href="/operador" class="text-slate-300 hover:text-sky-300 transition-colors">Panel de Operación</a></li>
         </ul>
       </div>
 
-      <!-- Horario y Estación -->
-      <div class="space-y-3 text-sm">
-        <h3 class="font-display text-sm font-semibold text-white mb-4">Estación Malecón</h3>
-        <p class="text-slate-300">Malecón del Río · Sector Puerta de Oro</p>
-        <p class="text-slate-400">Vía 40 con calle 79, Barranquilla</p>
-        <div class="pt-2 space-y-1 text-slate-400 tabular-price">
-          <p><span class="text-slate-200 font-medium">Lun – Vie:</span> 3:00 PM – 10:00 PM</p>
-          <p><span class="text-slate-200 font-medium">Sáb – Dom:</span> 2:00 PM – 11:00 PM</p>
+      <!-- Estación Malecón -->
+      <div class="lg:col-span-3 space-y-3.5 text-sm">
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4">Estación Malecón</h3>
+        <div class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 1 1 18.5 10c0 5.4-6.5 11-6.5 11z" />
+            <circle cx="12" cy="10" r="2.2" />
+          </svg>
+          <div>
+            <p class="text-white font-medium">Sector Puerta de Oro</p>
+            <p class="text-slate-400 text-xs mt-0.5">Vía 40 con calle 79, Barranquilla</p>
+          </div>
         </div>
-        <p class="pt-1 text-sky-400 font-medium tabular-price">+57 300 123 4567</p>
+
+        <div class="flex items-start gap-2.5 tabular-price">
+          <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <div class="text-xs space-y-1 text-slate-400">
+            <p><span class="text-slate-200 font-medium">Lun – Vie:</span> 3:00 PM – 10:00 PM</p>
+            <p><span class="text-slate-200 font-medium">Sáb – Dom:</span> 2:00 PM – 11:00 PM</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-0.5">
+          <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <a href="tel:+573001234567" class="text-sky-300 hover:text-white font-mono text-xs font-semibold tabular-price transition-colors">
+            +57 300 123 4567
+          </a>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="mt-12 pt-7 pb-6 md:pb-2 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 md:pr-36">
       <p>&copy; {year} ScooterCoop Barranquilla. Todos los derechos reservados.</p>
-      <p>scootercoopinfo@gmail.com</p>
+      <p class="font-mono text-[11px] text-slate-400 tabular-price">
+        Velocidad fija 15 km/h · Autonomía 75 km · scootercoopinfo@gmail.com
+      </p>
     </div>
   </div>
 </footer>

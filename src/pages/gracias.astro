@@ -3,40 +3,79 @@ import Layout from '../layouts/Layout.astro';
 import ActionButton from '../components/ActionButton.astro';
 ---
 
-<Layout title="Reserva Confirmada" description="Confirmación de solicitud en ScooterCoop Barranquilla">
-  <section class="min-h-[75vh] bg-subtle flex items-center py-20">
+<Layout title="Solicitud Confirmada" description="Confirmación de solicitud en ScooterCoop Barranquilla">
+  <section class="min-h-[76vh] bg-subtle flex items-center py-20">
     <div class="editorial-container max-w-2xl">
       <div class="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 text-center shadow-card" data-reveal="scale">
-        <div class="w-16 h-16 rounded-2xl bg-ice-100 text-cobalt-600 flex items-center justify-center mx-auto mb-6">
-          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 6 9 17l-5-5" />
+        <!-- Bespoke Animated SVG Confirmation Seal -->
+        <div class="w-24 h-24 mx-auto mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 96 96" class="w-full h-full" fill="none" aria-hidden="true">
+            <circle
+              cx="48"
+              cy="48"
+              r="43"
+              stroke="#0EA5E9"
+              stroke-width="1.25"
+              stroke-dasharray="4 6"
+              opacity="0.55"
+              class="ae-hud-spin"
+            />
+            <circle cx="48" cy="48" r="34" fill="#E8F4FE" stroke="#2563EB" stroke-width="1.5" />
+            <path
+              d="M34 49.5L43.5 59L63 39"
+              stroke="#1D4ED8"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="gracias-check-draw"
+            />
           </svg>
         </div>
 
-        <p class="eyebrow-label mb-3">Solicitud recibida</p>
-        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4">
+        <p class="eyebrow-label mb-3">Solicitud recibida · Estación Km 0.0</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 mb-4 text-balance">
           Gracias por elegir ScooterCoop
         </h1>
-        <p class="text-base text-ink-600 leading-relaxed mb-8">
-          Hemos recibido tus datos correctamente. Nuestro equipo en la estación del Malecón confirmará tu turno a la brevedad.
+        <p class="text-base text-ink-600 leading-relaxed max-w-lg mx-auto mb-9">
+          Hemos registrado tus datos correctamente. Nuestro equipo en el Sector Puerta de Oro confirmará tu turno o cotización muy pronto.
         </p>
 
-        <div class="bg-subtle border border-slate-200 rounded-2xl p-5 text-left space-y-3 text-sm mb-8">
-          <div class="flex items-center gap-3 text-navy-900">
-            <i class="bx bx-map text-cobalt-600 text-lg"></i>
-            <span>Malecón del Río · Sector Puerta de Oro, Vía 40 con calle 79</span>
+        <!-- Clean Hairline Station Reference Rows (No Nested Cards) -->
+        <dl class="border-y border-slate-200/80 divide-y divide-slate-200/70 text-left text-sm mb-9">
+          <div class="py-3.5 flex items-start gap-3.5 text-navy-900">
+            <svg class="w-4 h-4 text-cobalt-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>
+              <dt class="text-xs font-mono text-ink-500">Punto de encuentro</dt>
+              <dd class="font-medium text-navy-900 mt-0.5">Gran Malecón del Río · Sector Puerta de Oro, Vía 40 con calle 79</dd>
+            </div>
           </div>
-          <div class="flex items-center gap-3 text-navy-900 tabular-price">
-            <i class="bx bx-time-five text-cobalt-600 text-lg"></i>
-            <span>Lun–Vie 3:00 PM – 10:00 PM · Sáb–Dom 2:00 PM – 11:00 PM</span>
-          </div>
-          <div class="flex items-center gap-3 text-navy-900 tabular-price">
-            <i class="bx bx-phone text-cobalt-600 text-lg"></i>
-            <span>+57 300 123 4567</span>
-          </div>
-        </div>
 
-        <div class="flex flex-wrap justify-center gap-4">
+          <div class="py-3.5 flex items-start gap-3.5 text-navy-900 tabular-price">
+            <svg class="w-4 h-4 text-cobalt-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <div>
+              <dt class="text-xs font-mono text-ink-500">Horario de atención</dt>
+              <dd class="font-medium text-navy-900 mt-0.5">Lun – Vie 3:00 PM – 10:00 PM · Sáb – Dom 2:00 PM – 11:00 PM</dd>
+            </div>
+          </div>
+
+          <div class="py-3.5 flex items-start gap-3.5 text-navy-900 tabular-price">
+            <svg class="w-4 h-4 text-cobalt-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+            </svg>
+            <div>
+              <dt class="text-xs font-mono text-ink-500">Línea directa y WhatsApp</dt>
+              <dd class="font-medium text-navy-900 mt-0.5">+57 300 123 4567</dd>
+            </div>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap justify-center gap-3.5">
           <ActionButton href="/" variant="primary">Volver al Inicio</ActionButton>
           <ActionButton href="/ubicacion" variant="outline">Cómo Llegar</ActionButton>
         </div>
@@ -44,3 +83,24 @@ import ActionButton from '../components/ActionButton.astro';
     </div>
   </section>
 </Layout>
+
+<style>
+  .gracias-check-draw {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: drawCheck 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+  }
+
+  @keyframes drawCheck {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gracias-check-draw {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+  }
+</style>

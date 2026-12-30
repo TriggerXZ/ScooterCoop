@@ -1,0 +1,307 @@
+---
+import { PRICING_PLAN_SPECS, type PricingPlanId } from '../lib/pricingMath';
+
+const individualIds: PricingPlanId[] = ['30min', '40min', '60min'];
+const guidedIds: PricingPlanId[] = ['ruta-cultura', 'ruta-atardecer', 'ruta-completa'];
+---
+
+<section id="calculadora-precios" class="py-16 lg:py-20 bg-ice-50 border-y border-ice-200">
+  <div class="editorial-container">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-2">Estudio calculador en vivo</p>
+        <h2 class="section-heading">Calcula tu grupo, descuentos y consumo</h2>
+      </div>
+      <p class="text-sm text-ink-600 max-w-md lg:text-right leading-relaxed">
+        Desde 5 scooters activamos 10% grupal automático y calculamos tu reserva real de batería sobre 75 km.
+      </p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 lg:p-8 shadow-card" data-reveal="scale">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+        <!-- Left Interactive Controls (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+          <!-- Step 1: Plan Selector Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-xs font-display font-bold text-navy-900">1. Selecciona la modalidad</p>
+              <span class="text-xs font-mono text-ink-500">Alquiler libre o tour guiado</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Planes por tiempo">
+                {individualIds.map((id) => {
+                  const spec = PRICING_PLAN_SPECS[id];
+                  const isDefault = id === '40min';
+                  return (
+                    <button
+                      type="button"
+                      data-est-plan={id}
+                      aria-pressed={isDefault ? 'true' : 'false'}
+                      class:list={[
+                        'est-plan-btn text-left p-3.5 rounded-xl border transition-all duration-200',
+                        isDefault
+                          ? 'bg-navy-950 text-white border-navy-950 shadow-sm'
+                          : 'bg-white text-navy-900 border-slate-200 hover:border-cobalt-600 hover:bg-ice-50',
+                      ]}
+                    >
+                      <span class:list={['block font-mono text-[11px] font-semibold', isDefault ? 'text-sky-400' : 'text-cobalt-600']} data-plan-kicker>
+                        {spec.shortLabel}
+                      </span>
+                      <span class="block font-display text-sm font-bold mt-0.5 truncate">
+                        {spec.name}
+                      </span>
+                      <span class:list={['block font-mono text-xs mt-1 tabular-price', isDefault ? 'text-slate-300' : 'text-ink-500']} data-plan-price>
+                        ${spec.price.toLocaleString('es-CO')}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Rutas guiadas">
+                {guidedIds.map((id) => {
+                  const spec = PRICING_PLAN_SPECS[id];
+                  return (
+                    <button
+                      type="button"
+                      data-est-plan={id}
+                      aria-pressed="false"
+                      class="est-plan-btn text-left p-3.5 rounded-xl border bg-white text-navy-900 border-slate-200 hover:border-cobalt-600 hover:bg-ice-50 transition-all duration-200"
+                    >
+                      <span class="block font-mono text-[11px] font-semibold text-cobalt-600" data-plan-kicker>
+                        Ruta · {spec.durationMinutes}m
+                      </span>
+                      <span class="block font-display text-sm font-bold mt-0.5 truncate">
+                        {spec.shortLabel}
+                      </span>
+                      <span class="block font-mono text-xs text-ink-500 mt-1 tabular-price" data-plan-price>
+                        ${spec.price.toLocaleString('es-CO')}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Quantity Stepper + Live SVG Group Unlock Ring -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center pt-5 border-t border-slate-100">
+            <div class="sm:col-span-6">
+              <label for="estQtyInput" class="block text-xs font-display font-bold text-navy-900 mb-2.5">
+                2. Cantidad de scooters (1 a 15)
+              </label>
+              <div class="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  id="estMinus"
+                  aria-label="Reducir cantidad de scooters"
+                  class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-display text-lg font-bold hover:border-cobalt-600 hover:bg-ice-50 transition-colors shrink-0"
+                >
+                  −
+                </button>
+                <input
+                  id="estQtyInput"
+                  type="number"
+                  min="1"
+                  max="15"
+                  value="2"
+                  readonly
+                  aria-label="Cantidad de scooters seleccionados"
+                  class="w-full h-11 text-center font-mono text-base font-bold text-navy-900 border border-slate-200 rounded-xl bg-subtle tabular-price"
+                />
+                <button
+                  type="button"
+                  id="estPlus"
+                  aria-label="Aumentar cantidad de scooters"
+                  class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-display text-lg font-bold hover:border-cobalt-600 hover:bg-ice-50 transition-colors shrink-0"
+                >
+                  +
+                </button>
+              </div>
+              <div class="flex items-center gap-2 mt-2.5">
+                {[1, 2, 5, 8, 12].map((preset) => (
+                  <button
+                    type="button"
+                    data-est-qty-preset={preset}
+                    class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-mono text-ink-600 hover:border-cobalt-600 hover:text-cobalt-600 transition-colors tabular-price"
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Live SVG Group Discount Unlock Meter -->
+            <div class="sm:col-span-6 flex items-center gap-4 p-4 rounded-2xl bg-subtle border border-slate-200">
+              <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 48 48" class="w-full h-full -rotate-90" aria-hidden="true">
+                  <circle cx="24" cy="24" r="19" fill="none" stroke="#E2E8F0" stroke-width="4" />
+                  <circle
+                    id="estGroupArc"
+                    cx="24"
+                    cy="24"
+                    r="19"
+                    fill="none"
+                    stroke="#1D4ED8"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    stroke-dasharray="119.4"
+                    stroke-dashoffset="71.6"
+                    class="transition-all duration-500 ease-editorial"
+                  />
+                </svg>
+                <span id="estGroupArcLabel" class="absolute font-mono text-[11px] font-bold text-navy-900 tabular-price">
+                  2/5
+                </span>
+              </div>
+              <div class="min-w-0">
+                <p id="estGroupTitle" class="font-display text-sm font-bold text-navy-900 leading-snug">
+                  Te faltan 3 para 10% OFF
+                </p>
+                <p id="estGroupSub" class="text-xs text-ink-600 mt-0.5 leading-snug">
+                  El beneficio grupal se activa al instante desde 5 scooters.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Coupon Input -->
+          <div class="pt-5 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <label for="estCouponInput" class="text-xs font-display font-bold text-navy-900">
+                3. ¿Tienes código promocional? (opcional)
+              </label>
+              <button
+                type="button"
+                id="estTryCoupon"
+                class="text-xs font-mono text-cobalt-600 hover:text-navy-900 underline underline-offset-2 transition-colors"
+              >
+                Probar SEGUNDAVUELTA10
+              </button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input
+                id="estCouponInput"
+                type="text"
+                placeholder="Ej: SEGUNDAVUELTA10"
+                autocomplete="off"
+                class="flex-1 h-11 px-4 rounded-xl border border-slate-300 bg-white font-mono text-sm text-navy-900 placeholder:text-slate-400 focus:border-cobalt-600 focus:outline-none uppercase"
+              />
+              <button
+                type="button"
+                id="estApplyCoupon"
+                class="h-11 px-5 rounded-xl bg-navy-900 text-white font-display text-sm font-semibold hover:bg-cobalt-600 transition-colors whitespace-nowrap shrink-0"
+              >
+                Aplicar
+              </button>
+              <button
+                type="button"
+                id="estClearCoupon"
+                class="hidden h-11 px-3.5 rounded-xl border border-slate-300 text-xs font-display font-semibold text-ink-600 hover:text-navy-900 transition-colors whitespace-nowrap shrink-0"
+              >
+                Quitar
+              </button>
+            </div>
+            <p id="estCouponFeedback" aria-live="polite" class="text-xs font-mono text-ink-500 mt-2 min-h-[1rem]"></p>
+          </div>
+        </div>
+
+        <!-- Right Dark Marine Summary Receipt Card (5 cols) -->
+        <div class="lg:col-span-5 bg-navy-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 border border-navy-800 relative overflow-hidden">
+          <!-- Subtle Marine Coordinate Grid SVG -->
+          <svg class="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" aria-hidden="true">
+            <defs>
+              <pattern id="estReceiptGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#38BDF8" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#estReceiptGrid)" />
+          </svg>
+
+          <div class="relative z-10 space-y-5">
+            <div class="flex items-start justify-between gap-3 pb-4 border-b border-white/15">
+              <div>
+                <p class="font-mono text-[11px] text-sky-400">Resumen estimado</p>
+                <h3 id="estSummaryPlanName" class="font-display text-xl font-bold text-white mt-1">
+                  Paseo Malecón
+                </h3>
+                <p id="estSummaryReach" class="text-xs text-slate-300 mt-0.5">
+                  Hasta Estatua de Sofía Vergara · 40 min
+                </p>
+              </div>
+              <span id="estSummaryQty" class="font-mono text-xs font-semibold text-sky-300 tabular-price shrink-0">
+                2 scooters
+              </span>
+            </div>
+
+            <!-- Total Display -->
+            <div aria-live="polite">
+              <p class="text-xs font-mono text-slate-400">Total a pagar</p>
+              <p id="estTotal" class="font-display text-4xl font-extrabold text-white mt-1 tabular-price">
+                $60.000 COP
+              </p>
+              <p id="estEffectivePerUnit" class="text-xs font-mono text-sky-300 mt-1.5 tabular-price">
+                $30.000 COP / scooter · $750 COP / min
+              </p>
+            </div>
+
+            <!-- Line-item Breakdown -->
+            <dl class="space-y-2.5 text-sm pt-4 border-t border-white/15">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-slate-300">Subtotal</dt>
+                <dd id="estSubtotal" class="font-mono text-white tabular-price">$60.000 COP</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt id="estDiscountLabel" class="text-slate-300">Tarifa estándar</dt>
+                <dd id="estDiscountAmount" class="font-mono text-sky-400 tabular-price">$0 COP</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-slate-300">Velocidad fija segura</dt>
+                <dd class="font-mono text-slate-200 tabular-price">15 km/h</dd>
+              </div>
+            </dl>
+
+            <!-- Live 75 km Battery Autonomy Reserve SVG Meter -->
+            <div class="pt-4 border-t border-white/15">
+              <div class="flex items-center justify-between text-xs font-mono mb-2">
+                <span class="text-slate-300">Reserva de autonomía (75 km)</span>
+                <span id="estBatteryRemaining" class="text-sky-400 font-semibold tabular-price">93% libre</span>
+              </div>
+              <svg viewBox="0 0 260 16" class="w-full h-4" aria-hidden="true">
+                <rect x="1" y="2" width="248" height="12" rx="4" fill="rgba(255,255,255,0.08)" stroke="rgba(125,211,252,0.35)" stroke-width="1" />
+                <rect x="251" y="5" width="6" height="6" rx="1.5" fill="rgba(125,211,252,0.45)" />
+                <rect
+                  id="estBatteryFill"
+                  x="4"
+                  y="5"
+                  width="226"
+                  height="6"
+                  rx="2"
+                  fill="#38BDF8"
+                  class="transition-all duration-500 ease-editorial"
+                />
+              </svg>
+              <p id="estBatteryNote" class="text-[11px] font-mono text-slate-400 mt-1.5 tabular-price">
+                Trayecto ~5.2 km usa solo 7% de la carga total
+              </p>
+            </div>
+          </div>
+
+          <div class="relative z-10 space-y-2.5 pt-2">
+            <a id="estActionLink" href="/reservas?plan=40min&qty=2" class="btn-sky-on-dark w-full">
+              <span id="estActionText">Reservar 2 scooters · 40 min</span>
+              <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path class="btn-arrow-shaft" d="M5 12h14" />
+                <path class="btn-arrow-head" d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <p id="estCorporateHint" class="text-[11px] font-mono text-slate-400 text-center">
+              Sin cobros anticipados ocultos · Pase QR inmediato
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

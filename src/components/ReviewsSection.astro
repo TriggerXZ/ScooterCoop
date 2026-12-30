@@ -81,9 +81,29 @@ import { REVIEWS } from '../data/catalog';
             </div>
 
             <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="font-display font-semibold text-sm text-navy-900 truncate">{review.name}</p>
-                <p class="text-xs text-ink-500 truncate">{review.role}</p>
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-10 h-10 rounded-full bg-navy-900 text-white flex items-center justify-center font-display text-xs font-bold shrink-0" aria-hidden="true">
+                  {review.name
+                    .split(' ')
+                    .slice(0, 2)
+                    .map((n) => n[0])
+                    .join('')}
+                  {review.verified && (
+                    <svg
+                      viewBox="0 0 16 16"
+                      class="w-4 h-4 absolute -bottom-0.5 -right-0.5"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle cx="8" cy="8" r="7" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.6" />
+                      <path d="M5.2 8.1 L7.1 10 L10.8 6.3" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                </div>
+                <div class="min-w-0">
+                  <p class="font-display font-semibold text-sm text-navy-900 truncate">{review.name}</p>
+                  <p class="text-xs text-ink-500 truncate">{review.role}</p>
+                </div>
               </div>
 
               <button

@@ -1,0 +1,561 @@
+---
+import ActionButton from './ActionButton.astro';
+import { ARRIVAL_ROUTES, STATION_COORDS } from '../lib/locationAccess';
+
+const defaultRoute = ARRIVAL_ROUTES[0];
+---
+
+<section class="py-16 lg:py-20 bg-canvas">
+  <div class="editorial-container">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-2.5">Plano interactivo de acceso</p>
+        <h2 class="section-heading text-balance">Cómo llegar a la Estación Puerta de Oro</h2>
+      </div>
+      <p class="text-sm sm:text-base text-ink-600 max-w-md leading-relaxed">
+        Selecciona tu medio de transporte para iluminar la ruta exacta desde la Vía 40 o el Malecón hasta nuestro punto base en el Km 0.0.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+      <!-- Left: Architectural SVG Access Blueprint -->
+      <div
+        class="lg:col-span-7 bg-navy-950 rounded-3xl border border-navy-800 overflow-hidden flex flex-col justify-between shadow-elevated"
+        data-reveal
+      >
+        <!-- Top Architectural Metadata Strip -->
+        <div class="px-5 sm:px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-xs font-mono text-slate-300">
+            <svg viewBox="0 0 18 18" class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" />
+              <path d="M9 2v3M9 13v3M2 9h3M13 9h3" stroke-linecap="round" />
+            </svg>
+            <span>Plano Sector 1 · Puerta de Oro</span>
+          </div>
+          <span
+            id="blueprintActiveTag"
+            class="font-mono text-xs text-sky-300 tabular-nums"
+          >
+            {defaultRoute.accessPoint} · {defaultRoute.eta}
+          </span>
+        </div>
+
+        <!-- Interactive Architectural SVG Schematic -->
+        <div class="relative w-full bg-navy-950 px-2 sm:px-4 py-3 flex-1 flex items-center">
+          <svg
+            id="stationBlueprintSvg"
+            data-active-route={defaultRoute.id}
+            viewBox="0 0 720 420"
+            class="w-full h-auto block select-none"
+            role="img"
+            aria-label="Plano arquitectónico de rutas de acceso a la estación ScooterCoop en Puerta de Oro, Barranquilla"
+          >
+            <defs>
+              <linearGradient id="locRiverGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0C2A4D" />
+                <stop offset="55%" stop-color="#0A2342" />
+                <stop offset="100%" stop-color="#071930" />
+              </linearGradient>
+              <linearGradient id="locRouteGlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#7DD3FC" />
+              </linearGradient>
+              <pattern id="locBlueprintGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1" />
+              </pattern>
+            </defs>
+
+            <!-- Base Blueprint Grid -->
+            <rect width="720" height="420" fill="#061224" />
+            <rect width="540" height="420" fill="url(#locBlueprintGrid)" />
+
+            <!-- Río Magdalena (East side) -->
+            <path
+              d="M 544 0 C 534 115, 558 265, 540 420 L 720 420 L 720 0 Z"
+              fill="url(#locRiverGrad)"
+            />
+            <path
+              d="M 544 0 C 534 115, 558 265, 540 420"
+              fill="none"
+              stroke="rgba(56,189,248,0.35)"
+              stroke-width="2"
+            />
+
+            <!-- Animated Magdalena Current Lines -->
+            <path
+              d="M 588 30 C 580 120, 602 240, 586 385"
+              fill="none"
+              stroke="rgba(125,211,252,0.18)"
+              stroke-width="1.5"
+              stroke-dasharray="18 22"
+              class="loc-river-flow"
+            />
+            <path
+              d="M 636 52 C 626 160, 650 270, 634 400"
+              fill="none"
+              stroke="rgba(125,211,252,0.14)"
+              stroke-width="1.2"
+              stroke-dasharray="14 26"
+              class="loc-river-flow loc-river-flow-slow"
+            />
+            <text
+              x="676"
+              y="224"
+              fill="rgba(186,230,253,0.45)"
+              font-size="11"
+              font-family="JetBrains Mono, monospace"
+              letter-spacing="3"
+              transform="rotate(-90 676 224)"
+              text-anchor="middle"
+            >
+              RÍO MAGDALENA
+            </text>
+
+            <!-- Gran Malecón Pedestrian & Cycle Promenade -->
+            <path
+              d="M 442 0 L 544 0 C 534 115, 558 265, 540 420 L 442 420 Z"
+              fill="#0D223D"
+            />
+            <line x1="442" y1="0" x2="442" y2="420" stroke="rgba(148,163,184,0.22)" stroke-width="1.5" />
+            <line x1="468" y1="16" x2="468" y2="404" stroke="rgba(56,189,248,0.16)" stroke-width="2" stroke-dasharray="6 8" />
+            <text x="494" y="34" fill="rgba(148,163,184,0.6)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">
+              MALECÓN
+            </text>
+            <text x="494" y="400" fill="rgba(148,163,184,0.55)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">
+              HACIA CAIMÁN ↓
+            </text>
+
+            <!-- Vía 40 Avenue (West vertical corridor) -->
+            <rect x="44" y="0" width="52" height="420" fill="#0F2644" />
+            <line x1="44" y1="0" x2="44" y2="420" stroke="rgba(148,163,184,0.24)" stroke-width="1" />
+            <line x1="96" y1="0" x2="96" y2="420" stroke="rgba(148,163,184,0.24)" stroke-width="1" />
+            <line x1="70" y1="10" x2="70" y2="410" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-dasharray="10 10" />
+            <text
+              x="31"
+              y="214"
+              fill="rgba(148,163,184,0.75)"
+              font-size="10.5"
+              font-family="JetBrains Mono, monospace"
+              letter-spacing="2"
+              transform="rotate(-90 31 214)"
+              text-anchor="middle"
+            >
+              VÍA 40
+            </text>
+
+            <!-- Calle 79 Connector & Glorieta Norte -->
+            <rect x="96" y="198" width="140" height="36" fill="#0F2644" />
+            <line x1="96" y1="198" x2="220" y2="198" stroke="rgba(148,163,184,0.24)" stroke-width="1" />
+            <line x1="96" y1="234" x2="220" y2="234" stroke="rgba(148,163,184,0.24)" stroke-width="1" />
+            <line x1="106" y1="216" x2="212" y2="216" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="7 7" />
+            <text x="158" y="190" fill="rgba(148,163,184,0.75)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">
+              CALLE 79
+            </text>
+
+            <!-- Roundabout -->
+            <circle cx="242" cy="216" r="24" fill="#0F2644" stroke="rgba(148,163,184,0.3)" stroke-width="1.5" />
+            <circle cx="242" cy="216" r="10" fill="#0A1B33" stroke="rgba(56,189,248,0.25)" stroke-width="1.2" />
+
+            <!-- Centro de Eventos Puerta de Oro Building Block -->
+            <rect x="138" y="34" width="218" height="84" rx="10" fill="#0C1F38" stroke="rgba(148,163,184,0.25)" stroke-width="1.4" />
+            <line x1="154" y1="54" x2="340" y2="54" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            <line x1="154" y1="74" x2="340" y2="74" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            <text x="247" y="72" fill="#E2E8F0" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif" text-anchor="middle">
+              Centro de Eventos Puerta de Oro
+            </text>
+            <text x="247" y="92" fill="rgba(148,163,184,0.7)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">
+              PARQUEADERO VIGILADO (P)
+            </text>
+
+            <!-- Pedestrian Plaza Connector to Malecón -->
+            <rect x="276" y="156" width="166" height="44" rx="6" fill="rgba(30,58,95,0.28)" stroke="rgba(148,163,184,0.14)" stroke-width="1" />
+            <text x="358" y="182" fill="rgba(148,163,184,0.58)" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">
+              ACCESO PEATONAL NORTE
+            </text>
+
+            <!-- Route 1: Car (Vía 40 -> Parqueadero -> Estación) -->
+            <g class="loc-route-layer" data-blueprint-route="car" data-active="true">
+              <path
+                d="M 70 28 L 70 138 L 256 138 L 352 138 L 352 170 L 468 170"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="loc-route-base"
+              />
+              <path
+                d="M 70 28 L 70 138 L 256 138 L 352 138 L 352 170 L 468 170"
+                fill="none"
+                stroke="#E0F2FE"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="10 14"
+                class="loc-route-pulse"
+              />
+            </g>
+
+            <!-- Route 2: Taxi / App (Calle 79 -> Bahía -> Estación) -->
+            <g class="loc-route-layer" data-blueprint-route="taxi" data-active="false">
+              <path
+                d="M 70 216 L 218 216 A 24 24 0 0 0 266 216 L 274 224 L 358 224 L 358 170 L 468 170"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="loc-route-base"
+              />
+              <path
+                d="M 70 216 L 218 216 A 24 24 0 0 0 266 216 L 274 224 L 358 224 L 358 170 L 468 170"
+                fill="none"
+                stroke="#E0F2FE"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="10 14"
+                class="loc-route-pulse"
+              />
+            </g>
+
+            <!-- Route 3: Transmetro (Parada A8-1 Vía 40 -> Boulevard -> Estación) -->
+            <g class="loc-route-layer" data-blueprint-route="transmetro" data-active="false">
+              <path
+                d="M 112 312 L 242 312 L 242 252 L 386 252 L 386 170 L 468 170"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="loc-route-base"
+              />
+              <path
+                d="M 112 312 L 242 312 L 242 252 L 386 252 L 386 170 L 468 170"
+                fill="none"
+                stroke="#E0F2FE"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="10 14"
+                class="loc-route-pulse"
+              />
+            </g>
+
+            <!-- Route 4: Walk / Bike (Malecón South -> North direct) -->
+            <g class="loc-route-layer" data-blueprint-route="walk" data-active="false">
+              <path
+                d="M 468 386 L 468 170"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                class="loc-route-base"
+              />
+              <path
+                d="M 468 386 L 468 170"
+                fill="none"
+                stroke="#E0F2FE"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-dasharray="10 14"
+                class="loc-route-pulse"
+              />
+            </g>
+
+            <!-- Clickable Origin Landmarks -->
+            <!-- P: Parqueadero -->
+            <g
+              class="loc-node cursor-pointer"
+              data-blueprint-node="car"
+              data-active="true"
+              role="button"
+              tabindex="0"
+              aria-label="Seleccionar acceso desde Parqueadero Puerta de Oro"
+            >
+              <circle cx="256" cy="138" r="14" class="loc-node-ring" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2" />
+              <text x="256" y="142" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" text-anchor="middle">P</text>
+            </g>
+
+            <!-- T: Bahía Taxi / App -->
+            <g
+              class="loc-node cursor-pointer"
+              data-blueprint-node="taxi"
+              data-active="false"
+              role="button"
+              tabindex="0"
+              aria-label="Seleccionar acceso desde Bahía Taxi o App"
+            >
+              <circle cx="274" cy="224" r="13" class="loc-node-ring" fill="#0B1F3A" stroke="#64748B" stroke-width="1.8" />
+              <text x="274" y="228" fill="#E2E8F0" font-size="10" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">TX</text>
+              <text x="274" y="250" fill="rgba(203,213,225,0.75)" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">BAHÍA</text>
+            </g>
+
+            <!-- A8-1: Parada Transmetro -->
+            <g
+              class="loc-node cursor-pointer"
+              data-blueprint-node="transmetro"
+              data-active="false"
+              role="button"
+              tabindex="0"
+              aria-label="Seleccionar acceso desde Parada Transmetro A8-1"
+            >
+              <circle cx="112" cy="312" r="14" class="loc-node-ring" fill="#0B1F3A" stroke="#64748B" stroke-width="1.8" />
+              <text x="112" y="316" fill="#E2E8F0" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">A8</text>
+              <text x="112" y="340" fill="rgba(203,213,225,0.75)" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">TRANSMETRO</text>
+            </g>
+
+            <!-- Walk: Sendero Malecón -->
+            <g
+              class="loc-node cursor-pointer"
+              data-blueprint-node="walk"
+              data-active="false"
+              role="button"
+              tabindex="0"
+              aria-label="Seleccionar acceso a pie o en bicicleta por el Malecón"
+            >
+              <circle cx="468" cy="356" r="13" class="loc-node-ring" fill="#0B1F3A" stroke="#64748B" stroke-width="1.8" />
+              <path d="M 468 361 L 468 351 M 464 355 L 468 351 L 472 355" fill="none" stroke="#E2E8F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Destination Anchor: Estación ScooterCoop Km 0.0 -->
+            <g aria-label="Estación base ScooterCoop Km 0.0">
+              <circle cx="468" cy="170" r="24" fill="none" stroke="#38BDF8" stroke-width="1.8" class="ae-radar-ring" />
+              <circle cx="468" cy="170" r="24" fill="none" stroke="#1D4ED8" stroke-width="1.4" class="ae-radar-ring ae-radar-ring-2" />
+              <circle cx="468" cy="170" r="13" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2.5" />
+              <circle cx="468" cy="170" r="4.5" fill="#38BDF8" />
+
+              <!-- Architectural Callout Tag -->
+              <rect x="488" y="142" width="152" height="52" rx="10" fill="#0B1F3A" fill-opacity="0.94" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+              <text x="500" y="162" fill="#38BDF8" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">
+                KM 0.0 · BASE
+              </text>
+              <text x="500" y="180" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">
+                Estación ScooterCoop
+              </text>
+            </g>
+
+            <!-- Compass Rose (Top-Right over River) -->
+            <g transform="translate(658, 56)" aria-hidden="true">
+              <circle cx="0" cy="0" r="22" fill="#071930" fill-opacity="0.82" stroke="rgba(148,163,184,0.28)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <g class="ae-compass-needle">
+                <polygon points="0,-13 4,0 0,-2 -4,0" fill="#38BDF8" />
+                <polygon points="0,13 4,0 0,2 -4,0" fill="rgba(226,232,240,0.4)" />
+              </g>
+              <text x="0" y="-26" fill="#7DD3FC" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">N</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bottom Coordinate Copy & External Navigation Strip -->
+        <div class="px-5 sm:px-6 py-4 border-t border-white/10 bg-navy-900/50 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-xs text-slate-300 tabular-nums">{STATION_COORDS.display}</span>
+            <button
+              type="button"
+              id="copyCoordsBtn"
+              data-coords={STATION_COORDS.copyText}
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-display font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              <svg id="copyCoordsIcon" viewBox="0 0 16 16" class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="5" y="5" width="8" height="8" rx="1.5" />
+                <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" />
+              </svg>
+              <span id="copyCoordsLabel">Copiar coordenadas</span>
+            </button>
+            <span id="copyCoordsStatus" class="sr-only" aria-live="polite"></span>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs font-display font-semibold">
+            <a
+              href={STATION_COORDS.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-sky-300 hover:text-white transition-colors whitespace-nowrap"
+            >
+              <span>Google Maps</span>
+              <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <span aria-hidden="true" class="text-white/25">·</span>
+            <a
+              href={STATION_COORDS.wazeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-sky-300 hover:text-white transition-colors whitespace-nowrap"
+            >
+              <span>Abrir en Waze</span>
+              <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Arrival Mode Tabs & Step-by-Step Instructions (Flat Architecture) -->
+      <div
+        class="lg:col-span-5 surface-card p-6 sm:p-8 flex flex-col justify-between"
+        data-reveal
+        style="transition-delay: 90ms"
+      >
+        <div>
+          <p class="eyebrow-label mb-3">Rutas de acceso</p>
+
+          <!-- Segmented Transport Mode Selector -->
+          <div
+            class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-100 rounded-2xl border border-slate-200/80 mb-7"
+            role="tablist"
+            aria-label="Seleccionar modo de llegada"
+          >
+            {ARRIVAL_ROUTES.map((route, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-arrival-tab={route.id}
+                class:list={[
+                  'arrival-tab-btn inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-display font-semibold transition-all whitespace-nowrap',
+                  idx === 0
+                    ? 'bg-white text-navy-900 shadow-sm'
+                    : 'text-ink-600 hover:text-navy-900',
+                ]}
+              >
+                {route.id === 'car' && (
+                  <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M3.5 11.5L5 7.5A1.5 1.5 0 0 1 6.4 6.5h7.2A1.5 1.5 0 0 1 15 7.5l1.5 4" stroke-linecap="round" />
+                    <rect x="2.5" y="11" width="15" height="4.5" rx="1.5" />
+                    <circle cx="5.8" cy="15.5" r="1.3" fill="currentColor" />
+                    <circle cx="14.2" cy="15.5" r="1.3" fill="currentColor" />
+                  </svg>
+                )}
+                {route.id === 'taxi' && (
+                  <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <path d="M10 17s5.5-4.4 5.5-8.5a5.5 5.5 0 1 0-11 0C4.5 12.6 10 17 10 17Z" />
+                    <circle cx="10" cy="8.5" r="2" />
+                  </svg>
+                )}
+                {route.id === 'transmetro' && (
+                  <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <rect x="4" y="3.5" width="12" height="12" rx="2.5" />
+                    <path d="M4 9.5h12M7 15.5l-1 2M13 15.5l1 2" stroke-linecap="round" />
+                    <circle cx="7.2" cy="12.5" r="0.9" fill="currentColor" />
+                    <circle cx="12.8" cy="12.5" r="0.9" fill="currentColor" />
+                  </svg>
+                )}
+                {route.id === 'walk' && (
+                  <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <circle cx="10" cy="4.2" r="1.7" />
+                    <path d="M10 7.5v4l2.8 4.5M10 11.5L7.4 16M7 9.5l3-1.5 3.2 1.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+                <span>{route.shortLabel}</span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Route Panels (Clean hairline editorial layout, no nested cards) -->
+          {ARRIVAL_ROUTES.map((route, idx) => (
+            <div
+              data-arrival-panel={route.id}
+              class:list={[idx === 0 ? 'block' : 'hidden']}
+            >
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-slate-200/80">
+                <h3 class="font-display text-xl font-bold text-navy-900">{route.label}</h3>
+                <span class="font-mono text-xs font-semibold text-cobalt-600 tabular-nums">
+                  {route.walkDistance}
+                </span>
+              </div>
+
+              <p class="text-sm text-ink-600 leading-relaxed py-4">
+                {route.summary}
+              </p>
+
+              <ol class="divide-y divide-slate-200/75 border-y border-slate-200/80">
+                {route.steps.map((step, sIdx) => (
+                  <li class="flex items-start gap-3.5 py-3.5">
+                    <span class="font-mono text-xs font-semibold text-cobalt-600 tabular-nums pt-0.5 shrink-0">
+                      0{sIdx + 1}
+                    </span>
+                    <span class="text-sm text-ink-700 leading-relaxed">{step}</span>
+                  </li>
+                ))}
+              </ol>
+
+              <p class="mt-4 font-mono text-xs text-ink-500">
+                {route.mapHint}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs text-ink-500 leading-snug">
+            <p class="font-display font-semibold text-navy-900">Salida garantizada con pase QR</p>
+            <p>Inducción de 5 min incluida al llegar</p>
+          </div>
+          <ActionButton href="/reservas" variant="primary" size="sm">
+            Reservar turno
+          </ActionButton>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .loc-route-layer {
+    transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .loc-route-layer[data-active='false'] {
+    opacity: 0.16;
+  }
+  .loc-route-layer[data-active='false'] .loc-route-pulse {
+    display: none;
+  }
+  .loc-route-layer[data-active='true'] {
+    opacity: 1;
+  }
+  .loc-route-pulse {
+    animation: locDashFlow 1.4s linear infinite;
+  }
+  .loc-river-flow {
+    animation: locRiverDrift 6.5s linear infinite;
+  }
+  .loc-river-flow-slow {
+    animation-duration: 9.5s;
+  }
+  .loc-node {
+    outline: none;
+  }
+  .loc-node-ring {
+    transition: stroke 200ms ease, fill 200ms ease;
+  }
+  .loc-node[data-active='true'] .loc-node-ring {
+    stroke: #38BDF8;
+    fill: #0E3A66;
+    stroke-width: 2.5;
+  }
+  .loc-node:focus-visible .loc-node-ring {
+    stroke: #E0F2FE;
+    stroke-width: 3;
+  }
+  .loc-node[data-active='false']:hover .loc-node-ring {
+    stroke: #94A3B8;
+  }
+
+  @keyframes locDashFlow {
+    to {
+      stroke-dashoffset: -48;
+    }
+  }
+  @keyframes locRiverDrift {
+    to {
+      stroke-dashoffset: 80;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loc-route-pulse,
+    .loc-river-flow {
+      animation: none;
+    }
+  }
+</style>

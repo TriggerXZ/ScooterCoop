@@ -1,0 +1,253 @@
+---
+import { recommendServiceProfile } from '../lib/serviceRecommender';
+
+const initial = recommendServiceProfile(['beginner']);
+const profileOptions = [
+  {
+    value: 'beginner',
+    label: 'Nunca he manejado scooter eléctrico',
+    sublabel: 'Inducción personalizada paso a paso en zona plana',
+    defaultChecked: true,
+  },
+  {
+    value: 'calm',
+    label: 'Prefiero ritmo tranquilo para fotos',
+    sublabel: 'Paradas panorámicas en Caimán, Luna del Río y estatuas',
+    defaultChecked: false,
+  },
+  {
+    value: 'minor',
+    label: 'Acompaño a un menor (12–17 años)',
+    sublabel: 'Velocidad máxima fija de 15 km/h y casco ajustado',
+    defaultChecked: false,
+  },
+  {
+    value: 'full_route',
+    label: 'Quiero llegar hasta la Aleta del Tiburón',
+    sublabel: 'Recorrido sur completo de 5.0 km (10 km ida y vuelta)',
+    defaultChecked: false,
+  },
+] as const;
+
+const corridorStops = [
+  { km: 0.0, short: 'Puerta de Oro', x: 18 },
+  { km: 1.8, short: 'Luna del Río', x: 122 },
+  { km: 2.6, short: 'Sofía V.', x: 184 },
+  { km: 3.5, short: 'Shakira', x: 248 },
+  { km: 5.0, short: 'Aleta 5 km', x: 336 },
+];
+
+const formatCop = (val: number) => `$${val.toLocaleString('es-CO')} COP`;
+const initialArcDash = 188.5;
+const initialArcOffset = +(initialArcDash * (1 - initial.comfortScore / 100)).toFixed(1);
+const initialReachX = Math.round(18 + (initial.reachKm / 5.0) * 318);
+---
+
+<div class="bg-ice-50 border border-ice-200 rounded-3xl p-6 sm:p-9 lg:p-10" data-reveal>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+    <!-- Left Interactive Profile Selector -->
+    <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+      <div>
+        <p class="eyebrow-label mb-2">Asistente interactivo · Primera rodada</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 leading-tight">
+          ¿Es tu primera vez en scooter eléctrico?
+        </h2>
+        <p class="text-sm text-ink-600 mt-2 leading-relaxed">
+          Selecciona tu perfil y calculamos al instante el modelo, duración y alcance sobre el Gran Malecón con velocidad fija de 15 km/h.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="firstTimeChecks">
+        {profileOptions.map((opt) => (
+          <label class="ft-option group relative flex items-start gap-3 p-4 rounded-2xl bg-white border border-slate-200 cursor-pointer hover:border-cobalt-500/50 transition-all duration-200 has-[:checked]:border-cobalt-600 has-[:checked]:bg-white has-[:checked]:shadow-sm">
+            <input
+              type="checkbox"
+              value={opt.value}
+              checked={opt.defaultChecked}
+              class="ft-check mt-0.5 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600 shrink-0 cursor-pointer"
+            />
+            <span class="min-w-0">
+              <span class="block text-sm text-navy-900 font-display font-semibold leading-snug">
+                {opt.label}
+              </span>
+              <span class="block text-xs text-ink-500 mt-1 leading-relaxed">
+                {opt.sublabel}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-ink-500">
+        <span>Inducción 5 min incluida</span>
+        <span aria-hidden="true">·</span>
+        <span>Sin licencia de conducir</span>
+        <span aria-hidden="true">·</span>
+        <span>Autonomía 75 km</span>
+      </div>
+    </div>
+
+    <!-- Right Live SVG Telemetry & Corridor Reach Panel -->
+    <div class="lg:col-span-6 bg-navy-950 text-white rounded-2xl p-6 sm:p-8 border border-navy-800 shadow-elevated flex flex-col justify-between gap-6">
+      <!-- Header + SVG Speed/Comfort Arc Gauge -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center pb-5 border-b border-white/10">
+        <div class="sm:col-span-7">
+          <p class="font-mono text-xs text-sky-400 mb-1.5">Configuración recomendada</p>
+          <h3 id="ftTitle" class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+            {initial.title}
+          </h3>
+          <p id="ftCopy" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            {initial.copy}
+          </p>
+        </div>
+
+        <!-- Precision Semi-Circular SVG Telemetry Gauge -->
+        <div class="sm:col-span-5 flex flex-col items-center justify-center">
+          <svg viewBox="0 0 160 98" class="w-40 h-24 overflow-visible" fill="none" aria-hidden="true">
+            <!-- Base track arc (r=60, length=188.5) -->
+            <path d="M20 80 A60 60 0 0 1 140 80" stroke="rgba(148,163,184,0.22)" stroke-width="8" stroke-linecap="round" />
+            <!-- Dynamic comfort arc -->
+            <path
+              id="ftComfortArc"
+              d="M20 80 A60 60 0 0 1 140 80"
+              stroke="#38BDF8"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-dasharray={initialArcDash}
+              stroke-dashoffset={initialArcOffset}
+              style="transition: stroke-dashoffset 460ms cubic-bezier(0.19, 1, 0.22, 1);"
+            />
+            <!-- Inner hairline scale -->
+            <path d="M32 80 A48 48 0 0 1 128 80" stroke="rgba(56,189,248,0.28)" stroke-width="1" stroke-dasharray="3 5" />
+            <!-- Fixed Speed Readout -->
+            <text x="80" y="62" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700">15</text>
+            <text x="80" y="77" text-anchor="middle" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">KM/H TOPE FIJO</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Live SVG Malecón North → South Corridor Reach Indicator -->
+      <div>
+        <div class="flex items-center justify-between text-xs mb-2.5">
+          <span class="font-mono text-slate-400">Alcance sugerido (Norte → Sur)</span>
+          <span id="ftReachLabel" class="font-mono font-semibold text-sky-300 tabular-price">
+            Hasta {initial.reachStopName} ({initial.reachKm.toFixed(1)} km)
+          </span>
+        </div>
+
+        <svg viewBox="0 0 360 54" class="w-full h-14 overflow-visible" fill="none" aria-hidden="true">
+          <!-- Full corridor base track -->
+          <line x1="18" y1="20" x2="336" y2="20" stroke="rgba(148,163,184,0.25)" stroke-width="4" stroke-linecap="round" />
+          <!-- Active reach vector -->
+          <line
+            id="ftReachLine"
+            x1="18"
+            y1="20"
+            x2={initialReachX}
+            y2="20"
+            stroke="#38BDF8"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            style="transition: all 420ms cubic-bezier(0.19, 1, 0.22, 1);"
+          />
+          <!-- Landmark stations -->
+          {corridorStops.map((st) => (
+            <g>
+              <circle cx={st.x} cy="20" r="4.2" fill="#0B1F3A" stroke="#7DD3FC" stroke-width="1.8" />
+              <text
+                x={st.x}
+                y="42"
+                text-anchor={st.km === 0 ? 'start' : st.km === 5 ? 'end' : 'middle'}
+                fill="#94A3B8"
+                font-family="JetBrains Mono, monospace"
+                font-size="8.5"
+              >
+                {st.short}
+              </text>
+            </g>
+          ))}
+          <!-- Active Target Marker -->
+          <g
+            id="ftReachMarker"
+            style={`transform: translate(${initialReachX}px, 20px); transition: transform 440ms cubic-bezier(0.34, 1.45, 0.64, 1);`}
+          >
+            <circle r="9" fill="rgba(56,189,248,0.25)" />
+            <circle r="4.8" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.8" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Structured Metrics Strip + Primary Action -->
+      <div class="space-y-4">
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 text-xs">
+          <div>
+            <span class="block text-slate-400">Modelo</span>
+            <span id="ftModel" class="font-display font-semibold text-white mt-0.5 block">{initial.modelName}</span>
+          </div>
+          <div>
+            <span class="block text-slate-400">Duración</span>
+            <span id="ftDuration" class="font-mono font-semibold text-sky-300 mt-0.5 block tabular-price">{initial.durationLabel.split('·')[0].trim()}</span>
+          </div>
+          <div class="text-right">
+            <span class="block text-slate-400">Tarifa</span>
+            <span id="ftPrice" class="font-mono font-semibold text-white mt-0.5 block tabular-price">{formatCop(initial.priceCop)}</span>
+          </div>
+        </div>
+
+        <a id="ftBookingBtn" href={initial.bookingHref} class="btn-sky-on-dark w-full">
+          <span>Reservar plan recomendado</span>
+          <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="btn-arrow-shaft" d="M5 12h14" />
+            <path class="btn-arrow-head" d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { recommendServiceProfile, type RiderProfileFlag } from '../lib/serviceRecommender';
+
+  const checks = Array.from(document.querySelectorAll<HTMLInputElement>('.ft-check'));
+  const ftTitle = document.getElementById('ftTitle');
+  const ftCopy = document.getElementById('ftCopy');
+  const ftModel = document.getElementById('ftModel');
+  const ftDuration = document.getElementById('ftDuration');
+  const ftPrice = document.getElementById('ftPrice');
+  const ftReachLabel = document.getElementById('ftReachLabel');
+  const ftReachLine = document.getElementById('ftReachLine');
+  const ftReachMarker = document.getElementById('ftReachMarker');
+  const ftComfortArc = document.getElementById('ftComfortArc');
+  const ftBtn = document.getElementById('ftBookingBtn');
+
+  const ARC_LENGTH = 188.5;
+
+  const updateSimulator = () => {
+    const activeFlags = checks
+      .filter((c) => c.checked)
+      .map((c) => c.value as RiderProfileFlag);
+
+    const rec = recommendServiceProfile(activeFlags);
+
+    if (ftTitle) ftTitle.textContent = rec.title;
+    if (ftCopy) ftCopy.textContent = rec.copy;
+    if (ftModel) ftModel.textContent = rec.modelName;
+    if (ftDuration) ftDuration.textContent = rec.durationLabel.split('·')[0].trim();
+    if (ftPrice) ftPrice.textContent = `$${rec.priceCop.toLocaleString('es-CO')} COP`;
+    if (ftReachLabel) ftReachLabel.textContent = `Hasta ${rec.reachStopName} (${rec.reachKm.toFixed(1)} km)`;
+    if (ftBtn) ftBtn.setAttribute('href', rec.bookingHref);
+
+    const targetX = Math.round(18 + (rec.reachKm / 5.0) * 318);
+    if (ftReachLine) ftReachLine.setAttribute('x2', String(targetX));
+    if (ftReachMarker) ftReachMarker.style.transform = `translate(${targetX}px, 20px)`;
+
+    if (ftComfortArc) {
+      const offset = (ARC_LENGTH * (1 - rec.comfortScore / 100)).toFixed(1);
+      ftComfortArc.setAttribute('stroke-dashoffset', offset);
+    }
+  };
+
+  checks.forEach((c) => c.addEventListener('change', updateSimulator));
+  updateSimulator();
+</script>

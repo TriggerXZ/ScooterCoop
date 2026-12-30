@@ -1,0 +1,168 @@
+---
+const steps = [
+  {
+    id: 'step-1',
+    number: '01',
+    meta: '2 min en línea o en estación',
+    title: 'Elige tu plan o pase QR',
+    detail:
+      'Configura tu turno desde Reservas para asegurar tu scooter en tiempo real, o acércate directamente a nuestra estación en Puerta de Oro.',
+  },
+  {
+    id: 'step-2',
+    number: '02',
+    meta: '5 min · Incluida siempre',
+    title: 'Inducción práctica en pista',
+    detail:
+      'Ajustamos tu casco certificado e higienizado y practicamos aceleración suave y frenado E-ABS en zona plana antes de iniciar tu tiempo.',
+  },
+  {
+    id: 'step-3',
+    number: '03',
+    meta: '15 km/h · 75 km de autonomía',
+    title: 'Rueda por el Gran Malecón',
+    detail:
+      'Disfruta el corredor fluvial de norte a sur con brisa del Magdalena, paradas panorámicas y respaldo de nuestro equipo en todo momento.',
+  },
+];
+---
+
+<section class="py-20 lg:py-24 bg-subtle border-y border-slate-200/80 overflow-hidden">
+  <div class="editorial-container">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-3">Proceso en pista · Sin experiencia previa</p>
+        <h2 class="section-heading">Cómo funciona en tres pasos</h2>
+      </div>
+      <p class="text-sm text-ink-600 max-w-md leading-relaxed">
+        El tiempo de tu plan comienza únicamente después de terminar la inducción y cuando te sientes totalmente cómodo sobre la plataforma.
+      </p>
+    </div>
+
+    <div class="relative">
+      <!-- Continuous Animated Horizontal SVG Route Connector (Desktop) -->
+      <div class="hidden md:block absolute top-[54px] left-[16%] right-[16%] h-10 pointer-events-none z-0" aria-hidden="true">
+        <svg viewBox="0 0 800 40" preserveAspectRatio="none" class="w-full h-full overflow-visible">
+          <defs>
+            <linearGradient id="processLineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.25" />
+              <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+          <!-- Static hairline track -->
+          <path d="M0 20 H800" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6" />
+          <!-- Flowing energy pulse line -->
+          <path d="M0 20 H800" fill="none" stroke="url(#processLineGrad)" stroke-width="2.5" stroke-linecap="round" class="ae-energy-pulse" />
+          <!-- Midpoint directional chevron markers -->
+          <g transform="translate(200, 20)">
+            <circle r="10" fill="#EFF6FF" stroke="#BAE6FD" stroke-width="1.5" />
+            <path d="M-2.5 -4 L2.5 0 L-2.5 4" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g transform="translate(600, 20)">
+            <circle r="10" fill="#EFF6FF" stroke="#BAE6FD" stroke-width="1.5" />
+            <path d="M-2.5 -4 L2.5 0 L-2.5 4" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative z-10">
+        {steps.map((item, idx) => (
+          <div data-reveal="kinetic" style={`transition-delay: ${idx * 100}ms`}>
+            <article class="group bg-white border border-slate-200 hover:border-cobalt-500/45 rounded-2xl p-7 lg:p-8 h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
+              <div>
+                <!-- Top Vector Stage & Step Number -->
+                <div class="flex items-start justify-between gap-4 mb-7">
+                  <div class="w-[88px] h-[68px] rounded-2xl bg-ice-50 border border-ice-200/80 flex items-center justify-center shrink-0 overflow-hidden group-hover:border-cobalt-500/40 transition-colors">
+                    {idx === 0 && (
+                      <!-- Step 01: Digital QR Boarding Pass + Laser Scanner Sweep SVG -->
+                      <svg viewBox="0 0 88 68" class="w-full h-full" fill="none" aria-hidden="true">
+                        <rect x="20" y="10" width="48" height="48" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" />
+                        <!-- QR finder blocks -->
+                        <rect x="28" y="18" width="11" height="11" rx="2" stroke="#0B1F3A" stroke-width="2" />
+                        <rect x="31.5" y="21.5" width="4" height="4" rx="0.8" fill="#1D4ED8" />
+                        <rect x="49" y="18" width="11" height="11" rx="2" stroke="#0B1F3A" stroke-width="2" />
+                        <rect x="52.5" y="21.5" width="4" height="4" rx="0.8" fill="#0EA5E9" />
+                        <rect x="28" y="39" width="11" height="11" rx="2" stroke="#0B1F3A" stroke-width="2" />
+                        <rect x="31.5" y="42.5" width="4" height="4" rx="0.8" fill="#0B1F3A" />
+                        <!-- QR data matrix dots -->
+                        <rect x="45" y="36" width="4" height="4" rx="1" fill="#1D4ED8" />
+                        <rect x="52" y="36" width="8" height="4" rx="1" fill="#0B1F3A" />
+                        <rect x="45" y="43" width="8" height="4" rx="1" fill="#0EA5E9" />
+                        <rect x="56" y="43" width="4" height="7" rx="1" fill="#1D4ED8" />
+                        <!-- Animated scanner beam -->
+                        <g class="ae-scan-beam">
+                          <line x1="16" y1="34" x2="72" y2="34" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round" />
+                          <rect x="21" y="30" width="46" height="4" fill="#38BDF8" opacity="0.22" />
+                        </g>
+                      </svg>
+                    )}
+
+                    {idx === 1 && (
+                      <!-- Step 02: Safety Helmet + 15 km/h Precision Speed Dial SVG -->
+                      <svg viewBox="0 0 88 68" class="w-full h-full" fill="none" aria-hidden="true">
+                        <!-- Precision half-arc dial -->
+                        <path d="M18 46 A26 26 0 0 1 70 46" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+                        <path d="M18 46 A26 26 0 0 1 56 23" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" class="ae-svg-draw" style="--dash-len: 68;" />
+                        <!-- Scale ticks -->
+                        <line x1="25" y1="33" x2="29" y2="36" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" />
+                        <line x1="44" y1="21" x2="44" y2="26" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" />
+                        <line x1="63" y1="33" x2="59" y2="36" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" />
+                        <!-- Sweeping dial needle centered at (44, 46) -->
+                        <g style="transform-origin: 44px 46px;" class="ae-needle-sweep">
+                          <line x1="44" y1="46" x2="44" y2="27" stroke="#0EA5E9" stroke-width="2.6" stroke-linecap="round" />
+                        </g>
+                        <circle cx="44" cy="46" r="4.5" fill="#0B1F3A" stroke="#38BDF8" stroke-width="1.8" />
+                        <!-- Crisp 15 km/h readout -->
+                        <text x="44" y="60" text-anchor="middle" fill="#0B1F3A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">15 KM/H</text>
+                      </svg>
+                    )}
+
+                    {idx === 2 && (
+                      <!-- Step 03: Stand-Up Scooter Gliding Along River Wave SVG -->
+                      <svg viewBox="0 0 88 68" class="w-full h-full" fill="none" aria-hidden="true">
+                        <!-- Flowing breeze streaks -->
+                        <path d="M10 24 H24 M14 32 H26" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" opacity="0.7" class="ae-dash-flow" />
+                        <!-- Stand-up scooter body -->
+                        <path d="M27 42 H54 L60 36" stroke="#0B1F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M32 42 H49" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M58 37 L63 16 L69 17.5" stroke="#0B1F3A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="66" cy="21" r="2.2" fill="#0EA5E9" />
+                        <!-- Rear spinning wheel -->
+                        <g transform="translate(26, 44)">
+                          <circle r="7.5" stroke="#0B1F3A" stroke-width="2.4" fill="#FFFFFF" />
+                          <g class="ae-wheel-spin">
+                            <line x1="-4.5" y1="0" x2="4.5" y2="0" stroke="#1D4ED8" stroke-width="1.4" />
+                            <line x1="0" y1="-4.5" x2="0" y2="4.5" stroke="#1D4ED8" stroke-width="1.4" />
+                          </g>
+                        </g>
+                        <!-- Front spinning wheel -->
+                        <g transform="translate(62, 44)">
+                          <circle r="7.5" stroke="#0B1F3A" stroke-width="2.4" fill="#FFFFFF" />
+                          <g class="ae-wheel-spin">
+                            <line x1="-4.5" y1="0" x2="4.5" y2="0" stroke="#0EA5E9" stroke-width="1.4" />
+                            <line x1="0" y1="-4.5" x2="0" y2="4.5" stroke="#0EA5E9" stroke-width="1.4" />
+                          </g>
+                        </g>
+                        <!-- Magdalena river horizon line -->
+                        <path d="M8 57 Q 22 53, 36 57 T 64 57 T 80 57" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" class="ae-dash-flow" />
+                      </svg>
+                    )}
+                  </div>
+
+                  <div class="text-right">
+                    <span class="font-mono text-2xl font-bold text-cobalt-600 tabular-price block leading-none">{item.number}</span>
+                    <span class="font-mono text-[11px] text-ink-500 mt-1.5 block">{item.meta}</span>
+                  </div>
+                </div>
+
+                <h3 class="font-display text-xl font-bold text-navy-900 mb-2.5">{item.title}</h3>
+                <p class="text-sm text-ink-600 leading-relaxed">{item.detail}</p>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

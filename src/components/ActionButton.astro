@@ -44,21 +44,21 @@ const classes = [variantClasses[variant] ?? 'btn-primary-blue', sizeClasses[size
 
 {href ? (
   <a href={href} id={id} aria-label={ariaLabel} class={classes}>
-    <span><slot /></span>
+    <span class="relative z-10"><slot /></span>
     {arrow && (
-      <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14" />
-        <path d="m12 5 7 7-7 7" />
+      <svg class="btn-arrow relative z-10 w-4 h-4 shrink-0 overflow-visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="btn-arrow-shaft" d="M4 12h15" />
+        <path class="btn-arrow-head" d="m13 6 6 6-6 6" />
       </svg>
     )}
   </a>
 ) : (
   <button type={type} id={id} aria-label={ariaLabel} onclick={onclick} class={classes}>
-    <span><slot /></span>
+    <span class="relative z-10"><slot /></span>
     {arrow && (
-      <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14" />
-        <path d="m12 5 7 7-7 7" />
+      <svg class="btn-arrow relative z-10 w-4 h-4 shrink-0 overflow-visible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="btn-arrow-shaft" d="M4 12h15" />
+        <path class="btn-arrow-head" d="m13 6 6 6-6 6" />
       </svg>
     )}
   </button>

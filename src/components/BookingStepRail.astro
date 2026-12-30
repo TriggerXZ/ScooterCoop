@@ -1,0 +1,89 @@
+---
+const steps = [
+  { num: 1, code: '01', title: 'Plan y franja', subtitle: 'Modalidad, hora y scooters', clickable: true },
+  { num: 2, code: '02', title: 'Pre-check-in', subtitle: 'Titular, cascos y acuerdo', clickable: true },
+  { num: 3, code: '03', title: 'Pase QR oficial', subtitle: 'Listo en Puerta de Oro', clickable: false },
+];
+---
+
+<div class="mb-8 bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-subtle">
+  <div class="p-3.5 sm:p-4 grid grid-cols-3 gap-2 sm:gap-4">
+    {steps.map((step, idx) => (
+      step.clickable ? (
+        <button
+          type="button"
+          data-step-jump={step.num}
+          data-step-item={step.num}
+          data-state={idx === 0 ? 'current' : 'upcoming'}
+          class="booking-step-node group flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-3.5 text-center sm:text-left p-2 rounded-xl transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600"
+        >
+          <span class="step-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-mono text-xs font-bold transition-colors border">
+            {step.code}
+          </span>
+          <span class="min-w-0">
+            <span class="step-title block font-display text-xs sm:text-sm font-bold text-navy-900 truncate">
+              {step.title}
+            </span>
+            <span class="hidden md:block text-xs text-ink-500 mt-0.5 truncate">
+              {step.subtitle}
+            </span>
+          </span>
+        </button>
+      ) : (
+        <div
+          data-step-item={step.num}
+          data-state="upcoming"
+          class="booking-step-node flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-3.5 text-center sm:text-left p-2 rounded-xl"
+        >
+          <span class="step-badge w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-mono text-xs font-bold transition-colors border">
+            {step.code}
+          </span>
+          <span class="min-w-0">
+            <span class="step-title block font-display text-xs sm:text-sm font-bold text-ink-600 truncate">
+              {step.title}
+            </span>
+            <span class="hidden md:block text-xs text-ink-500 mt-0.5 truncate">
+              {step.subtitle}
+            </span>
+          </span>
+        </div>
+      )
+    ))}
+  </div>
+
+  <!-- Clean Architectural Bottom Progress Bar -->
+  <div class="h-1 w-full bg-slate-100" aria-hidden="true">
+    <div
+      id="bookingStepTrackFill"
+      class="h-full bg-cobalt-600 transition-transform duration-300 ease-out origin-left"
+      style="transform: scaleX(0.333);"
+    ></div>
+  </div>
+</div>
+
+<style>
+  .booking-step-node[data-state='current'] .step-badge {
+    background-color: #0b1f3a;
+    border-color: #0b1f3a;
+    color: #38bdf8;
+  }
+  .booking-step-node[data-state='current'] .step-title {
+    color: #0b1f3a;
+  }
+  .booking-step-node[data-state='done'] .step-badge {
+    background-color: #eff6ff;
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+  }
+  .booking-step-node[data-state='done'] .step-title {
+    color: #0b1f3a;
+  }
+  .booking-step-node[data-state='upcoming'] .step-badge {
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+    color: #64748b;
+  }
+  .booking-step-node[data-state='upcoming'] .step-title {
+    color: #64748b;
+  }
+</style>

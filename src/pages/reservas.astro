@@ -1,6 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { RENTAL_PLANS, GUIDED_ROUTES } from '../data/catalog';
+import BookingStepRail from '../components/BookingStepRail.astro';
+import BookingStepPlanAndSlot from '../components/BookingStepPlanAndSlot.astro';
+import BookingStepCheckin from '../components/BookingStepCheckin.astro';
+import BookingConfirmedPass from '../components/BookingConfirmedPass.astro';
+import BookingSummaryTicket from '../components/BookingSummaryTicket.astro';
+import BookingPassLookup from '../components/BookingPassLookup.astro';
 
 const bookingSchema = {
   '@context': 'https://schema.org',
@@ -20,42 +25,6 @@ const bookingSchema = {
     },
   },
 };
-
-const allOptions = [
-  ...RENTAL_PLANS.map((p) => ({
-    id: p.id,
-    name: p.name,
-    duration: p.duration,
-    price: p.price,
-    featured: Boolean(p.featured),
-    group: 'Alquiler individual',
-  })),
-  ...GUIDED_ROUTES.map((r) => ({
-    id: r.formValue,
-    name: r.title,
-    duration: r.duration,
-    price: r.price,
-    featured: false,
-    group: 'Ruta guiada',
-  })),
-];
-
-const timeSlots = [
-  { value: '14:00', label: '2:00 PM (Sáb–Dom)' },
-  { value: '15:00', label: '3:00 PM' },
-  { value: '15:30', label: '3:30 PM' },
-  { value: '16:00', label: '4:00 PM' },
-  { value: '16:30', label: '4:30 PM' },
-  { value: '17:00', label: '5:00 PM · Atardecer' },
-  { value: '17:30', label: '5:30 PM · Atardecer' },
-  { value: '18:00', label: '6:00 PM' },
-  { value: '18:30', label: '6:30 PM' },
-  { value: '19:00', label: '7:00 PM' },
-  { value: '19:30', label: '7:30 PM' },
-  { value: '20:00', label: '8:00 PM' },
-  { value: '20:30', label: '8:30 PM' },
-  { value: '21:00', label: '9:00 PM' },
-];
 ---
 
 <Layout
@@ -65,21 +34,41 @@ const timeSlots = [
 >
   <script type="application/ld+json" set:html={JSON.stringify(bookingSchema)} />
 
-  <!-- Editorial Header -->
-  <section class="bg-navy-900 text-white py-14 lg:py-16 border-b border-navy-800">
-    <div class="editorial-container flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+  <!-- Architectural Marine Editorial Booking Header -->
+  <section class="relative bg-navy-950 text-white py-14 lg:py-16 overflow-hidden border-b border-navy-800">
+    <svg class="absolute inset-0 w-full h-full opacity-[0.09] pointer-events-none" aria-hidden="true">
+      <defs>
+        <pattern id="reservasGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#38BDF8" stroke-width="0.8" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#reservasGrid)" />
+    </svg>
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(760px circle at 82% 20%, rgba(14, 165, 233, 0.16), transparent 65%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="editorial-container relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="max-w-2xl" data-reveal>
-        <p class="text-xs font-mono font-semibold text-sky-400 mb-3">Cupos en tiempo real · Pre-check-in digital · Pase QR</p>
-        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-3">
+          Cupos en tiempo real · Pre-check-in digital · Pase QR
+        </p>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white text-balance mb-3">
           Reserva tu turno en el Malecón
         </h1>
-        <p class="text-base sm:text-lg text-slate-300">
-          Verifica disponibilidad al instante, registra tus cascos y genera tu código digital para salir sin filas en Puerta de Oro.
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+          Verifica disponibilidad al instante, registra las tallas de casco y genera tu pase digital para salir sin filas en Puerta de Oro.
         </p>
       </div>
 
       <!-- Mode Switcher: New Booking vs Pass Lookup -->
-      <div class="inline-flex p-1.5 bg-white/10 rounded-xl border border-white/15 self-start shrink-0" role="tablist" aria-label="Opciones de reserva">
+      <div
+        class="inline-flex p-1.5 bg-white/10 rounded-xl border border-white/15 self-start shrink-0"
+        role="tablist"
+        aria-label="Opciones de reserva"
+      >
         <button
           type="button"
           role="tab"
@@ -100,20 +89,33 @@ const timeSlots = [
         </button>
       </div>
     </div>
+
+    <div class="absolute inset-x-0 bottom-0 h-8 overflow-hidden pointer-events-none opacity-40" aria-hidden="true">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none" class="w-[200%] h-full ae-wave-shift">
+        <path d="M0 24 Q 150 6, 300 24 T 600 24 T 900 24 T 1200 24" fill="none" stroke="rgba(56, 189, 248, 0.55)" stroke-width="1.8" />
+      </svg>
+    </div>
   </section>
 
   <!-- Main Workspace -->
-  <section class="py-12 lg:py-16 bg-subtle">
+  <section class="py-10 lg:py-14 bg-subtle">
     <div class="editorial-container">
       <!-- Active Last Pass Banner (Hydrated if found in localStorage) -->
       <div id="recentPassBanner" class="hidden mb-6 p-4 rounded-2xl bg-ice-50 border border-ice-200 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-cobalt-600 text-white flex items-center justify-center shrink-0">
-            <i class="bx bx-qr text-xl"></i>
+          <span class="w-10 h-10 rounded-xl bg-navy-900 text-sky-300 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 20 20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="3" width="5" height="5" rx="1" />
+              <rect x="12" y="3" width="5" height="5" rx="1" />
+              <rect x="3" y="12" width="5" height="5" rx="1" />
+              <path d="M12 12h2v2h-2zM15 15h2v2h-2zM15 12h2M12 15v2" stroke-linecap="round" />
+            </svg>
           </span>
           <div>
             <p class="text-xs font-mono text-cobalt-600 font-semibold">Pase guardado en este dispositivo</p>
-            <p class="text-sm font-display font-bold text-navy-900">Código <span id="recentPassCodeText" class="font-mono"></span></p>
+            <p class="text-sm font-display font-bold text-navy-900">
+              Código <span id="recentPassCodeText" class="font-mono"></span>
+            </p>
           </div>
         </div>
         <button type="button" id="openRecentPassBtn" class="btn-outline-blue !px-4 !py-2 !text-xs">
@@ -123,493 +125,21 @@ const timeSlots = [
 
       <!-- MODE 1: 3-Step Booking Configurator -->
       <div id="createModePanel">
-        <!-- Stepper Progress Bar -->
-        <div class="grid grid-cols-3 gap-3 mb-8 bg-white border border-slate-200 rounded-2xl p-3 sm:p-4">
-          <button type="button" data-step-jump="1" class="step-indicator text-left p-2.5 sm:p-3 rounded-xl bg-ice-50 border border-cobalt-600/30 transition-all">
-            <span class="block font-mono text-[11px] font-semibold text-cobalt-600">Paso 01</span>
-            <span class="block font-display text-xs sm:text-sm font-bold text-navy-900 truncate">Plan, cupos y cupón</span>
-          </button>
-          <button type="button" data-step-jump="2" class="step-indicator text-left p-2.5 sm:p-3 rounded-xl border border-transparent hover:bg-slate-50 transition-all">
-            <span class="block font-mono text-[11px] font-semibold text-ink-500">Paso 02</span>
-            <span class="block font-display text-xs sm:text-sm font-bold text-ink-600 truncate">Pre-check-in y cascos</span>
-          </button>
-          <div class="step-indicator text-left p-2.5 sm:p-3 rounded-xl border border-transparent">
-            <span class="block font-mono text-[11px] font-semibold text-ink-500">Paso 03</span>
-            <span class="block font-display text-xs sm:text-sm font-bold text-ink-600 truncate">Pase QR confirmado</span>
-          </div>
-        </div>
+        <BookingStepRail />
 
         <form id="bookingForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Main Column -->
           <div class="lg:col-span-8 space-y-6">
-            <!-- STEP 1 PANEL -->
-            <div id="stepPanel1" class="space-y-6">
-              <!-- Plan Selection -->
-              <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
-                <div class="flex items-center justify-between gap-4 mb-6">
-                  <h2 class="font-display text-xl font-bold text-navy-900">01. Elige tu plan o ruta guiada</h2>
-                  <span class="text-xs text-ink-500">Casco e inducción incluidos</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-                  {allOptions.map((opt) => (
-                    <label class="relative cursor-pointer block">
-                      <input
-                        type="radio"
-                        name="plan"
-                        value={opt.id}
-                        data-name={opt.name}
-                        data-price={opt.price}
-                        data-duration={opt.duration}
-                        class="peer sr-only"
-                      />
-                      <div class="h-full p-4 rounded-xl border border-slate-200 bg-white transition-all duration-200 hover:border-cobalt-500/50 peer-checked:border-cobalt-600 peer-checked:bg-ice-50 peer-checked:ring-2 peer-checked:ring-cobalt-600/20">
-                        <p class="text-[11px] font-mono text-cobalt-600 mb-1">{opt.group} · {opt.duration}</p>
-                        <p class="font-display text-base font-bold text-navy-900 leading-snug mb-3">{opt.name}</p>
-                        <p class="font-display text-xl font-extrabold text-navy-900 tabular-price">
-                          ${opt.price.toLocaleString('es-CO')}
-                          <span class="text-xs font-normal text-ink-500">COP</span>
-                        </p>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-                <p id="error-plan" class="hidden mt-3 text-xs font-medium text-red-600">
-                  Selecciona un plan o ruta para continuar.
-                </p>
-              </div>
-
-              <!-- Date, Live Slot Availability, Quantity & Coupon -->
-              <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h2 class="font-display text-xl font-bold text-navy-900">02. Fecha, franja horaria y cupos</h2>
-                  <span id="slotSyncStatus" class="font-mono text-xs text-cobalt-600">Consultando cupos en línea...</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                  <div>
-                    <label for="booking-date" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Fecha *
-                    </label>
-                    <input
-                      type="date"
-                      id="booking-date"
-                      name="date"
-                      min={new Date().toISOString().split('T')[0]}
-                      required
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                    />
-                    <p id="error-date" class="hidden mt-1.5 text-xs text-red-600">Selecciona una fecha válida.</p>
-                  </div>
-
-                  <div>
-                    <label for="booking-time" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Hora de salida *
-                    </label>
-                    <select
-                      id="booking-time"
-                      name="time"
-                      required
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                    >
-                      <option value="">Selecciona una hora</option>
-                      {timeSlots.map((slot) => (
-                        <option value={slot.value} data-base-label={slot.label}>
-                          {slot.label}
-                        </option>
-                      ))}
-                    </select>
-                    <p id="slotAvailabilityHint" class="mt-1.5 font-mono text-xs text-ink-500">Capacidad máxima por franja: 12 scooters</p>
-                    <p id="error-time" class="hidden mt-1.5 text-xs text-red-600">Selecciona una hora disponible.</p>
-                  </div>
-
-                  <div>
-                    <label class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Scooters (1–10)
-                    </label>
-                    <div class="flex items-center gap-2">
-                      <button
-                        type="button"
-                        id="qtyDecrement"
-                        aria-label="Disminuir scooters"
-                        class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-bold hover:bg-ice-100 transition-colors"
-                      >
-                        −
-                      </button>
-                      <input
-                        type="number"
-                        id="quantity"
-                        name="quantity"
-                        value="1"
-                        min="1"
-                        max="10"
-                        readonly
-                        class="w-full h-11 text-center font-mono font-semibold text-navy-900 border border-slate-200 rounded-xl bg-subtle tabular-price"
-                      />
-                      <button
-                        type="button"
-                        id="qtyIncrement"
-                        aria-label="Aumentar scooters"
-                        class="w-11 h-11 rounded-xl border border-slate-300 bg-white text-navy-900 font-bold hover:bg-ice-100 transition-colors"
-                      >
-                        +
-                      </button>
-                    </div>
-                    <p id="groupDiscountHint" class="mt-1.5 text-xs text-cobalt-600 font-medium hidden">
-                      10% de descuento grupal automático aplicado (5+ scooters)
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Coupon Code Box -->
-                <div class="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div class="flex-1 max-w-sm">
-                    <label for="coupon-code" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Código promocional (opcional · ej. SEGUNDAVUELTA10)
-                    </label>
-                    <div class="flex gap-2">
-                      <input
-                        type="text"
-                        id="coupon-code"
-                        name="coupon"
-                        placeholder="Ej. SEGUNDAVUELTA10"
-                        class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-sm uppercase text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                      />
-                      <button type="button" id="applyCouponBtn" class="btn-outline-blue !px-4 !py-2.5 !text-xs">
-                        Aplicar
-                      </button>
-                    </div>
-                    <p id="couponFeedback" class="mt-1.5 text-xs text-ink-500"></p>
-                  </div>
-
-                  <button type="button" id="toStep2Btn" class="btn-primary-blue">
-                    <span>Continuar al Pre-Check-In</span>
-                    <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- STEP 2 PANEL: Pre-Check-In & Waiver -->
-            <div id="stepPanel2" class="hidden space-y-6">
-              <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h2 class="font-display text-xl font-bold text-navy-900">03. Datos y Pre-Check-In Digital</h2>
-                    <p class="text-xs text-ink-500 mt-0.5">Agiliza tu entrega en Puerta de Oro y reserva tallas de casco.</p>
-                  </div>
-                  <button type="button" id="backToStep1Btn" class="text-xs font-display font-semibold text-cobalt-600 hover:text-navy-900">
-                    ← Cambiar plan o fecha
-                  </button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label for="booking-name" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Nombre completo del titular *
-                    </label>
-                    <input
-                      type="text"
-                      id="booking-name"
-                      name="name"
-                      placeholder="Ej. Laura Martínez"
-                      required
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                    />
-                    <p id="error-name" class="hidden mt-1.5 text-xs text-red-600">Ingresa tu nombre completo.</p>
-                  </div>
-
-                  <div>
-                    <label for="booking-phone" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      WhatsApp / Celular *
-                    </label>
-                    <input
-                      type="tel"
-                      id="booking-phone"
-                      name="phone"
-                      placeholder="+57 300 000 0000"
-                      required
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                    />
-                    <p id="error-phone" class="hidden mt-1.5 text-xs text-red-600">Ingresa un número válido (mínimo 7 dígitos).</p>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                  <div>
-                    <label for="booking-doctype" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Tipo de documento *
-                    </label>
-                    <select
-                      id="booking-doctype"
-                      name="docType"
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                    >
-                      <option value="CC">Cédula de Ciudadanía (CC)</option>
-                      <option value="CE">Cédula de Extranjería (CE)</option>
-                      <option value="Pasaporte">Pasaporte</option>
-                      <option value="TI">Tarjeta de Identidad (TI)</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="booking-docnumber" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Número de documento *
-                    </label>
-                    <input
-                      type="text"
-                      id="booking-docnumber"
-                      name="docNumber"
-                      placeholder="Ej. 1045678912"
-                      required
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-mono text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                    />
-                    <p id="error-docnumber" class="hidden mt-1.5 text-xs text-red-600">Ingresa tu documento (mín. 4 caracteres).</p>
-                  </div>
-
-                  <div>
-                    <label for="booking-email" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                      Correo electrónico (opcional)
-                    </label>
-                    <input
-                      type="email"
-                      id="booking-email"
-                      name="email"
-                      placeholder="correo@ejemplo.com"
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <!-- Dynamic Helmet Sizing per Scooter -->
-                <div class="p-5 rounded-2xl bg-subtle border border-slate-200/80 space-y-3">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="font-display text-sm font-bold text-navy-900">Tallas de casco higienizado</p>
-                    <span class="text-xs text-ink-500">Preparamos un casco por cada scooter</span>
-                  </div>
-                  <div id="helmetSelectorsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
-                </div>
-
-                <div>
-                  <label for="booking-notes" class="block text-xs font-display font-semibold text-ink-600 mb-2">
-                    Notas o preferencias (opcional)
-                  </label>
-                  <textarea
-                    id="booking-notes"
-                    name="notes"
-                    rows="2"
-                    placeholder="Primera vez en scooter, celebración especial o solicitud de Modo Eco..."
-                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-                  ></textarea>
-                </div>
-
-                <!-- Digital Waiver Checkboxes -->
-                <div class="p-5 rounded-2xl bg-ice-50 border border-ice-200 space-y-3">
-                  <p class="font-display text-sm font-bold text-navy-900">Acuerdo de uso seguro en el Malecón</p>
-                  <label class="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" id="waiverAdult" class="mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
-                    <span class="text-xs sm:text-sm text-ink-600 leading-relaxed">
-                      Confirmo ser mayor de edad (o acompañar presencialmente a conductores entre 12 y 17 años durante todo el recorrido).
-                    </span>
-                  </label>
-                  <label class="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" id="waiverRules" class="mt-1 w-4 h-4 rounded border-slate-300 text-cobalt-600 focus:ring-cobalt-600" />
-                    <span class="text-xs sm:text-sm text-ink-600 leading-relaxed">
-                      Acepto usar el casco certificado en todo momento, respetar la velocidad máxima fija de 15 km/h en todo el Malecón y conducir 1 sola persona por scooter.
-                    </span>
-                  </label>
-                  <p id="error-waiver" class="hidden text-xs font-medium text-red-600">
-                    Debes aceptar ambas confirmaciones de seguridad para emitir tu pase digital.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- STEP 3 PANEL: Digital Confirmed Pass & QR -->
-            <div id="stepPanel3" class="hidden">
-              <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-card">
-                <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-slate-100">
-                  <div>
-                    <p class="font-mono text-xs font-semibold text-cobalt-600 mb-1">Reserva guardada en sistema · Pase Oficial</p>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900">Tu pase digital está listo</h2>
-                    <p class="text-sm text-ink-600 mt-1">Presenta este código al llegar a la Estación Puerta de Oro.</p>
-                  </div>
-                  <div class="text-left sm:text-right">
-                    <p class="text-xs text-ink-500">Código de reserva</p>
-                    <p id="passCodeDisplay" class="font-mono text-2xl font-bold text-navy-900 tabular-price"></p>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-7">
-                  <!-- QR SVG Box -->
-                  <div class="md:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-subtle border border-slate-200">
-                    <div id="passQrContainer" class="w-40 h-40 flex items-center justify-center"></div>
-                    <p class="font-mono text-xs text-ink-500 mt-3 text-center">Escaneo rápido en estación</p>
-                  </div>
-
-                  <!-- Pass Details -->
-                  <div class="md:col-span-7 space-y-3 text-sm">
-                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
-                      <span class="text-ink-500">Estado</span>
-                      <span id="passStatusText" class="font-mono font-semibold text-cobalt-600">Pendiente de salida</span>
-                    </div>
-                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
-                      <span class="text-ink-500">Plan / Ruta</span>
-                      <span id="passPlanText" class="font-display font-bold text-navy-900 text-right"></span>
-                    </div>
-                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
-                      <span class="text-ink-500">Fecha y hora</span>
-                      <span id="passDateTimeText" class="font-medium text-navy-900 text-right tabular-price"></span>
-                    </div>
-                    <div class="flex items-center justify-between py-2 border-b border-slate-100">
-                      <span class="text-ink-500">Scooters y cascos</span>
-                      <span id="passUnitsText" class="font-mono font-medium text-navy-900 text-right"></span>
-                    </div>
-                    <div class="flex items-center justify-between py-2">
-                      <span class="text-ink-500">Total a pagar en estación</span>
-                      <span id="passTotalText" class="font-display text-xl font-extrabold text-navy-900 tabular-price"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                  <a
-                    id="passWhatsappShare"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-primary-blue"
-                  >
-                    <i class="bx bxl-whatsapp text-lg"></i>
-                    <span>Enviar copia a nuestro WhatsApp</span>
-                  </a>
-                  <button type="button" id="createAnotherBtn" class="btn-outline-blue">
-                    Hacer otra reserva
-                  </button>
-                </div>
-              </div>
-            </div>
+            <BookingStepPlanAndSlot />
+            <BookingStepCheckin />
+            <BookingConfirmedPass />
           </div>
 
-          <!-- Right Sticky Summary -->
-          <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-navy-900 text-white rounded-3xl p-7 sm:p-8 shadow-elevated">
-            <p class="text-xs font-mono text-sky-400 mb-2">Resumen en tiempo real</p>
-            <h2 class="font-display text-2xl font-bold text-white mb-6">Tu reserva</h2>
-
-            <div class="space-y-3.5 text-sm pb-6 border-b border-white/15">
-              <div class="flex items-center justify-between gap-4">
-                <span class="text-slate-400">Modalidad</span>
-                <span id="summary-plan" class="font-semibold text-white text-right">Sin seleccionar</span>
-              </div>
-              <div class="flex items-center justify-between gap-4">
-                <span class="text-slate-400">Fecha</span>
-                <span id="summary-date" class="font-medium text-slate-200 text-right">—</span>
-              </div>
-              <div class="flex items-center justify-between gap-4">
-                <span class="text-slate-400">Hora</span>
-                <span id="summary-time" class="font-medium text-slate-200 tabular-price text-right">—</span>
-              </div>
-              <div class="flex items-center justify-between gap-4">
-                <span class="text-slate-400">Scooters</span>
-                <span id="summary-qty" class="font-mono font-semibold text-white tabular-price">1</span>
-              </div>
-              <div class="flex items-center justify-between gap-4">
-                <span class="text-slate-400">Subtotal</span>
-                <span id="summary-subtotal" class="font-mono text-slate-200 tabular-price">$0</span>
-              </div>
-              <div id="summaryDiscountRow" class="hidden items-center justify-between gap-4 text-sky-400">
-                <span id="summary-discount-label">Descuento</span>
-                <span id="summary-discount-val" class="font-mono font-semibold tabular-price">-$0</span>
-              </div>
-            </div>
-
-            <div class="py-6 flex items-baseline justify-between gap-4">
-              <span class="font-display font-semibold text-slate-200">Total estimado</span>
-              <span id="summary-total" class="font-display text-3xl font-extrabold text-sky-400 tabular-price">$0 COP</span>
-            </div>
-
-            <div id="bookingFormFeedback" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed"></div>
-
-            <button type="submit" id="submitBookingBtn" class="hidden btn-sky-on-dark w-full">
-              <span>Confirmar y Generar Pase QR</span>
-              <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </button>
-
-            <p id="step1AsideHint" class="text-xs text-slate-300 leading-relaxed bg-white/5 border border-white/10 rounded-xl p-4">
-              Completa la selección de horario en el Paso 01 y haz clic en <strong class="text-white">Continuar al Pre-Check-In</strong> para finalizar y recibir tu QR.
-            </p>
-
-            <p class="text-xs text-slate-400 text-center mt-4 leading-relaxed">
-              Pago en estación (efectivo, Nequi, Daviplata o tarjeta). Cancelación sin costo hasta 2 horas antes.
-            </p>
-          </aside>
+          <BookingSummaryTicket />
         </form>
       </div>
 
       <!-- MODE 2: Pass Lookup Panel -->
-      <div id="lookupModePanel" class="hidden max-w-3xl mx-auto space-y-6">
-        <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-card">
-          <p class="eyebrow-label mb-2">Consulta instantánea</p>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mb-2">Verifica el estado de tu pase digital</h2>
-          <p class="text-sm text-ink-600 mb-6">
-            Ingresa el código emitido al finalizar tu reserva (por ejemplo <span class="font-mono font-semibold text-navy-900">SC-482910</span>) para ver tu horario, QR y tiempo en ruta.
-          </p>
-
-          <form id="passLookupForm" class="flex flex-col sm:flex-row gap-3">
-            <input
-              type="text"
-              id="lookupCodeInput"
-              placeholder="Ej. SC-A4B9K2"
-              class="flex-1 px-4 py-3.5 rounded-xl border border-slate-300 bg-white font-mono text-base uppercase text-navy-900 focus:border-cobalt-600 focus:outline-none"
-            />
-            <button type="submit" class="btn-primary-blue">
-              <span>Buscar pase</span>
-            </button>
-          </form>
-          <p id="lookupError" class="hidden mt-3 text-xs font-medium text-red-600"></p>
-        </div>
-
-        <div id="lookupResultCard" class="hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-card">
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
-            <div>
-              <p class="font-mono text-xs text-cobalt-600 font-semibold">Pase encontrado</p>
-              <h3 id="lookupPlanName" class="font-display text-2xl font-bold text-navy-900 mt-0.5"></h3>
-            </div>
-            <span id="lookupStatusBadge" class="font-mono text-xs font-bold px-3.5 py-2 rounded-xl bg-ice-100 text-cobalt-600"></span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center pt-6">
-            <div class="sm:col-span-5 flex flex-col items-center p-5 rounded-2xl bg-subtle border border-slate-200">
-              <div id="lookupQrContainer" class="w-36 h-36 flex items-center justify-center"></div>
-              <p id="lookupCodeLabel" class="font-mono text-sm font-bold text-navy-900 mt-2"></p>
-            </div>
-            <div class="sm:col-span-7 space-y-3 text-sm">
-              <div class="flex justify-between py-2 border-b border-slate-100">
-                <span class="text-ink-500">Fecha y salida</span>
-                <span id="lookupDateTime" class="font-medium text-navy-900 tabular-price"></span>
-              </div>
-              <div class="flex justify-between py-2 border-b border-slate-100">
-                <span class="text-ink-500">Scooters y cascos</span>
-                <span id="lookupUnits" class="font-mono font-medium text-navy-900"></span>
-              </div>
-              <div class="flex justify-between py-2 border-b border-slate-100">
-                <span class="text-ink-500">Total estimado</span>
-                <span id="lookupTotal" class="font-display font-bold text-navy-900 tabular-price"></span>
-              </div>
-              <div id="lookupTimerRow" class="hidden flex justify-between py-2">
-                <span class="text-ink-500">Tiempo restante en ruta</span>
-                <span id="lookupCountdown" class="font-mono font-bold text-cobalt-600 tabular-price"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <BookingPassLookup />
     </div>
   </section>
 </Layout>
@@ -624,6 +154,16 @@ const timeSlots = [
     type PlanId,
     type PublicPassRecord,
   } from '../lib/bookingService';
+  import {
+    formatCountdown,
+    formatDateEs,
+    formatTime12,
+    getSlotAvailability,
+    PASS_STATUS_LABELS,
+    validateBookingStep1,
+    validateBookingStep2,
+    validatePassCodeFormat,
+  } from '../lib/bookingValidation';
   import { buildPassQrSvg } from '../lib/qrPass';
 
   const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.booking-mode-btn'));
@@ -633,12 +173,14 @@ const timeSlots = [
   const stepPanel1 = document.getElementById('stepPanel1');
   const stepPanel2 = document.getElementById('stepPanel2');
   const stepPanel3 = document.getElementById('stepPanel3');
-  const stepIndicators = Array.from(document.querySelectorAll<HTMLElement>('.step-indicator'));
+  const stepNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-step-item]'));
+  const stepTrackFill = document.getElementById('bookingStepTrackFill');
 
   const form = document.getElementById('bookingForm') as HTMLFormElement | null;
   const radios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="plan"]'));
   const dateInput = document.getElementById('booking-date') as HTMLInputElement | null;
   const timeSelect = document.getElementById('booking-time') as HTMLSelectElement | null;
+  const slotTileBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slot-btn]'));
   const qtyInput = document.getElementById('quantity') as HTMLInputElement | null;
   const decBtn = document.getElementById('qtyDecrement');
   const incBtn = document.getElementById('qtyIncrement');
@@ -646,9 +188,12 @@ const timeSlots = [
   const applyCouponBtn = document.getElementById('applyCouponBtn');
   const couponFeedback = document.getElementById('couponFeedback');
   const groupDiscountHint = document.getElementById('groupDiscountHint');
+  const groupUnlockBar = document.getElementById('groupUnlockBar');
 
   const slotSyncStatus = document.getElementById('slotSyncStatus');
   const slotAvailabilityHint = document.getElementById('slotAvailabilityHint');
+  const summaryCapacityArc = document.getElementById('summaryCapacityArc');
+  const summaryCapacityNum = document.getElementById('summaryCapacityNum');
 
   const nameInput = document.getElementById('booking-name') as HTMLInputElement | null;
   const phoneInput = document.getElementById('booking-phone') as HTMLInputElement | null;
@@ -686,29 +231,6 @@ const timeSlots = [
   let currentStep = 1;
   let lookupTimerHandle: number | null = null;
 
-  const formatTime12 = (time24: string) => {
-    if (!time24) return '—';
-    const [hStr, mStr] = time24.split(':');
-    const h = parseInt(hStr, 10);
-    const ampm = h >= 12 ? 'PM' : 'AM';
-    const h12 = h % 12 || 12;
-    return `${h12}:${mStr} ${ampm}`;
-  };
-
-  const formatDateEs = (isoDate: string) => {
-    if (!isoDate) return '—';
-    const [y, m, d] = isoDate.split('-').map((n) => parseInt(n, 10));
-    const dt = new Date(y, m - 1, d);
-    return dt.toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric', month: 'short' });
-  };
-
-  const statusLabels: Record<string, string> = {
-    pending: 'Pendiente en estación',
-    in_route: 'En ruta en el Malecón',
-    completed: 'Recorrido finalizado',
-    cancelled: 'Cancelada',
-  };
-
   const setBookingMode = (mode: 'create' | 'lookup') => {
     modeBtns.forEach((btn) => {
       const active = btn.getAttribute('data-booking-mode') === mode;
@@ -737,27 +259,18 @@ const timeSlots = [
     submitBookingBtn?.classList.toggle('hidden', step !== 2);
     step1AsideHint?.classList.toggle('hidden', step !== 1);
 
-    stepIndicators.forEach((el, idx) => {
-      const stepNum = idx + 1;
-      const isCurrent = stepNum === step;
-      const isDone = stepNum < step;
-      const labelNum = el.querySelector('span:first-child');
-      const labelTitle = el.querySelector('span:last-child');
-      if (isCurrent) {
-        el.className = 'step-indicator text-left p-2.5 sm:p-3 rounded-xl bg-ice-50 border border-cobalt-600/30 transition-all';
-        if (labelNum) labelNum.className = 'block font-mono text-[11px] font-semibold text-cobalt-600';
-        if (labelTitle) labelTitle.className = 'block font-display text-xs sm:text-sm font-bold text-navy-900 truncate';
-      } else if (isDone) {
-        el.className = 'step-indicator text-left p-2.5 sm:p-3 rounded-xl bg-subtle border border-slate-200 transition-all';
-        if (labelNum) labelNum.className = 'block font-mono text-[11px] font-semibold text-cobalt-600';
-        if (labelTitle) labelTitle.className = 'block font-display text-xs sm:text-sm font-bold text-navy-900 truncate';
-      } else {
-        el.className = 'step-indicator text-left p-2.5 sm:p-3 rounded-xl border border-transparent transition-all';
-        if (labelNum) labelNum.className = 'block font-mono text-[11px] font-semibold text-ink-500';
-        if (labelTitle) labelTitle.className = 'block font-display text-xs sm:text-sm font-bold text-ink-600 truncate';
-      }
+    stepNodes.forEach((node) => {
+      const num = parseInt(node.getAttribute('data-step-item') || '1', 10);
+      const state = num === step ? 'current' : num < step ? 'done' : 'upcoming';
+      node.setAttribute('data-state', state);
     });
-    window.scrollTo({ top: 180, behavior: 'smooth' });
+
+    if (stepTrackFill) {
+      const ratio = step === 1 ? 0.333 : step === 2 ? 0.666 : 1;
+      stepTrackFill.style.transform = `scaleX(${ratio})`;
+    }
+
+    window.scrollTo({ top: 170, behavior: 'smooth' });
   };
 
   const renderHelmetSelectors = () => {
@@ -772,7 +285,7 @@ const timeSlots = [
       label.className = 'block text-[11px] font-mono text-ink-500 mb-1';
       label.textContent = `Scooter ${i + 1}`;
       const sel = document.createElement('select');
-      sel.className = 'helmet-size-select w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none';
+      sel.className = 'helmet-size-select w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none';
       ['S', 'M', 'L'].forEach((sz) => {
         const opt = document.createElement('option');
         opt.value = sz;
@@ -787,27 +300,59 @@ const timeSlots = [
   };
 
   const updateSlotOptionsUI = () => {
-    if (!timeSelect) return;
     const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
-    Array.from(timeSelect.options).forEach((opt) => {
-      if (!opt.value) return;
-      const base = opt.getAttribute('data-base-label') || opt.textContent || opt.value;
-      const booked = slotBookedMap[opt.value] || 0;
-      const remaining = Math.max(0, MAX_UNITS_PER_SLOT - booked);
-      opt.disabled = remaining < qty;
-      opt.textContent = remaining === 0 ? `${base} · Agotado` : `${base} · ${remaining} disp.`;
+    const selectedTime = timeSelect?.value || '';
+
+    if (timeSelect) {
+      Array.from(timeSelect.options).forEach((opt) => {
+        if (!opt.value) return;
+        const avail = getSlotAvailability(opt.value, slotBookedMap, MAX_UNITS_PER_SLOT);
+        opt.disabled = avail.remaining < qty;
+      });
+    }
+
+    slotTileBtns.forEach((btn) => {
+      const slotVal = btn.getAttribute('data-slot-btn') || '';
+      const avail = getSlotAvailability(slotVal, slotBookedMap, MAX_UNITS_PER_SLOT);
+      const canBook = avail.remaining >= qty;
+      const isSelected = slotVal === selectedTime;
+
+      btn.disabled = !canBook;
+      btn.setAttribute('aria-checked', String(isSelected));
+
+      const remEl = btn.querySelector('.slot-rem-text');
+      if (remEl) {
+        remEl.textContent = avail.soldOut ? 'Agotado' : `${avail.remaining} disp.`;
+      }
+      const barEl = btn.querySelector<HTMLElement>('.slot-occ-bar');
+      if (barEl) {
+        const freeRatio = Math.max(0.06, avail.remaining / MAX_UNITS_PER_SLOT);
+        barEl.style.transform = `scaleX(${freeRatio})`;
+      }
     });
 
-    const selectedTime = timeSelect.value;
+    const activeAvail = selectedTime
+      ? getSlotAvailability(selectedTime, slotBookedMap, MAX_UNITS_PER_SLOT)
+      : { remaining: MAX_UNITS_PER_SLOT, maxUnits: MAX_UNITS_PER_SLOT };
+
+    if (summaryCapacityNum) {
+      summaryCapacityNum.textContent = `${activeAvail.remaining}/${MAX_UNITS_PER_SLOT}`;
+    }
+    if (summaryCapacityArc) {
+      const circ = 100.5;
+      const offset = circ * (1 - activeAvail.remaining / MAX_UNITS_PER_SLOT);
+      summaryCapacityArc.setAttribute('stroke-dashoffset', String(offset.toFixed(1)));
+    }
+
     if (selectedTime && slotAvailabilityHint) {
-      const booked = slotBookedMap[selectedTime] || 0;
-      const remaining = Math.max(0, MAX_UNITS_PER_SLOT - booked);
       slotAvailabilityHint.textContent =
-        remaining >= qty
-          ? `Quedan ${remaining} de ${MAX_UNITS_PER_SLOT} scooters disponibles en esta franja`
-          : `Solo quedan ${remaining} scooters disponibles; reduce cantidad o elige otra hora`;
+        activeAvail.remaining >= qty
+          ? `${activeAvail.remaining} de ${MAX_UNITS_PER_SLOT} scooters libres en esta franja`
+          : `Solo quedan ${activeAvail.remaining} scooters; reduce cantidad o elige otra hora`;
       slotAvailabilityHint.className =
-        remaining >= qty ? 'mt-1.5 font-mono text-xs text-cobalt-600' : 'mt-1.5 font-mono text-xs text-red-600';
+        activeAvail.remaining >= qty
+          ? 'font-mono text-xs text-cobalt-600 tabular-nums'
+          : 'font-mono text-xs text-red-600 tabular-nums';
     }
   };
 
@@ -820,7 +365,7 @@ const timeSlots = [
       if (slotSyncStatus) slotSyncStatus.textContent = 'Cupos sincronizados en vivo';
     } catch {
       slotBookedMap = {};
-      if (slotSyncStatus) slotSyncStatus.textContent = 'Capacidad estándar (12 unidades)';
+      if (slotSyncStatus) slotSyncStatus.textContent = 'Capacidad estándar (12 scooters)';
     }
     updateSlotOptionsUI();
   };
@@ -828,7 +373,17 @@ const timeSlots = [
   const updateSummary = () => {
     const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
     if (qtyInput) qtyInput.value = String(qty);
-    groupDiscountHint?.classList.toggle('hidden', qty < 5);
+
+    if (groupUnlockBar) {
+      const ratio = Math.min(1, qty / 5);
+      groupUnlockBar.style.transform = `scaleX(${ratio})`;
+    }
+    if (groupDiscountHint) {
+      groupDiscountHint.textContent =
+        qty >= 5
+          ? '10% de descuento grupal automático desbloqueado'
+          : `Agrega ${5 - qty} ${5 - qty === 1 ? 'scooter más' : 'más'} para 10% automático`;
+    }
 
     const planId = (selectedRadio?.value || '40min') as PlanId;
     const planName = selectedRadio?.getAttribute('data-name') || 'Sin seleccionar';
@@ -855,41 +410,52 @@ const timeSlots = [
     updateSlotOptionsUI();
   };
 
-  const validateStep1 = (): boolean => {
-    let valid = true;
-    const dateVal = dateInput?.value || '';
+  const runStep1Validation = (): boolean => {
     const timeVal = timeSelect?.value || '';
-    const qty = parseInt(qtyInput?.value || '1', 10);
+    const result = validateBookingStep1({
+      planId: selectedRadio?.value || '',
+      date: dateInput?.value || '',
+      time: timeVal,
+      qty: parseInt(qtyInput?.value || '1', 10),
+      bookedInSlot: timeVal ? slotBookedMap[timeVal] || 0 : 0,
+      maxUnits: MAX_UNITS_PER_SLOT,
+    });
 
-    if (!selectedRadio) {
-      document.getElementById('error-plan')?.classList.remove('hidden');
-      valid = false;
+    const errPlan = document.getElementById('error-plan');
+    const errDate = document.getElementById('error-date');
+    const errTime = document.getElementById('error-time');
+
+    errPlan?.classList.toggle('hidden', !result.errors.plan);
+    errDate?.classList.toggle('hidden', !result.errors.date);
+    if (errTime) {
+      if (result.errors.time) errTime.textContent = result.errors.time;
+      errTime.classList.toggle('hidden', !result.errors.time);
     }
-    if (!dateVal) {
-      document.getElementById('error-date')?.classList.remove('hidden');
-      valid = false;
-    }
-    if (!timeVal) {
-      document.getElementById('error-time')?.classList.remove('hidden');
-      valid = false;
-    } else {
-      const remaining = Math.max(0, MAX_UNITS_PER_SLOT - (slotBookedMap[timeVal] || 0));
-      if (remaining < qty) {
-        document.getElementById('error-time')?.classList.remove('hidden');
-        valid = false;
-      }
-    }
-    return valid;
+
+    return result.valid;
   };
 
   // Hydrate URL params & localStorage recent pass
   const params = new URLSearchParams(window.location.search);
   const paramPlan = params.get('plan');
   const paramQty = parseInt(params.get('qty') || '1', 10);
+  const paramCoupon = params.get('coupon');
   const paramPass = params.get('codigo');
 
   if (!Number.isNaN(paramQty) && qtyInput) {
     qtyInput.value = String(Math.min(10, Math.max(1, paramQty)));
+  }
+
+  if (paramCoupon && couponInput) {
+    const upper = paramCoupon.trim().toUpperCase();
+    if (upper === 'SEGUNDAVUELTA10' || upper === 'MALECON15') {
+      couponInput.value = upper;
+      appliedCoupon = upper;
+      if (couponFeedback) {
+        couponFeedback.textContent = `Cupón ${upper} aplicado correctamente.`;
+        couponFeedback.className = 'mt-1.5 text-xs font-semibold text-cobalt-600';
+      }
+    }
   }
 
   const defaultPlan = radios.find((r) => r.value === paramPlan) || radios.find((r) => r.value === '40min');
@@ -926,9 +492,14 @@ const timeSlots = [
     refreshSlotAvailability();
   });
 
-  timeSelect?.addEventListener('change', () => {
-    document.getElementById('error-time')?.classList.add('hidden');
-    updateSummary();
+  slotTileBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const val = btn.getAttribute('data-slot-btn') || '';
+      if (timeSelect) timeSelect.value = val;
+      document.getElementById('error-time')?.classList.add('hidden');
+      updateSummary();
+    });
   });
 
   decBtn?.addEventListener('click', () => {
@@ -963,7 +534,7 @@ const timeSlots = [
     } else {
       appliedCoupon = '';
       if (couponFeedback) {
-        couponFeedback.textContent = 'Código no reconocido. Prueba SEGUNDAVUELTA10.';
+        couponFeedback.textContent = 'Código no reconocido. Prueba SEGUNDAVUELTA10 o MALECON15.';
         couponFeedback.className = 'mt-1.5 text-xs text-red-600';
       }
     }
@@ -971,7 +542,7 @@ const timeSlots = [
   });
 
   toStep2Btn?.addEventListener('click', () => {
-    if (!validateStep1()) {
+    if (!runStep1Validation()) {
       if (feedbackEl) {
         feedbackEl.textContent = 'Selecciona fecha y una franja horaria con cupos disponibles.';
         feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
@@ -993,7 +564,7 @@ const timeSlots = [
 
   document.querySelectorAll('[data-step-jump="2"]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (currentStep === 1 && validateStep1()) setStep(2);
+      if (currentStep === 1 && runStep1Validation()) setStep(2);
     });
   });
 
@@ -1013,7 +584,7 @@ const timeSlots = [
 
     if (codeEl) codeEl.textContent = pass.code;
     if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
-    if (statusEl) statusEl.textContent = statusLabels[pass.status] || pass.status;
+    if (statusEl) statusEl.textContent = PASS_STATUS_LABELS[pass.status] || pass.status;
     if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
     if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
     if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos: ${pass.helmetSizes.join(', ')}`;
@@ -1033,9 +604,26 @@ const timeSlots = [
     }
   };
 
+  document.getElementById('copyPassCodeBtn')?.addEventListener('click', async () => {
+    const code = document.getElementById('passCodeDisplay')?.textContent?.trim() || '';
+    const hint = document.getElementById('copyPassCodeHint');
+    if (!code) return;
+    try {
+      await navigator.clipboard?.writeText(code);
+    } catch {
+      // ignore
+    }
+    if (hint) {
+      hint.textContent = 'Código copiado';
+      window.setTimeout(() => {
+        hint.textContent = '';
+      }, 2200);
+    }
+  });
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!validateStep1()) {
+    if (!runStep1Validation()) {
       setStep(1);
       return;
     }
@@ -1046,30 +634,21 @@ const timeSlots = [
     const email = (emailInput?.value || '').trim();
     const notes = (notesInput?.value || '').trim();
     const docType = (docTypeSelect?.value || 'CC') as 'CC' | 'CE' | 'Pasaporte' | 'TI';
-    const adultOk = Boolean(waiverAdult?.checked);
-    const rulesOk = Boolean(waiverRules?.checked);
 
-    let hasErr = false;
-    if (name.length < 2) {
-      document.getElementById('error-name')?.classList.remove('hidden');
-      hasErr = true;
-    }
-    if (phone.replace(/\D/g, '').length < 7) {
-      document.getElementById('error-phone')?.classList.remove('hidden');
-      hasErr = true;
-    }
-    if (docNum.length < 4) {
-      document.getElementById('error-docnumber')?.classList.remove('hidden');
-      hasErr = true;
-    }
-    if (!adultOk || !rulesOk) {
-      document.getElementById('error-waiver')?.classList.remove('hidden');
-      hasErr = true;
-    } else {
-      document.getElementById('error-waiver')?.classList.add('hidden');
-    }
+    const step2Check = validateBookingStep2({
+      name,
+      phone,
+      docNumber: docNum,
+      adultConfirmed: Boolean(waiverAdult?.checked),
+      waiverAccepted: Boolean(waiverRules?.checked),
+    });
 
-    if (hasErr) {
+    document.getElementById('error-name')?.classList.toggle('hidden', !step2Check.errors.name);
+    document.getElementById('error-phone')?.classList.toggle('hidden', !step2Check.errors.phone);
+    document.getElementById('error-docnumber')?.classList.toggle('hidden', !step2Check.errors.docNumber);
+    document.getElementById('error-waiver')?.classList.toggle('hidden', !step2Check.errors.waiver);
+
+    if (!step2Check.valid) {
       if (feedbackEl) {
         feedbackEl.textContent = 'Completa tus datos de pre-check-in y acepta el acuerdo de uso.';
         feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
@@ -1151,14 +730,14 @@ const timeSlots = [
   const lookupResultCard = document.getElementById('lookupResultCard');
 
   const performLookup = async (rawCode: string) => {
-    const code = rawCode.trim().toUpperCase();
+    const check = validatePassCodeFormat(rawCode);
     lookupError?.classList.add('hidden');
     if (lookupTimerHandle) {
       window.clearInterval(lookupTimerHandle);
       lookupTimerHandle = null;
     }
 
-    if (!/^SC-[A-Z0-9]+$/.test(code)) {
+    if (!check.valid) {
       if (lookupError) {
         lookupError.textContent = 'Ingresa un código válido con formato SC-XXXXXX.';
         lookupError.classList.remove('hidden');
@@ -1168,10 +747,10 @@ const timeSlots = [
     }
 
     try {
-      const pass = await lookupPublicPass(code);
+      const pass = await lookupPublicPass(check.normalized);
       if (!pass) {
         if (lookupError) {
-          lookupError.textContent = `No encontramos un pase activo con el código ${code}.`;
+          lookupError.textContent = `No encontramos un pase activo con el código ${check.normalized}.`;
           lookupError.classList.remove('hidden');
         }
         lookupResultCard?.classList.add('hidden');
@@ -1189,7 +768,7 @@ const timeSlots = [
       const countdownEl = document.getElementById('lookupCountdown');
 
       if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
-      if (statusEl) statusEl.textContent = statusLabels[pass.status] || pass.status;
+      if (statusEl) statusEl.textContent = PASS_STATUS_LABELS[pass.status] || pass.status;
       if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
       if (codeEl) codeEl.textContent = pass.code;
       if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
@@ -1201,9 +780,7 @@ const timeSlots = [
         const endMs = pass.endsAt.toMillis();
         const tick = () => {
           const remSec = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
-          const mins = Math.floor(remSec / 60);
-          const secs = remSec % 60;
-          countdownEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+          countdownEl.textContent = formatCountdown(remSec);
         };
         tick();
         lookupTimerHandle = window.setInterval(tick, 1000);

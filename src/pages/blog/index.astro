@@ -1,13 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ActionButton from '../../components/ActionButton.astro';
-import { BLOG_POSTS } from '../../data/catalog';
+import SubpageHero from '../../components/SubpageHero.astro';
+import { BLOG_POSTS, MEDIA } from '../../data/catalog';
+import { formatSpanishDate } from '../../lib/supportTools';
+
+const categories = Array.from(new Set(BLOG_POSTS.map((p) => p.category)));
 
 const blogSchema = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
   name: 'Blog de ScooterCoop',
-  description: 'Consejos, rutas turísticas y guía completa para explorar el Malecón de Barranquilla en scooter eléctrico.',
+  description: 'Consejos, rutas turísticas y guía completa para explorar el Gran Malecón de Barranquilla en scooter eléctrico.',
   url: 'https://scootercoop.com/blog',
   publisher: {
     '@type': 'Organization',
@@ -27,68 +31,193 @@ const blogSchema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
 
-  <!-- Hero -->
-  <section class="bg-navy-900 text-white py-20 border-b border-navy-800">
-    <div class="editorial-container max-w-4xl text-center" data-reveal>
-      <p class="text-xs font-mono font-semibold text-sky-400 mb-4">Editorial · Barranquilla</p>
-      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5">
-        Guías del Malecón
-      </h1>
-      <p class="text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-        Consejos prácticos, puntos turísticos imperdibles y todo lo que necesitas para aprovechar tu recorrido en scooter eléctrico.
-      </p>
-    </div>
-  </section>
+  <SubpageHero
+    breadcrumb="Blog"
+    eyebrow="Editorial · Gran Malecón del Río"
+    title="Guías y crónicas del Malecón"
+    subtitle="Rutas de norte a sur, mejores horarios frente a la brisa del Magdalena y todo lo que necesitas para aprovechar tu paseo en scooter eléctrico."
+    align="left"
+    image={MEDIA.maleconAerial}
+    imageAlt="Vista panorámica del Gran Malecón del Río en Barranquilla"
+  />
 
-  <!-- Articles Grid -->
-  <section class="py-20 bg-canvas">
+  <section class="py-16 lg:py-20 bg-canvas">
     <div class="editorial-container">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {BLOG_POSTS.map((post, idx) => (
-          <article class="surface-card overflow-hidden flex flex-col justify-between" data-reveal style={`transition-delay: ${idx * 80}ms`}>
-            <a href={`/blog/${post.slug}`} class="group block flex-1">
-              <div class="aspect-[16/9] media-fallback overflow-hidden">
+      <!-- Filter Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-slate-200/80" data-reveal>
+        <div
+          class="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/80"
+          role="group"
+          aria-label="Filtrar artículos por tema"
+        >
+          <button
+            type="button"
+            data-blog-cat="all"
+            aria-pressed="true"
+            class="blog-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0 transition-colors"
+          >
+            Todos
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-blog-cat={cat}
+              aria-pressed="false"
+              class="blog-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0 transition-colors"
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <p id="blogCountLabel" class="font-mono text-xs text-ink-500 tabular-price whitespace-nowrap">
+          {BLOG_POSTS.length} artículos publicados
+        </p>
+      </div>
+
+      <!-- Asymmetric Editorial Grid (Featured Lead + 3-Col Row) -->
+      <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {BLOG_POSTS.map((post, idx) => {
+          const isLead = idx === 0;
+          return (
+            <article
+              data-blog-card
+              data-blog-category={post.category}
+              data-is-lead={isLead ? 'true' : 'false'}
+              class:list={[
+                'surface-card overflow-hidden flex flex-col justify-between group',
+                isLead && 'md:col-span-3 md:grid md:grid-cols-12 md:items-stretch',
+              ]}
+              data-reveal
+              style={`transition-delay: ${idx * 70}ms`}
+            >
+              <a
+                href={`/blog/${post.slug}`}
+                class:list={[
+                  'block overflow-hidden media-fallback relative',
+                  isLead ? 'md:col-span-7 aspect-[16/10] md:aspect-auto md:h-full' : 'aspect-[16/10]',
+                ]}
+              >
                 <img
                   src={post.image}
                   alt={post.title}
-                  loading="lazy"
+                  loading={isLead ? 'eager' : 'lazy'}
                   referrerPolicy="no-referrer"
                   class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
                 />
-              </div>
-              <div class="p-7">
-                <div class="flex flex-wrap items-center gap-2 text-xs text-ink-500 mb-3">
-                  <span class="font-semibold text-cobalt-600">{post.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <time datetime={post.date}>
-                    {new Date(post.date).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}
-                  </time>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readTime}</span>
-                </div>
-                <h2 class="font-display text-2xl font-bold text-navy-900 group-hover:text-cobalt-600 transition-colors mb-3">
-                  {post.title}
-                </h2>
-                <p class="text-sm sm:text-base text-ink-600 leading-relaxed">
-                  {post.excerpt}
-                </p>
-              </div>
-            </a>
-            <div class="px-7 pb-7">
-              <a href={`/blog/${post.slug}`} class="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-cobalt-600 hover:text-navy-900">
-                <span>Leer artículo completo</span>
-                <i class="bx bx-right-arrow-alt text-lg"></i>
               </a>
-            </div>
-          </article>
-        ))}
+
+              <div
+                class:list={[
+                  'flex flex-col justify-between',
+                  isLead ? 'md:col-span-5 p-7 sm:p-9 lg:p-10' : 'p-6 sm:p-7 flex-1',
+                ]}
+              >
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 text-xs text-ink-500 mb-3">
+                    <span class="font-semibold text-cobalt-600">{post.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <time datetime={post.date}>{formatSpanishDate(post.date, 'short')}</time>
+                    <span aria-hidden="true">·</span>
+                    <span>{post.readTime}</span>
+                  </div>
+
+                  <h2
+                    class:list={[
+                      'font-display font-bold text-navy-900 group-hover:text-cobalt-600 transition-colors mb-3 text-balance',
+                      isLead ? 'text-2xl sm:text-3xl leading-tight' : 'text-xl leading-snug',
+                    ]}
+                  >
+                    <a href={`/blog/${post.slug}`}>{post.title}</a>
+                  </h2>
+
+                  <p class="text-sm sm:text-base text-ink-600 leading-relaxed">
+                    {post.excerpt}
+                  </p>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-200/70">
+                  <a
+                    href={`/blog/${post.slug}`}
+                    class="inline-flex items-center gap-2 font-display text-sm font-semibold text-cobalt-600 hover:text-navy-900 transition-colors"
+                  >
+                    <span>Leer artículo completo</span>
+                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      <div class="mt-16 text-center" data-reveal>
-        <ActionButton href="/reservas" variant="primary" size="lg">
+      <!-- Closing Invitation Band -->
+      <div
+        class="mt-16 rounded-3xl bg-navy-950 text-white p-8 sm:p-10 border border-navy-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
+        data-reveal
+      >
+        <div>
+          <p class="font-mono text-xs text-sky-400 mb-1.5">Estación Puerta de Oro · Km 0.0</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+            Lleva estas guías a la pista del Malecón
+          </h2>
+          <p class="text-sm text-slate-300 max-w-xl">
+            Reserva tu scooter de pie con casco certificado, velocidad fija de 15 km/h y pase QR inmediato.
+          </p>
+        </div>
+        <ActionButton href="/reservas" variant="sky" size="lg" class="shrink-0">
           Reservar Tour en el Malecón
         </ActionButton>
       </div>
     </div>
   </section>
 </Layout>
+
+<script>
+  const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.blog-cat-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
+  const countLabel = document.getElementById('blogCountLabel');
+
+  const setActiveCategory = (category: string) => {
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const cardCat = card.getAttribute('data-blog-category') || '';
+      const isLead = card.getAttribute('data-is-lead') === 'true';
+      const show = category === 'all' || cardCat === category;
+      card.classList.toggle('hidden', !show);
+
+      // Keep lead full-width only when viewing all articles
+      if (isLead) {
+        const expandLead = category === 'all';
+        card.classList.toggle('md:col-span-3', expandLead);
+        card.classList.toggle('md:grid', expandLead);
+        card.classList.toggle('md:grid-cols-12', expandLead);
+      }
+
+      if (show) visible += 1;
+    });
+
+    if (countLabel) {
+      countLabel.textContent =
+        visible === 1 ? '1 artículo publicado' : `${visible} artículos publicados`;
+    }
+  };
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-blog-cat') || 'all';
+      catButtons.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.className = active
+          ? 'blog-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0 transition-colors'
+          : 'blog-cat-btn px-3.5 py-2 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0 transition-colors';
+      });
+      setActiveCategory(cat);
+    });
+  });
+</script>

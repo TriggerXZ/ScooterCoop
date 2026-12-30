@@ -1,0 +1,488 @@
+---
+interface Props {
+  compact?: boolean;
+  surface?: 'canvas' | 'subtle';
+}
+
+const { compact = false, surface = 'subtle' } = Astro.props;
+
+const hotspots = [
+  {
+    id: 'cockpit',
+    number: '01',
+    shortLabel: 'Tablero 15 km/h',
+    title: 'Cabina LED con tope seguro de 15 km/h',
+    metric: '15 km/h',
+    metricLabel: 'Velocidad máxima controlada',
+    description:
+      'Pantalla nítida de alto contraste visible bajo el sol del Caribe. Aceleración progresiva suave y limitador electrónico calibrado para convivir con peatones.',
+    details: ['Lectura de velocidad y carga en tiempo real', 'Faro frontal LED gran angular automático', 'Timbre acústico y puños ergonómicos antideslizantes'],
+    xPct: 69.8,
+    yPct: 22.4,
+    svgX: 475,
+    svgY: 76,
+  },
+  {
+    id: 'battery',
+    number: '02',
+    shortLabel: 'Batería 75 km',
+    title: 'Núcleo de litio de 75 km de autonomía real',
+    metric: '75 km',
+    metricLabel: 'Alcance real por carga',
+    description:
+      'Batería 48V encapsulada dentro de la plataforma de aluminio marino con centro de gravedad bajo. Permite recorrer el Malecón de ida y vuelta múltiples veces sin preocupación.',
+    details: ['Gestión inteligente BMS con protección térmica', 'Verificación >85% de carga antes de cada entrega', 'Cero emisiones directas y rodaje silencioso'],
+    xPct: 45.7,
+    yPct: 71.8,
+    svgX: 311,
+    svgY: 244,
+  },
+  {
+    id: 'brakes',
+    number: '03',
+    shortLabel: 'Freno E-ABS',
+    title: 'Doble frenado regenerativo E-ABS + disco',
+    metric: 'Doble',
+    metricLabel: 'Sistema de frenado independiente',
+    description:
+      'Combina freno motor electrónico progresivo con disco mecánico ventilado y luz de freno trasera reactiva, ofreciendo detenciones suaves sin bloqueos bruscos.',
+    details: ['Recuperación parcial de energía al desacelerar', 'Luz trasera stop de alta visibilidad al atardecer', 'Inspección mecánica previa a cada turno'],
+    xPct: 24.7,
+    yPct: 73.5,
+    svgX: 168,
+    svgY: 250,
+  },
+  {
+    id: 'suspension',
+    number: '04',
+    shortLabel: 'Suspensión 10.5"',
+    title: 'Ruedas antipinchazos y doble amortiguación',
+    metric: '10.5"',
+    metricLabel: 'Llantas de alto agarre',
+    description:
+      'Neumáticos anchos con cámara sellante y horquilla amortiguada que absorben juntas de adoquín y rampas del Gran Malecón para un deslizamiento cómodo y estable.',
+    details: ['Estabilidad superior en curvas y brisa lateral', 'Plataforma ancha con recubrimiento antideslizante', 'Capacidad certificada hasta 125 kg en Travesía Pro'],
+    xPct: 71.5,
+    yPct: 73.5,
+    svgX: 486,
+    svgY: 250,
+  },
+];
+
+const initial = hotspots[0];
+---
+
+<section
+  class:list={[
+    surface === 'subtle' ? 'bg-subtle border-y border-slate-200/80' : 'bg-canvas',
+    compact ? 'py-16 lg:py-20' : 'py-20 lg:py-24',
+  ]}
+>
+  <div class="editorial-container">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-3">Ingeniería interactiva · Flota ScooterCoop</p>
+        <h2 class="section-heading">Explora cada detalle técnico de nuestros scooters</h2>
+      </div>
+      <p class="text-sm text-ink-600 max-w-md leading-relaxed">
+        Toca cualquier punto sobre el plano interactivo para descubrir cómo combinamos autonomía de 75 km y velocidad controlada de 15 km/h.
+      </p>
+    </div>
+
+    <div
+      class="rounded-3xl bg-navy-950 text-white border border-navy-800 shadow-elevated overflow-hidden"
+      data-scooter-inspector
+      data-reveal="curtain"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <!-- Left Interactive Vector Blueprint Stage -->
+        <div class="lg:col-span-7 relative p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+          <!-- Subtle Architectural Radial Glow -->
+          <div
+            class="absolute inset-0 pointer-events-none opacity-60"
+            style="background: radial-gradient(circle at 52% 54%, rgba(14, 165, 233, 0.14), transparent 62%);"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span class="font-mono text-xs text-sky-400">Plano interactivo · Perfil eléctrico</span>
+            <span class="font-mono text-xs text-slate-400 tabular-price">Chasis aluminio marino · 15 km/h · 75 km</span>
+          </div>
+
+          <!-- Precision SVG Scooter Stage + Accessible Hotspot Buttons -->
+          <div class="relative z-10 w-full aspect-[2/1] my-2 select-none">
+            <svg
+              viewBox="0 0 680 340"
+              class="w-full h-full overflow-visible"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="scBeamGrad" x1="0" y1="0" x2="1" y2="0.2">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="scDeckGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#1D4ED8" />
+                  <stop offset="50%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#1D4ED8" />
+                </linearGradient>
+                <linearGradient id="scGroundGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle Architectural Grid Lines -->
+              <g stroke="rgba(148,163,184,0.1)" stroke-width="1">
+                <line x1="24" y1="75" x2="656" y2="75" stroke-dasharray="4 6" />
+                <line x1="24" y1="165" x2="656" y2="165" stroke-dasharray="4 6" />
+                <line x1="24" y1="255" x2="656" y2="255" stroke-dasharray="4 6" />
+                <line x1="168" y1="30" x2="168" y2="305" stroke-dasharray="4 6" />
+                <line x1="486" y1="30" x2="486" y2="305" stroke-dasharray="4 6" />
+              </g>
+
+              <!-- Ground plane reflection -->
+              <line x1="40" y1="296" x2="640" y2="296" stroke="url(#scGroundGrad)" stroke-width="2" />
+
+              <!-- Headlight luminous cone -->
+              <polygon points="484,88 648,128 648,186 480,104" fill="url(#scBeamGrad)" />
+
+              <!-- Flowing breeze vectors -->
+              <path d="M40 120 H120 M64 148 H138 M48 186 H102" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.55" class="ae-dash-flow" />
+
+              <!-- Rear Fender & Tail Stop Light -->
+              <path
+                d="M126 218 C 142 194, 186 194, 206 222"
+                fill="none"
+                stroke="#94A3B8"
+                stroke-width="6"
+                stroke-linecap="round"
+                class="ae-svg-draw"
+                style="--dash-len: 120;"
+              />
+              <circle cx="127" cy="216" r="4" fill="#38BDF8" />
+
+              <!-- Main Sculpted Platform Deck -->
+              <path
+                d="M196 244 H422 L448 224"
+                fill="none"
+                stroke="#F8FAFC"
+                stroke-width="16"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="ae-svg-draw"
+                style="--dash-len: 300;"
+              />
+
+              <!-- Highlighted Lithium 75 km Battery Core inside Deck -->
+              <g data-svg-part="battery" class="transition-opacity duration-300 opacity-80">
+                <rect x="218" y="238" width="186" height="12" rx="6" fill="#0B1F3A" stroke="#38BDF8" stroke-width="1.4" />
+                <rect x="226" y="241.5" width="38" height="5" rx="2.5" fill="url(#scDeckGrad)" class="ae-bat-bar ae-bat-bar-1" />
+                <rect x="270" y="241.5" width="38" height="5" rx="2.5" fill="url(#scDeckGrad)" class="ae-bat-bar ae-bat-bar-2" />
+                <rect x="314" y="241.5" width="38" height="5" rx="2.5" fill="url(#scDeckGrad)" class="ae-bat-bar ae-bat-bar-3" />
+                <rect x="358" y="241.5" width="38" height="5" rx="2.5" fill="#38BDF8" class="ae-bat-bar ae-bat-bar-4" />
+              </g>
+
+              <!-- Steering Stem & Folding Neck -->
+              <path
+                d="M446 226 L474 78"
+                fill="none"
+                stroke="#E2E8F0"
+                stroke-width="11"
+                stroke-linecap="round"
+                class="ae-svg-draw ae-svg-draw-delay"
+                style="--dash-len: 170;"
+              />
+              <path
+                d="M448 214 L472 90"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                opacity="0.7"
+              />
+
+              <!-- Animated Battery-to-Hub Energy Conduit Flow -->
+              <path
+                d="M236 244 H422 L448 224 L486 250"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity="0.82"
+                class="ae-energy-pulse"
+              />
+
+              <!-- Cockpit Handlebar & Headlight Housing -->
+              <g data-svg-part="cockpit" class="transition-opacity duration-300">
+                <path
+                  d="M436 80 L476 76 L504 82"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <rect x="462" y="64" width="26" height="10" rx="5" fill="#0EA5E9" />
+                <circle cx="484" cy="95" r="6" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2" />
+              </g>
+
+              <!-- Front Fork & Dual Suspension Strut -->
+              <g data-svg-part="suspension" class="transition-opacity duration-300">
+                <path
+                  d="M454 218 L486 250"
+                  fill="none"
+                  stroke="#38BDF8"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M460 198 C 482 194, 504 206, 514 226"
+                  fill="none"
+                  stroke="#94A3B8"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </g>
+
+              <!-- Rear Wheel + Disc Brake Rotor -->
+              <g transform="translate(168, 250)" data-svg-part="brakes">
+                <circle r="43" fill="none" stroke="#1E293B" stroke-width="12" />
+                <circle r="43" fill="none" stroke="#E2E8F0" stroke-width="2.4" />
+                <circle r="31" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.7" />
+                <g class="ae-wheel-spin">
+                  <line x1="-26" y1="0" x2="26" y2="0" stroke="#94A3B8" stroke-width="2.2" />
+                  <line x1="0" y1="-26" x2="0" y2="26" stroke="#94A3B8" stroke-width="2.2" />
+                  <line x1="-18" y1="-18" x2="18" y2="18" stroke="#38BDF8" stroke-width="1.6" />
+                  <line x1="-18" y1="18" x2="18" y2="-18" stroke="#38BDF8" stroke-width="1.6" />
+                </g>
+                <circle r="11" fill="#0B1F3A" stroke="#38BDF8" stroke-width="2.5" />
+                <circle r="4" fill="#38BDF8" />
+              </g>
+
+              <!-- Front Wheel + Hub Motor -->
+              <g transform="translate(486, 250)" data-svg-part="suspension">
+                <circle r="43" fill="none" stroke="#1E293B" stroke-width="12" />
+                <circle r="43" fill="none" stroke="#E2E8F0" stroke-width="2.4" />
+                <circle r="31" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.7" />
+                <g class="ae-wheel-spin">
+                  <line x1="-26" y1="0" x2="26" y2="0" stroke="#94A3B8" stroke-width="2.2" />
+                  <line x1="0" y1="-26" x2="0" y2="26" stroke="#94A3B8" stroke-width="2.2" />
+                  <line x1="-18" y1="-18" x2="18" y2="18" stroke="#38BDF8" stroke-width="1.6" />
+                  <line x1="-18" y1="18" x2="18" y2="-18" stroke="#38BDF8" stroke-width="1.6" />
+                </g>
+                <circle r="13" fill="#1D4ED8" stroke="#38BDF8" stroke-width="2.5" />
+                <circle r="4.5" fill="#FFFFFF" />
+              </g>
+
+              <!-- Dynamic Active Target Focus Reticle -->
+              <g
+                id="inspectorTargetReticle"
+                style="transform: translate(475px, 76px); transition: transform 460ms cubic-bezier(0.19, 1, 0.22, 1);"
+              >
+                <circle r="24" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7" class="ae-hud-spin" />
+                <circle r="32" fill="none" stroke="#38BDF8" stroke-width="1" opacity="0.3" />
+              </g>
+
+              <!-- Dimension Baseline Annotations -->
+              <g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">
+                <text x="168" y="324" text-anchor="middle">E-ABS + DISCO</text>
+                <text x="328" y="324" text-anchor="middle" fill="#38BDF8">AUTONOMÍA 75 KM</text>
+                <text x="486" y="324" text-anchor="middle">10.5" ANTIPINCHAZOS</text>
+              </g>
+            </svg>
+
+            <!-- Accessible Interactive Hotspot Buttons Overlaid on Blueprint -->
+            {hotspots.map((spot, idx) => (
+              <button
+                type="button"
+                data-hotspot-btn={spot.id}
+                data-hotspot-payload={JSON.stringify(spot)}
+                aria-label={`Inspeccionar ${spot.shortLabel}`}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                style={`left: ${spot.xPct}%; top: ${spot.yPct}%;`}
+                class:list={[
+                  'inspector-pin absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-300 focus-visible:outline-white',
+                  idx === 0
+                    ? 'bg-sky-400 text-navy-950 ring-4 ring-sky-400/35 scale-110 shadow-lg'
+                    : 'bg-navy-900/90 text-sky-300 border border-sky-400/70 hover:scale-110 hover:bg-sky-400 hover:text-navy-950',
+                ]}
+              >
+                {spot.number}
+              </button>
+            ))}
+          </div>
+
+          <!-- Quick Selector Strip -->
+          <div class="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-4 border-t border-white/10" role="tablist" aria-label="Componentes del scooter">
+            {hotspots.map((spot, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-hotspot-tab={spot.id}
+                class:list={[
+                  'inspector-tab px-3 py-2.5 rounded-xl text-xs font-display font-semibold text-left transition-all whitespace-nowrap truncate',
+                  idx === 0
+                    ? 'bg-sky-400 text-navy-950'
+                    : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white',
+                ]}
+              >
+                <span class="font-mono opacity-75 mr-1.5">{spot.number}</span>
+                {spot.shortLabel}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right Specification Readout Panel -->
+        <div class="lg:col-span-5 p-7 sm:p-9 lg:p-10 bg-navy-900/65 flex flex-col justify-between">
+          <div id="inspectorDetailPane">
+            <div class="flex items-baseline justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+              <div>
+                <p id="inspectorNumber" class="font-mono text-xs text-sky-400 mb-1">Componente {initial.number} de 04</p>
+                <p id="inspectorMetricLabel" class="text-xs text-slate-400">{initial.metricLabel}</p>
+              </div>
+              <p id="inspectorMetric" class="font-mono text-3xl font-bold text-white tabular-price">{initial.metric}</p>
+            </div>
+
+            <h3 id="inspectorTitle" class="font-display text-2xl font-bold text-white mb-3 leading-snug">
+              {initial.title}
+            </h3>
+            <p id="inspectorDesc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+              {initial.description}
+            </p>
+
+            <ul id="inspectorList" class="space-y-2.5 mb-8">
+              {initial.details.map((detail) => (
+                <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                  <svg class="w-4 h-4 text-sky-400 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m5 12 5 5L20 7" />
+                  </svg>
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-xs text-slate-400">Inducción práctica de 5 min incluida</span>
+            <a href="/reservas" class="btn-sky-on-dark !px-5 !py-3 !text-sm">
+              <span>Probar en el Malecón</span>
+              <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path class="btn-arrow-shaft" d="M5 12h14" />
+                <path class="btn-arrow-head" d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const roots = document.querySelectorAll('[data-scooter-inspector]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    roots.forEach((root) => {
+      const pins = Array.from(root.querySelectorAll('.inspector-pin'));
+      const tabs = Array.from(root.querySelectorAll('.inspector-tab'));
+      const detailPane = root.querySelector('#inspectorDetailPane');
+      const elNum = root.querySelector('#inspectorNumber');
+      const elMetricLabel = root.querySelector('#inspectorMetricLabel');
+      const elMetric = root.querySelector('#inspectorMetric');
+      const elTitle = root.querySelector('#inspectorTitle');
+      const elDesc = root.querySelector('#inspectorDesc');
+      const elList = root.querySelector('#inspectorList');
+      const reticle = root.querySelector('#inspectorTargetReticle');
+      const svgParts = Array.from(root.querySelectorAll('[data-svg-part]'));
+
+      const payloads = {};
+      pins.forEach((p) => {
+        const id = p.getAttribute('data-hotspot-btn');
+        const raw = p.getAttribute('data-hotspot-payload');
+        if (id && raw) payloads[id] = JSON.parse(raw);
+      });
+
+      const selectSpot = (id) => {
+        const spot = payloads[id];
+        if (!spot) return;
+
+        if (reticle && typeof spot.svgX === 'number' && typeof spot.svgY === 'number') {
+          reticle.style.transform = `translate(${spot.svgX}px, ${spot.svgY}px)`;
+        }
+
+        svgParts.forEach((part) => {
+          const isMatch = part.getAttribute('data-svg-part') === id;
+          part.style.opacity = isMatch ? '1' : '0.42';
+        });
+
+        pins.forEach((p) => {
+          const active = p.getAttribute('data-hotspot-btn') === id;
+          p.setAttribute('aria-pressed', String(active));
+          p.className = active
+            ? 'inspector-pin absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-300 focus-visible:outline-white bg-sky-400 text-navy-950 ring-4 ring-sky-400/35 scale-110 shadow-lg'
+            : 'inspector-pin absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center font-mono text-xs font-bold transition-all duration-300 focus-visible:outline-white bg-navy-900/90 text-sky-300 border border-sky-400/70 hover:scale-110 hover:bg-sky-400 hover:text-navy-950';
+        });
+
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-hotspot-tab') === id;
+          t.setAttribute('aria-selected', String(active));
+          t.className = active
+            ? 'inspector-tab px-3 py-2.5 rounded-xl text-xs font-display font-semibold text-left transition-all whitespace-nowrap truncate bg-sky-400 text-navy-950'
+            : 'inspector-tab px-3 py-2.5 rounded-xl text-xs font-display font-semibold text-left transition-all whitespace-nowrap truncate bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white';
+        });
+
+        if (elNum) elNum.textContent = `Componente ${spot.number} de 04`;
+        if (elMetricLabel) elMetricLabel.textContent = spot.metricLabel;
+        if (elMetric) elMetric.textContent = spot.metric;
+        if (elTitle) elTitle.textContent = spot.title;
+        if (elDesc) elDesc.textContent = spot.description;
+
+        if (elList) {
+          elList.innerHTML = '';
+          spot.details.forEach((item) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5 text-sm text-slate-200';
+            li.innerHTML =
+              '<svg class="w-4 h-4 text-sky-400 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>';
+            const span = document.createElement('span');
+            span.textContent = item;
+            li.appendChild(span);
+            elList.appendChild(li);
+          });
+        }
+
+        if (!reducedMotion && detailPane) {
+          detailPane.animate(
+            [
+              { opacity: 0.25, transform: 'translate3d(0, 10px, 0)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+            ],
+            { duration: 320, easing: 'cubic-bezier(0.19, 1, 0.22, 1)' }
+          );
+        }
+      };
+
+      pins.forEach((p) =>
+        p.addEventListener('click', () => {
+          const id = p.getAttribute('data-hotspot-btn');
+          if (id) selectSpot(id);
+        })
+      );
+      tabs.forEach((t) =>
+        t.addEventListener('click', () => {
+          const id = t.getAttribute('data-hotspot-tab');
+          if (id) selectSpot(id);
+        })
+      );
+
+      // Sync initial subsystem illumination with initial active hotspot
+      selectSpot('cockpit');
+    });
+  })();
+</script>

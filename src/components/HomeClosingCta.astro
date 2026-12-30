@@ -1,0 +1,88 @@
+---
+import ActionButton from './ActionButton.astro';
+import { MEDIA } from '../data/catalog';
+---
+
+<section class="relative py-24 bg-navy-950 text-white overflow-hidden">
+  <div data-parallax="0.06" class="absolute inset-0">
+    <img
+      src={MEDIA.maleconAerial}
+      alt=""
+      aria-hidden="true"
+      referrerPolicy="no-referrer"
+      class="w-full h-full object-cover opacity-25 scale-110"
+    />
+  </div>
+
+  <canvas
+    id="ctaMotionCanvas"
+    class="absolute inset-0 w-full h-full pointer-events-none opacity-80"
+    aria-hidden="true"
+  ></canvas>
+
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-950/80 pointer-events-none"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Delicate Architectural Compass Watermark SVG (Desktop Right) -->
+  <svg
+    viewBox="0 0 260 260"
+    class="hidden lg:block absolute right-10 top-1/2 -translate-y-1/2 w-72 h-72 opacity-[0.14] pointer-events-none"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="130" cy="130" r="112" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5 9" class="ae-hud-spin" />
+    <circle cx="130" cy="130" r="78" stroke="#7DD3FC" stroke-width="1" />
+    <path d="M130 10 V36 M130 224 V250 M10 130 H36 M224 130 H250" stroke="#38BDF8" stroke-width="1.4" />
+    <g transform="translate(130, 130)" class="ae-compass-needle">
+      <polygon points="0,-34 7,0 0,34 -7,0" stroke="#38BDF8" stroke-width="1.4" fill="rgba(56,189,248,0.18)" />
+    </g>
+  </svg>
+
+  <div class="editorial-container relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10" data-reveal="kinetic">
+    <div class="max-w-2xl">
+      <p class="text-xs font-mono font-semibold text-sky-400 mb-3">Estación Puerta de Oro · Vía 40 con calle 79</p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+        Reserva tu turno y disfruta el Malecón sin esperas
+      </h2>
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
+        Aparta tus scooters individuales o coordina una rodada grupal con descuento automático desde 5 unidades y recibe tu pase QR en menos de un minuto.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-400">
+        <span>Lun – Vie: 3:00 PM – 10:00 PM</span>
+        <span aria-hidden="true">·</span>
+        <span>Sáb – Dom: 2:00 PM – 11:00 PM</span>
+        <span aria-hidden="true">·</span>
+        <span class="text-sky-300">15 km/h · 75 km</span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-4 shrink-0">
+      <ActionButton href="/reservas" variant="sky" size="lg">
+        Configurar Reserva
+      </ActionButton>
+      <ActionButton href="/contacto?servicio=evento" variant="ghost" size="lg">
+        Cotizar Grupo
+      </ActionButton>
+    </div>
+  </div>
+
+  <!-- Seamless Flowing Magdalena River SVG Waves -->
+  <div class="absolute inset-x-0 bottom-0 h-16 overflow-hidden pointer-events-none opacity-45" aria-hidden="true">
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none" class="w-[200%] h-full ae-wave-shift">
+      <path
+        d="M0 36 Q 150 8, 300 36 T 600 36 T 900 36 T 1200 36 L 1200 64 L 0 64 Z"
+        fill="rgba(14, 165, 233, 0.22)"
+      />
+    </svg>
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none" class="absolute inset-0 w-[200%] h-full ae-wave-shift-slow">
+      <path
+        d="M0 44 Q 150 20, 300 44 T 600 44 T 900 44 T 1200 44"
+        fill="none"
+        stroke="rgba(56, 189, 248, 0.45)"
+        stroke-width="2"
+      />
+    </svg>
+  </div>
+</section>

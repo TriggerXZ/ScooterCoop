@@ -7,15 +7,34 @@ import Layout from '../layouts/Layout.astro';
   description="Consola operativa de ScooterCoop para control de salidas en estación, cronómetros en ruta y gestión de flota en el Gran Malecón."
   schemaType="website"
 >
-  <section class="bg-navy-900 text-white py-12 lg:py-16 border-b border-navy-800">
-    <div class="editorial-container flex flex-col md:flex-row md:items-end justify-between gap-6">
+  <!-- Marine Editorial Operational Header -->
+  <section class="relative bg-navy-950 text-white pt-12 pb-14 lg:pt-14 lg:pb-16 overflow-hidden border-b border-navy-800">
+    <svg
+      class="absolute inset-0 w-full h-full opacity-[0.075] pointer-events-none"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern id="operatorMarineGrid" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#38BDF8" stroke-width="0.8" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#operatorMarineGrid)" />
+    </svg>
+
+    <div class="editorial-container relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
       <div>
-        <p class="text-xs font-mono font-semibold text-sky-400 mb-2">Estación Puerta de Oro · Consola Operativa</p>
+        <nav aria-label="Ruta de navegación" class="mb-3 flex items-center gap-2 text-xs font-mono text-slate-400">
+          <a href="/" class="hover:text-sky-300 transition-colors">Inicio</a>
+          <span aria-hidden="true" class="text-slate-600">/</span>
+          <span class="text-sky-300">Operación</span>
+        </nav>
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-2">Estación Puerta de Oro · Km 0.0</p>
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
           Control de Salidas, Turnos y Flota
         </h1>
       </div>
-      <div id="operatorAuthBar" class="hidden flex items-center gap-3">
+
+      <div id="operatorAuthBar" class="hidden flex flex-wrap items-center gap-3">
         <span id="operatorEmailBadge" class="font-mono text-xs text-slate-300"></span>
         <button type="button" id="operatorRefreshBtn" class="btn-ghost-light !px-4 !py-2 !text-xs">
           Actualizar
@@ -27,29 +46,85 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
-  <section class="py-12 lg:py-16 bg-subtle min-h-[65vh]">
+  <section class="py-14 lg:py-16 bg-subtle min-h-[68vh]">
     <div class="editorial-container">
       <!-- Auth Gate Card -->
-      <div id="operatorLoginGate" class="max-w-lg mx-auto bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 text-center shadow-card">
-        <div class="w-12 h-12 rounded-2xl bg-ice-100 text-cobalt-600 flex items-center justify-center mx-auto mb-5">
-          <i class="bx bx-lock-alt text-2xl"></i>
+      <div
+        id="operatorLoginGate"
+        class="max-w-lg mx-auto bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 text-center shadow-card"
+      >
+        <!-- Bespoke SVG Station Shield Lock -->
+        <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 80 80" class="w-full h-full" fill="none" aria-hidden="true">
+            <circle
+              cx="40"
+              cy="40"
+              r="36"
+              stroke="#0EA5E9"
+              stroke-width="1.2"
+              stroke-dasharray="3 5"
+              opacity="0.55"
+              class="ae-hud-spin"
+            />
+            <circle cx="40" cy="40" r="28" fill="#E8F4FE" stroke="#2563EB" stroke-width="1.4" />
+            <rect x="30" y="38" width="20" height="15" rx="3.5" stroke="#1D4ED8" stroke-width="2.1" fill="#FFFFFF" />
+            <path d="M34 38v-4a6 6 0 0 1 12 0v4" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" />
+            <circle cx="40" cy="45.5" r="1.8" fill="#2563EB" />
+          </svg>
         </div>
-        <h2 class="font-display text-2xl font-bold text-navy-900 mb-2">Acceso exclusivo para operadores</h2>
+
+        <p class="font-mono text-xs font-semibold text-cobalt-600 mb-2">Acceso restringido · Personal de estación</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mb-3 text-balance">
+          Consola exclusiva para operadores
+        </h2>
         <p class="text-sm text-ink-600 leading-relaxed mb-7">
-          Inicia sesión con la cuenta Google autorizada de la estación para consultar datos de reservas, activar cronómetros de salida y gestionar la flota.
+          Inicia sesión con la cuenta Google autorizada de ScooterCoop para validar pases QR, activar cronómetros en ruta y gestionar la flota.
         </p>
+
         <button type="button" id="operatorGoogleSignInBtn" class="btn-primary-blue w-full">
-          <i class="bx bxl-google text-lg"></i>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#FFFFFF" d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.5Z" />
+            <path fill="#E0F2FE" d="M12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.72-4.21H2.87v2.64A10 10 0 0 0 12 22Z" />
+            <path fill="#BAE6FD" d="M6.28 13.74A6.01 6.01 0 0 1 5.96 12c0-.6.11-1.19.32-1.74V7.62H2.87A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.38l3.21-2.64Z" />
+            <path fill="#FFFFFF" d="M12 6.05c1.5 0 2.84.52 3.9 1.53l2.93-2.93C17.06 2.99 14.76 2 12 2a10 10 0 0 0-9.13 5.62l3.41 2.64c.81-2.41 3.06-4.21 5.72-4.21Z" />
+          </svg>
           <span>Ingresar con Google</span>
         </button>
-        <p id="operatorAuthStatus" class="hidden mt-4 text-xs text-red-600 leading-relaxed"></p>
+
+        <p id="operatorAuthStatus" role="alert" class="hidden mt-4 text-xs text-red-600 leading-relaxed"></p>
+
+        <!-- Clean Hairline Capabilities Footer -->
+        <div class="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-3 text-left">
+          <div>
+            <p class="font-mono text-xs font-semibold text-navy-900">Pases QR</p>
+            <p class="text-xs text-ink-500 mt-0.5">Validación en pista</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs font-semibold text-navy-900">Turnos</p>
+            <p class="text-xs text-ink-500 mt-0.5">Cronómetro vivo</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs font-semibold text-navy-900">12 unidades</p>
+            <p class="text-xs text-ink-500 mt-0.5">Estado y batería</p>
+          </div>
+        </div>
+
+        <p class="mt-6 text-xs text-ink-500">
+          ¿Eres visitante?{' '}
+          <a href="/reservas" class="font-display font-semibold text-cobalt-600 hover:text-navy-900 underline">
+            Ir a Reservas y consultar tu pase QR
+          </a>
+        </p>
       </div>
 
       <!-- Unauthorized Account Notice -->
-      <div id="operatorDeniedCard" class="hidden max-w-lg mx-auto bg-white border border-slate-200 rounded-3xl p-8 text-center shadow-card">
+      <div
+        id="operatorDeniedCard"
+        class="hidden max-w-lg mx-auto bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 text-center shadow-card"
+      >
         <p class="font-mono text-xs font-semibold text-red-600 mb-2">Permisos insuficientes</p>
         <h2 class="font-display text-2xl font-bold text-navy-900 mb-2">Cuenta sin rol de operador</h2>
-        <p class="text-sm text-ink-600 mb-6">
+        <p class="text-sm text-ink-600 mb-6 leading-relaxed">
           La sesión actual (<span id="deniedEmailText" class="font-mono font-semibold text-navy-900"></span>) no está autorizada para visualizar datos de clientes ni modificar la flota.
         </p>
         <button type="button" id="operatorDeniedLogoutBtn" class="btn-outline-blue">
@@ -62,26 +137,26 @@ import Layout from '../layouts/Layout.astro';
         <!-- KPI Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white border border-slate-200 rounded-2xl p-5">
-            <p class="text-xs text-ink-500">Pendientes por salir</p>
-            <p id="kpiPending" class="font-mono text-3xl font-bold text-navy-900 tabular-price mt-1">0</p>
+            <p class="text-xs font-mono text-ink-500">Pendientes por salir</p>
+            <p id="kpiPending" class="font-mono text-3xl font-bold text-navy-900 tabular-price mt-1.5">0</p>
           </div>
           <div class="bg-white border border-slate-200 rounded-2xl p-5">
-            <p class="text-xs text-ink-500">En ruta ahora</p>
-            <p id="kpiInRoute" class="font-mono text-3xl font-bold text-cobalt-600 tabular-price mt-1">0</p>
+            <p class="text-xs font-mono text-ink-500">En ruta ahora</p>
+            <p id="kpiInRoute" class="font-mono text-3xl font-bold text-cobalt-600 tabular-price mt-1.5">0</p>
           </div>
           <div class="bg-white border border-slate-200 rounded-2xl p-5">
-            <p class="text-xs text-ink-500">Turnos finalizados</p>
-            <p id="kpiCompleted" class="font-mono text-3xl font-bold text-navy-900 tabular-price mt-1">0</p>
+            <p class="text-xs font-mono text-ink-500">Turnos finalizados</p>
+            <p id="kpiCompleted" class="font-mono text-3xl font-bold text-navy-900 tabular-price mt-1.5">0</p>
           </div>
-          <div class="bg-navy-900 text-white border border-navy-800 rounded-2xl p-5">
-            <p class="text-xs text-slate-300">Flota disponible</p>
-            <p id="kpiFleetReady" class="font-mono text-3xl font-bold text-sky-400 tabular-price mt-1">0 / 12</p>
+          <div class="bg-navy-950 text-white border border-navy-800 rounded-2xl p-5">
+            <p class="text-xs font-mono text-slate-300">Flota disponible</p>
+            <p id="kpiFleetReady" class="font-mono text-3xl font-bold text-sky-400 tabular-price mt-1.5">0 / 12</p>
           </div>
         </div>
 
         <!-- Reservations Control -->
         <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-2 border-b border-slate-200/80">
             <div>
               <h2 class="font-display text-2xl font-bold text-navy-900">Reservas y cronómetros en vivo</h2>
               <p class="text-xs text-ink-500 mt-0.5">Valida el código QR al recibir al cliente e inicia su tiempo real de recorrido.</p>
@@ -95,28 +170,28 @@ import Layout from '../layouts/Layout.astro';
                 class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none w-60"
               />
               <div class="inline-flex flex-wrap p-1 bg-slate-100 rounded-xl border border-slate-200" role="tablist">
-                <button type="button" data-status-filter="all" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm">Todas</button>
-                <button type="button" data-status-filter="pending" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900">Pendientes</button>
-                <button type="button" data-status-filter="in_route" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900">En ruta</button>
-                <button type="button" data-status-filter="completed" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900">Finalizadas</button>
+                <button type="button" data-status-filter="all" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0">Todas</button>
+                <button type="button" data-status-filter="pending" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0">Pendientes</button>
+                <button type="button" data-status-filter="in_route" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0">En ruta</button>
+                <button type="button" data-status-filter="completed" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0">Finalizadas</button>
               </div>
             </div>
           </div>
 
-          <div id="reservationsEmpty" class="hidden py-12 text-center border border-dashed border-slate-200 rounded-2xl">
+          <div id="reservationsEmpty" class="hidden py-12 text-center">
             <p class="font-display text-base font-semibold text-navy-900">No hay reservas que coincidan con el filtro</p>
             <p class="text-xs text-ink-500 mt-1">Las reservas creadas desde la página pública aparecerán aquí automáticamente al actualizar.</p>
           </div>
 
-          <div id="reservationsList" class="space-y-4"></div>
+          <div id="reservationsList" class="divide-y divide-slate-200/80"></div>
         </div>
 
         <!-- Fleet Units Management -->
         <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80">
             <div>
               <h2 class="font-display text-2xl font-bold text-navy-900">Estado de flota en estación</h2>
-              <p class="text-xs text-ink-500 mt-0.5">Control rápido de disponibilidad y mantenimiento de las unidades.</p>
+              <p class="text-xs text-ink-500 mt-0.5">Control rápido de disponibilidad, carga de batería y mantenimiento de las unidades.</p>
             </div>
             <button type="button" id="seedFleetBtn" class="hidden btn-outline-blue !px-4 !py-2 !text-xs">
               Cargar 12 scooters iniciales
@@ -229,35 +304,45 @@ import Layout from '../layouts/Layout.astro';
     reservationsEmpty.classList.toggle('hidden', filtered.length > 0);
 
     filtered.forEach((res) => {
-      const card = document.createElement('article');
-      card.className = 'p-5 sm:p-6 rounded-2xl border border-slate-200 bg-subtle flex flex-col lg:flex-row lg:items-center justify-between gap-5';
+      const row = document.createElement('article');
+      row.className = 'py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5';
 
       const info = document.createElement('div');
       info.className = 'space-y-1.5';
 
       const topLine = document.createElement('div');
-      topLine.className = 'flex flex-wrap items-center gap-3';
+      topLine.className = 'flex flex-wrap items-center gap-2.5 text-xs';
 
       const codeSpan = document.createElement('span');
       codeSpan.className = 'font-mono text-sm font-bold text-navy-900';
       codeSpan.textContent = res.code;
 
+      const sep1 = document.createElement('span');
+      sep1.setAttribute('aria-hidden', 'true');
+      sep1.className = 'text-slate-300';
+      sep1.textContent = '·';
+
       const statusSpan = document.createElement('span');
       statusSpan.className =
         res.status === 'in_route'
-          ? 'font-mono text-xs font-bold text-cobalt-600'
+          ? 'font-mono font-bold text-cobalt-600'
           : res.status === 'completed'
-            ? 'font-mono text-xs font-semibold text-ink-500'
+            ? 'font-mono font-semibold text-ink-500'
             : res.status === 'cancelled'
-              ? 'font-mono text-xs font-semibold text-red-600'
-              : 'font-mono text-xs font-semibold text-sky-600';
+              ? 'font-mono font-semibold text-red-600'
+              : 'font-mono font-semibold text-sky-600';
       statusSpan.textContent = statusLabel[res.status];
 
-      const dtSpan = document.createElement('span');
-      dtSpan.className = 'font-mono text-xs text-ink-500 tabular-price';
-      dtSpan.textContent = `${res.date} · ${res.time}`;
+      const sep2 = document.createElement('span');
+      sep2.setAttribute('aria-hidden', 'true');
+      sep2.className = 'text-slate-300';
+      sep2.textContent = '·';
 
-      topLine.append(codeSpan, statusSpan, dtSpan);
+      const dtSpan = document.createElement('span');
+      dtSpan.className = 'font-mono text-ink-500 tabular-price';
+      dtSpan.textContent = `${res.date} ${res.time}`;
+
+      topLine.append(codeSpan, sep1, statusSpan, sep2, dtSpan);
 
       const title = document.createElement('h3');
       title.className = 'font-display text-lg font-bold text-navy-900';
@@ -325,8 +410,8 @@ import Layout from '../layouts/Layout.astro';
         actions.appendChild(finishBtn);
       }
 
-      card.append(info, actions);
-      reservationsList.appendChild(card);
+      row.append(info, actions);
+      reservationsList.appendChild(row);
     });
   };
 
@@ -337,7 +422,7 @@ import Layout from '../layouts/Layout.astro';
 
     fleetUnits.forEach((unit) => {
       const box = document.createElement('div');
-      box.className = 'p-4 rounded-2xl border border-slate-200 bg-subtle flex flex-col justify-between gap-3';
+      box.className = 'p-4 rounded-2xl bg-subtle flex flex-col justify-between gap-3';
 
       const head = document.createElement('div');
       head.className = 'flex items-center justify-between gap-2';
@@ -348,16 +433,26 @@ import Layout from '../layouts/Layout.astro';
 
       const bat = document.createElement('span');
       bat.className = 'font-mono text-xs font-semibold text-cobalt-600 tabular-price';
-      bat.textContent = `${unit.batteryPct}% bat.`;
+      bat.textContent = `${unit.batteryPct}%`;
 
       head.append(code, bat);
+
+      const barTrack = document.createElement('div');
+      barTrack.className = 'h-1.5 w-full bg-slate-200 rounded-full overflow-hidden';
+      const barFill = document.createElement('div');
+      barFill.className =
+        unit.batteryPct < 30
+          ? 'h-full bg-red-500 rounded-full'
+          : 'h-full bg-cobalt-600 rounded-full';
+      barFill.style.width = `${Math.min(100, Math.max(0, unit.batteryPct))}%`;
+      barTrack.appendChild(barFill);
 
       const model = document.createElement('p');
       model.className = 'text-xs text-ink-600';
       model.textContent = unit.model;
 
       const controls = document.createElement('div');
-      controls.className = 'flex items-center justify-between gap-2 pt-2 border-t border-slate-200/80';
+      controls.className = 'flex items-center justify-between gap-2 pt-2.5 border-t border-slate-200/80';
 
       const stateText = document.createElement('span');
       stateText.className =
@@ -381,7 +476,7 @@ import Layout from '../layouts/Layout.astro';
       });
 
       controls.append(stateText, cycleBtn);
-      box.append(head, model, controls);
+      box.append(head, barTrack, model, controls);
       fleetGrid.appendChild(box);
     });
   };
@@ -474,8 +569,8 @@ import Layout from '../layouts/Layout.astro';
       filterBtns.forEach((b) => {
         const active = b === btn;
         b.className = active
-          ? 'op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm'
-          : 'op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900';
+          ? 'op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-white text-navy-900 shadow-sm whitespace-nowrap shrink-0'
+          : 'op-filter-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-ink-600 hover:text-navy-900 whitespace-nowrap shrink-0';
       });
       renderReservations();
     });

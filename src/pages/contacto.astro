@@ -1,38 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SubpageHero from '../components/SubpageHero.astro';
 import { MEDIA } from '../data/catalog';
+import { CONTACT_SERVICES } from '../lib/supportTools';
 ---
 
 <Layout
   title="Contacto"
-  description="Envía tu solicitud de reserva o cotización de eventos corporativos en ScooterCoop, Gran Malecón de Barranquilla."
+  description="Envía tu solicitud de reserva grupal o cotización de eventos corporativos en ScooterCoop, Gran Malecón del Río en Barranquilla."
   schemaType="website"
 >
-  <!-- Header -->
-  <section class="bg-navy-900 text-white py-16 lg:py-20 border-b border-navy-800">
-    <div class="editorial-container max-w-4xl" data-reveal>
-      <p class="text-xs font-mono font-semibold text-sky-400 mb-3">Atención directa · Barranquilla</p>
-      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
-        Escríbenos o solicita una cotización
-      </h1>
-      <p class="text-base sm:text-lg text-slate-300 max-w-2xl">
-        Completa el formulario para reservas por correo, tours grupales o eventos corporativos en el Gran Malecón del Río.
-      </p>
-    </div>
-  </section>
+  <SubpageHero
+    breadcrumb="Contacto"
+    eyebrow="Atención directa · Sector Puerta de Oro"
+    title="Escríbenos o solicita una cotización"
+    subtitle="Coordina eventos empresariales, celebraciones en grupo o resuelve dudas directas con nuestro equipo en la estación del Gran Malecón."
+    align="left"
+    image={MEDIA.stationPuertaOro}
+    imageAlt="Estación base ScooterCoop en el Gran Malecón del Río, Barranquilla"
+  />
 
-  <!-- Main Form & Info Grid -->
   <section class="py-16 lg:py-20 bg-subtle">
     <div class="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <!-- Form -->
+      <!-- Lead & Corporate Quote Form -->
       <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-7 sm:p-10 shadow-card" data-reveal>
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
-          <h2 class="font-display text-2xl font-bold text-navy-900">Consultas y eventos corporativos</h2>
-          <a href="/reservas" class="text-xs font-display font-semibold text-cobalt-600 hover:text-navy-900 underline">
-            ¿Buscas reserva individual con QR? →
+        <div class="flex flex-wrap items-baseline justify-between gap-3 pb-6 mb-7 border-b border-slate-200/80">
+          <div>
+            <p class="text-xs font-mono font-semibold text-cobalt-600 mb-1.5">Solicitud directa</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900">Consultas y eventos corporativos</h2>
+          </div>
+          <a
+            href="/reservas"
+            class="inline-flex items-center gap-1.5 text-xs font-display font-semibold text-cobalt-600 hover:text-navy-900 transition-colors whitespace-nowrap"
+          >
+            <span>¿Reserva individual con QR?</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
           </a>
         </div>
-        <p class="text-sm text-ink-600 mb-7">Escríbenos para eventos empresariales, celebraciones privadas o dudas generales.</p>
 
         <form
           id="contactForm"
@@ -47,73 +54,85 @@ import { MEDIA } from '../data/catalog';
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="nombre" class="block text-xs font-display font-semibold text-ink-600 mb-2">Nombre *</label>
+              <label for="nombre" class="block text-xs font-display font-semibold text-navy-900 mb-2">
+                Nombre <span class="text-cobalt-600">*</span>
+              </label>
               <input
                 type="text"
                 id="nombre"
                 name="nombre"
                 required
+                autocomplete="given-name"
                 placeholder="Tu nombre"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 placeholder:text-ink-400 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
               />
             </div>
             <div>
-              <label for="apellido" class="block text-xs font-display font-semibold text-ink-600 mb-2">Apellido *</label>
+              <label for="apellido" class="block text-xs font-display font-semibold text-navy-900 mb-2">
+                Apellido <span class="text-cobalt-600">*</span>
+              </label>
               <input
                 type="text"
                 id="apellido"
                 name="apellido"
                 required
+                autocomplete="family-name"
                 placeholder="Tu apellido"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 placeholder:text-ink-400 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
               />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="email" class="block text-xs font-display font-semibold text-ink-600 mb-2">Correo electrónico *</label>
+              <label for="email" class="block text-xs font-display font-semibold text-navy-900 mb-2">
+                Correo electrónico <span class="text-cobalt-600">*</span>
+              </label>
               <input
                 type="email"
                 id="email"
                 name="email"
                 required
+                autocomplete="email"
                 placeholder="nombre@correo.com"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 placeholder:text-ink-400 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
               />
             </div>
             <div>
-              <label for="telefono" class="block text-xs font-display font-semibold text-ink-600 mb-2">Teléfono / WhatsApp</label>
+              <label for="telefono" class="block text-xs font-display font-semibold text-navy-900 mb-2">
+                Teléfono / WhatsApp
+              </label>
               <input
                 type="tel"
                 id="telefono"
                 name="telefono"
+                autocomplete="tel"
                 placeholder="+57 300 000 0000"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 placeholder:text-ink-400 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
               />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="servicio" class="block text-xs font-display font-semibold text-ink-600 mb-2">Servicio de interés</label>
+              <label for="servicio" class="block text-xs font-display font-semibold text-navy-900 mb-2">
+                Servicio de interés
+              </label>
               <select
                 id="servicio"
                 name="servicio"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
               >
                 <option value="">Selecciona una opción</option>
-                <option value="30min" data-price="25000">Alquiler 30 minutos ($25.000)</option>
-                <option value="40min" data-price="30000">Alquiler 40 minutos ($30.000)</option>
-                <option value="60min" data-price="40000">Alquiler 1 hora ($40.000)</option>
-                <option value="ruta-cultura" data-price="35000">Ruta Cultura ($35.000)</option>
-                <option value="ruta-atardecer" data-price="40000">Ruta Atardecer ($40.000)</option>
-                <option value="ruta-completa" data-price="50000">Ruta Completa ($50.000)</option>
-                <option value="evento" data-price="0">Evento corporativo / Grupos</option>
+                {CONTACT_SERVICES.map((svc) => (
+                  <option value={svc.id}>{svc.label}</option>
+                ))}
               </select>
             </div>
             <div>
-              <label for="cantidad" class="block text-xs font-display font-semibold text-ink-600 mb-2">Cantidad de scooters</label>
+              <label for="cantidad" class="block text-xs font-display font-semibold text-navy-900 mb-2">
+                Cantidad de scooters (1 a 30)
+              </label>
               <input
                 type="number"
                 id="cantidad"
@@ -121,32 +140,47 @@ import { MEDIA } from '../data/catalog';
                 min="1"
                 max="30"
                 value="1"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-mono text-navy-900 focus:border-cobalt-600 focus:outline-none tabular-price"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-mono text-navy-900 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none tabular-price transition-colors"
               />
             </div>
           </div>
 
-          <!-- Estimated Total Panel -->
-          <div id="totalContainer" class="hidden rounded-2xl bg-ice-50 border border-ice-200 p-4 flex items-center justify-between gap-4">
+          <!-- Live Estimate Strip (Hairline Tonal Band, No Nested Card Border) -->
+          <div
+            id="totalContainer"
+            class="hidden bg-ice-50 border-y border-ice-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            aria-live="polite"
+          >
             <div>
-              <p class="text-xs font-display font-semibold text-navy-900">Estimado de tarifa</p>
-              <p id="totalNote" class="text-xs text-ink-600 mt-0.5">Incluye casco e inducción inicial.</p>
+              <p class="text-xs font-mono font-semibold text-navy-900">Estimado referencial</p>
+              <p id="totalNote" class="text-xs text-ink-600 mt-0.5 leading-relaxed">
+                Incluye casco certificado e inducción inicial.
+              </p>
             </div>
-            <p id="totalPrice" class="font-display text-2xl font-extrabold text-cobalt-600 tabular-price">$0 COP</p>
+            <p id="totalPrice" class="font-display text-2xl font-extrabold text-cobalt-600 tabular-price whitespace-nowrap shrink-0">
+              $0 COP
+            </p>
           </div>
 
           <div>
-            <label for="mensaje" class="block text-xs font-display font-semibold text-ink-600 mb-2">Mensaje o detalles adicionales</label>
+            <label for="mensaje" class="block text-xs font-display font-semibold text-navy-900 mb-2">
+              Mensaje o detalles del evento
+            </label>
             <textarea
               id="mensaje"
               name="mensaje"
               rows="4"
-              placeholder="Cuéntanos fecha aproximada, horario o si planeas un evento especial..."
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
+              placeholder="Cuéntanos fecha aproximada, franja horaria y si necesitas guía o fotografía..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 placeholder:text-ink-400 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
             ></textarea>
           </div>
 
-          <div id="statusMessage" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+          <div
+            id="statusMessage"
+            role="status"
+            aria-live="polite"
+            class="hidden px-4 py-3.5 rounded-xl text-sm font-medium"
+          ></div>
 
           <button type="submit" id="contactSubmitBtn" class="btn-primary-blue w-full">
             <span>Enviar Solicitud</span>
@@ -158,72 +192,112 @@ import { MEDIA } from '../data/catalog';
         </form>
       </div>
 
-      <!-- Direct Info & Map Card -->
-      <aside class="lg:col-span-5 space-y-6" data-reveal style="transition-delay: 120ms">
-        <div class="bg-navy-900 text-white rounded-3xl p-7 sm:p-8 space-y-6">
-          <div>
-            <p class="text-xs font-mono text-sky-400 mb-2">Canales directos</p>
-            <h2 class="font-display text-2xl font-bold text-white">Estación ScooterCoop</h2>
-          </div>
+      <!-- Direct Station Channels & Arrival Preview -->
+      <aside class="lg:col-span-5 space-y-6" data-reveal style="transition-delay: 100ms">
+        <div class="relative overflow-hidden bg-navy-950 text-white rounded-3xl p-7 sm:p-8 border border-navy-800">
+          <!-- Subtle Marine Coordinate Arc -->
+          <svg
+            viewBox="0 0 220 220"
+            class="absolute -right-12 -top-12 w-48 h-48 opacity-15 pointer-events-none"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="110" cy="110" r="88" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 6" />
+            <circle cx="110" cy="110" r="56" stroke="#7DD3FC" stroke-width="0.9" />
+            <line x1="110" y1="16" x2="110" y2="38" stroke="#38BDF8" stroke-width="1.4" />
+            <line x1="110" y1="182" x2="110" y2="204" stroke="#38BDF8" stroke-width="1.4" />
+          </svg>
 
-          <div class="space-y-4 text-sm">
-            <div class="flex items-start gap-3.5">
-              <i class="bx bx-map text-sky-400 text-xl shrink-0 mt-0.5"></i>
-              <div>
-                <p class="font-semibold text-white">Malecón del Río · Puerta de Oro</p>
-                <p class="text-slate-300">Vía 40 con calle 79, Barranquilla</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3.5">
-              <i class="bx bx-phone text-sky-400 text-xl shrink-0 mt-0.5"></i>
-              <div>
-                <p class="font-semibold text-white tabular-price">+57 300 123 4567</p>
-                <p class="text-slate-300">Línea telefónica y WhatsApp</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3.5">
-              <i class="bx bx-envelope text-sky-400 text-xl shrink-0 mt-0.5"></i>
-              <div>
-                <p class="font-semibold text-white">scootercoopinfo@gmail.com</p>
-                <p class="text-slate-300">Consultas y alianzas corporativas</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3.5">
-              <i class="bx bx-time-five text-sky-400 text-xl shrink-0 mt-0.5"></i>
-              <div class="tabular-price">
-                <p class="font-semibold text-white">Lun – Vie: 3:00 PM – 10:00 PM</p>
-                <p class="text-slate-300">Sáb – Dom: 2:00 PM – 11:00 PM</p>
-              </div>
-            </div>
-          </div>
+          <div class="relative z-10">
+            <p class="text-xs font-mono font-semibold text-sky-400 mb-1.5">Canales directos</p>
+            <h2 class="font-display text-2xl font-bold text-white mb-6">Estación ScooterCoop</h2>
 
-          <div class="pt-4 border-t border-white/15 flex items-center gap-3">
-            <a
-              href="https://wa.me/573001234567"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-sky-on-dark w-full"
-            >
-              <i class="bx bxl-whatsapp text-lg"></i>
-              <span>Escribir por WhatsApp</span>
-            </a>
+            <dl class="divide-y divide-white/10 text-sm">
+              <div class="py-3.5 first:pt-0 flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <div>
+                  <dt class="font-semibold text-white">Malecón del Río · Puerta de Oro</dt>
+                  <dd class="text-slate-300 mt-0.5">Vía 40 con calle 79, Barranquilla</dd>
+                </div>
+              </div>
+
+              <div class="py-3.5 flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+                </svg>
+                <div>
+                  <dt class="font-semibold text-white tabular-price">+57 300 123 4567</dt>
+                  <dd class="text-slate-300 mt-0.5">Línea telefónica y atención por WhatsApp</dd>
+                </div>
+              </div>
+
+              <div class="py-3.5 flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <div>
+                  <dt class="font-semibold text-white">scootercoopinfo@gmail.com</dt>
+                  <dd class="text-slate-300 mt-0.5">Consultas, grupos y alianzas corporativas</dd>
+                </div>
+              </div>
+
+              <div class="py-3.5 last:pb-0 flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <div class="tabular-price">
+                  <dt class="font-semibold text-white">Lun – Vie: 3:00 PM – 10:00 PM</dt>
+                  <dd class="text-slate-300 mt-0.5">Sáb – Dom: 2:00 PM – 11:00 PM</dd>
+                </div>
+              </div>
+            </dl>
+
+            <div class="pt-6 mt-6 border-t border-white/15">
+              <a
+                href="https://wa.me/573001234567"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-sky-on-dark w-full"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                </svg>
+                <span>Escribir por WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
 
         <a href="/ubicacion" class="block surface-card overflow-hidden group">
-          <div class="h-48 media-fallback overflow-hidden">
+          <div class="h-48 media-fallback overflow-hidden relative">
             <img
-              src={MEDIA.localMapa}
-              alt="Mapa de referencia Malecón del Río Barranquilla"
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              src={MEDIA.stationPuertaOro}
+              alt="Estación ScooterCoop en el Sector Puerta de Oro del Gran Malecón"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              class="w-full h-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-105"
             />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"></div>
+            <p class="absolute bottom-3 left-4 font-mono text-xs text-white/95">
+              Km 0.0 · 11.0156° N, 74.7905° W
+            </p>
           </div>
-          <div class="p-5 flex items-center justify-between">
+          <div class="p-5 flex items-center justify-between gap-4">
             <div>
-              <p class="font-display text-sm font-bold text-navy-900">Ver indicaciones de llegada</p>
-              <p class="text-xs text-ink-500">Transmetro, parqueadero y puntos cercanos</p>
+              <p class="font-display text-sm font-bold text-navy-900 group-hover:text-cobalt-600 transition-colors">
+                Ver indicaciones de llegada
+              </p>
+              <p class="text-xs text-ink-500 mt-0.5">Plano Vía 40, parqueadero, taxi y Transmetro</p>
             </div>
-            <i class="bx bx-right-arrow-alt text-xl text-cobalt-600"></i>
+            <svg class="w-5 h-5 text-cobalt-600 shrink-0 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
           </div>
         </a>
       </aside>
@@ -231,118 +305,104 @@ import { MEDIA } from '../data/catalog';
   </section>
 </Layout>
 
-<script is:inline>
-  (() => {
-    const form = document.getElementById('contactForm');
-    const statusMessage = document.getElementById('statusMessage');
-    const submitBtn = document.getElementById('contactSubmitBtn');
-    const servicioSelect = document.getElementById('servicio');
-    const cantidadInput = document.getElementById('cantidad');
-    const totalContainer = document.getElementById('totalContainer');
-    const totalPriceEl = document.getElementById('totalPrice');
-    const totalNoteEl = document.getElementById('totalNote');
+<script>
+  import {
+    clampContactQty,
+    estimateContactQuote,
+    resolveContactServiceParam,
+    validateContactForm,
+  } from '../lib/supportTools';
 
-    const serviceAliases = {
-      alquiler: '40min',
-      tour: 'ruta-atardecer',
-      'tour-grupal': 'ruta-atardecer',
-      corporativo: 'evento',
-    };
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const statusMessage = document.getElementById('statusMessage');
+  const submitBtn = document.getElementById('contactSubmitBtn') as HTMLButtonElement | null;
+  const servicioSelect = document.getElementById('servicio') as HTMLSelectElement | null;
+  const cantidadInput = document.getElementById('cantidad') as HTMLInputElement | null;
+  const totalContainer = document.getElementById('totalContainer');
+  const totalPriceEl = document.getElementById('totalPrice');
+  const totalNoteEl = document.getElementById('totalNote');
 
-    const params = new URLSearchParams(window.location.search);
-    const paramServicio = params.get('servicio');
-    const paramCantidad = params.get('cantidad');
+  const params = new URLSearchParams(window.location.search);
+  const paramServicio = resolveContactServiceParam(params.get('servicio'));
+  const paramQtyRaw = params.get('qty') || params.get('cantidad');
 
-    if (paramCantidad && cantidadInput) {
-      cantidadInput.value = String(Math.max(1, parseInt(paramCantidad, 10) || 1));
+  if (paramQtyRaw && cantidadInput) {
+    cantidadInput.value = String(clampContactQty(paramQtyRaw));
+  }
+
+  if (paramServicio && servicioSelect) {
+    servicioSelect.value = paramServicio;
+  }
+
+  const updateTotal = () => {
+    if (!servicioSelect || !cantidadInput || !totalContainer || !totalPriceEl || !totalNoteEl) return;
+    const estimate = estimateContactQuote(servicioSelect.value, clampContactQty(cantidadInput.value));
+    if (!estimate.visible) {
+      totalContainer.classList.add('hidden');
+      return;
     }
 
-    if (paramServicio && servicioSelect) {
-      const resolved = serviceAliases[paramServicio] || paramServicio;
-      const match = Array.from(servicioSelect.options).find((o) => o.value === resolved);
-      if (match) servicioSelect.value = resolved;
-    }
+    totalContainer.classList.remove('hidden');
+    totalPriceEl.textContent = estimate.priceText;
+    totalNoteEl.textContent = estimate.noteText;
+  };
 
-    const updateTotal = () => {
-      if (!servicioSelect || !cantidadInput || !totalContainer || !totalPriceEl || !totalNoteEl) return;
-      const val = servicioSelect.value;
-      if (!val) {
-        totalContainer.classList.add('hidden');
-        return;
-      }
+  servicioSelect?.addEventListener('change', updateTotal);
+  cantidadInput?.addEventListener('input', updateTotal);
+  updateTotal();
 
-      totalContainer.classList.remove('hidden');
-      const selected = servicioSelect.options[servicioSelect.selectedIndex];
-      const unit = parseInt(selected?.getAttribute('data-price') || '0', 10);
-      const qty = Math.max(1, parseInt(cantidadInput.value || '1', 10));
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!statusMessage || !form) return;
 
-      if (val === 'evento' || unit === 0) {
-        totalPriceEl.textContent = 'A cotizar';
-        totalNoteEl.textContent = 'Prepararemos una propuesta a medida según tamaño del grupo.';
-        return;
-      }
+    const formData = new FormData(form);
+    const nombre = String(formData.get('nombre') || '');
+    const apellido = String(formData.get('apellido') || '');
+    const email = String(formData.get('email') || '');
 
-      const total = unit * qty;
-      totalPriceEl.textContent = `$${total.toLocaleString('es-CO')} COP`;
-      totalNoteEl.textContent = `${qty} ${qty === 1 ? 'scooter' : 'scooters'} · Incluye casco e inducción.`;
-    };
-
-    servicioSelect?.addEventListener('change', updateTotal);
-    cantidadInput?.addEventListener('input', updateTotal);
-    updateTotal();
-
-    form?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!statusMessage || !form) return;
-
-      const formData = new FormData(form);
-      const nombre = String(formData.get('nombre') || '').trim();
-      const apellido = String(formData.get('apellido') || '').trim();
-      const email = String(formData.get('email') || '').trim();
-
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (nombre.length < 2 || apellido.length < 2 || !emailValid) {
-        statusMessage.textContent = 'Por favor completa nombre, apellido y un correo electrónico válido.';
-        statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-red-50 border border-red-200 text-red-700';
-        statusMessage.classList.remove('hidden');
-        return;
-      }
-
-      statusMessage.textContent = 'Enviando tu solicitud...';
-      statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-ice-100 border border-ice-200 text-navy-900';
+    const check = validateContactForm({ nombre, apellido, email });
+    if (!check.ok) {
+      statusMessage.textContent = check.error || 'Verifica los campos requeridos.';
+      statusMessage.className = 'px-4 py-3.5 rounded-xl text-sm font-medium bg-red-50 border border-red-200 text-red-700';
       statusMessage.classList.remove('hidden');
-      if (submitBtn) submitBtn.setAttribute('disabled', 'true');
+      return;
+    }
 
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/kaminatrigger@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            nombre,
-            apellido,
-            email,
-            telefono: formData.get('telefono'),
-            servicio: formData.get('servicio'),
-            cantidad: formData.get('cantidad'),
-            mensaje: formData.get('mensaje'),
-          }),
-        });
+    statusMessage.textContent = 'Enviando tu solicitud...';
+    statusMessage.className = 'px-4 py-3.5 rounded-xl text-sm font-medium bg-ice-100 border border-ice-200 text-navy-900';
+    statusMessage.classList.remove('hidden');
+    if (submitBtn) submitBtn.disabled = true;
 
-        if (!res.ok) throw new Error('Request failed');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/kaminatrigger@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          nombre: nombre.trim(),
+          apellido: apellido.trim(),
+          email: email.trim(),
+          telefono: formData.get('telefono'),
+          servicio: formData.get('servicio'),
+          cantidad: formData.get('cantidad'),
+          mensaje: formData.get('mensaje'),
+        }),
+      });
 
-        statusMessage.textContent = 'Solicitud enviada con éxito. Te contactaremos pronto para confirmar tu turno.';
-        statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-sky-50 border border-sky-200 text-navy-900';
-        form.reset();
-        updateTotal();
-      } catch {
-        statusMessage.textContent = 'No pudimos conectar con el servicio de correo en este momento. Puedes escribirnos directo por WhatsApp al +57 300 123 4567.';
-        statusMessage.className = 'p-4 rounded-xl text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
-      } finally {
-        if (submitBtn) submitBtn.removeAttribute('disabled');
-      }
-    });
-  })();
+      if (!res.ok) throw new Error('Request failed');
+
+      statusMessage.textContent = 'Solicitud enviada con éxito. Te contactaremos pronto para confirmar tu turno.';
+      statusMessage.className = 'px-4 py-3.5 rounded-xl text-sm font-medium bg-sky-50 border border-sky-200 text-navy-900';
+      form.reset();
+      updateTotal();
+    } catch {
+      statusMessage.textContent =
+        'No pudimos conectar con el servicio de correo en este momento. Puedes escribirnos directo por WhatsApp al +57 300 123 4567.';
+      statusMessage.className = 'px-4 py-3.5 rounded-xl text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
 </script>

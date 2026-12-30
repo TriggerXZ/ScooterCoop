@@ -1,0 +1,287 @@
+---
+import { RENTAL_PLANS, GUIDED_ROUTES } from '../data/catalog';
+import { BOOKING_TIME_SLOTS } from '../lib/bookingValidation';
+
+const rentalOptions = RENTAL_PLANS.map((p) => ({
+  id: p.id,
+  name: p.name,
+  duration: p.duration,
+  price: p.price,
+  featured: Boolean(p.featured),
+}));
+
+const guidedOptions = GUIDED_ROUTES.map((r) => ({
+  id: r.formValue,
+  name: r.title,
+  duration: r.duration,
+  price: r.price,
+}));
+
+const todayIso = new Date().toISOString().split('T')[0];
+---
+
+<div id="stepPanel1" class="space-y-6">
+  <!-- 01. Plan or Guided Route Selection -->
+  <div class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-subtle">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 pb-5 border-b border-slate-200/80 mb-6">
+      <div>
+        <p class="eyebrow-label mb-1">Paso 01</p>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-navy-900">Elige tu plan o ruta guiada</h2>
+      </div>
+      <span class="font-mono text-xs text-ink-500">Casco e inducción 5 min incluidos</span>
+    </div>
+
+    <!-- Group A: Autonomous Rentals -->
+    <div class="mb-6">
+      <p class="font-mono text-xs text-ink-500 mb-3">Alquiler libre por tiempo · Velocidad fija 15 km/h</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        {rentalOptions.map((opt) => (
+          <label class="relative cursor-pointer block">
+            <input
+              type="radio"
+              name="plan"
+              value={opt.id}
+              data-name={opt.name}
+              data-price={opt.price}
+              data-duration={opt.duration}
+              class="peer sr-only"
+            />
+            <div class="h-full p-4 rounded-xl border border-slate-200 bg-white transition-all duration-150 hover:border-cobalt-500/60 peer-checked:border-cobalt-600 peer-checked:bg-ice-50 peer-checked:ring-2 peer-checked:ring-cobalt-600/20 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-mono text-xs text-cobalt-600 font-semibold">{opt.duration}</span>
+                  {opt.featured && (
+                    <span class="font-mono text-[11px] font-semibold text-navy-900">Más elegido</span>
+                  )}
+                </div>
+                <p class="font-display text-base font-bold text-navy-900 leading-snug">{opt.name}</p>
+              </div>
+              <p class="font-display text-xl font-extrabold text-navy-900 tabular-price mt-3">
+                ${opt.price.toLocaleString('es-CO')}
+                <span class="text-xs font-normal text-ink-500">COP</span>
+              </p>
+            </div>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <!-- Group B: Guided Routes -->
+    <div class="pt-5 border-t border-slate-200/75">
+      <p class="font-mono text-xs text-ink-500 mb-3">Experiencias guiadas con paradas culturales y fotos</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        {guidedOptions.map((opt) => (
+          <label class="relative cursor-pointer block">
+            <input
+              type="radio"
+              name="plan"
+              value={opt.id}
+              data-name={opt.name}
+              data-price={opt.price}
+              data-duration={opt.duration}
+              class="peer sr-only"
+            />
+            <div class="h-full p-4 rounded-xl border border-slate-200 bg-white transition-all duration-150 hover:border-cobalt-500/60 peer-checked:border-cobalt-600 peer-checked:bg-ice-50 peer-checked:ring-2 peer-checked:ring-cobalt-600/20 flex flex-col justify-between">
+              <div>
+                <span class="block font-mono text-xs text-cobalt-600 font-semibold mb-1.5">
+                  Tour · {opt.duration}
+                </span>
+                <p class="font-display text-base font-bold text-navy-900 leading-snug">{opt.name}</p>
+              </div>
+              <p class="font-display text-xl font-extrabold text-navy-900 tabular-price mt-3">
+                ${opt.price.toLocaleString('es-CO')}
+                <span class="text-xs font-normal text-ink-500">COP</span>
+              </p>
+            </div>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <p id="error-plan" class="hidden mt-3 text-xs font-medium text-red-600">
+      Selecciona un plan o ruta para continuar.
+    </p>
+  </div>
+
+  <!-- 02. Date, Live Interactive Slot Grid, Quantity & Coupon -->
+  <div class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-subtle space-y-7">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 pb-5 border-b border-slate-200/80">
+      <div>
+        <p class="eyebrow-label mb-1">Disponibilidad en vivo</p>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-navy-900">Fecha, horario y scooters</h2>
+      </div>
+      <span id="slotSyncStatus" class="font-mono text-xs text-cobalt-600">Consultando cupos en línea...</span>
+    </div>
+
+    <!-- Row 1: Date + Quantity Stepper with Group Unlock Progress -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-5">
+        <label for="booking-date" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+          Fecha del recorrido *
+        </label>
+        <input
+          type="date"
+          id="booking-date"
+          name="date"
+          min={todayIso}
+          required
+          class="w-full h-12 px-4 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none"
+        />
+        <p id="error-date" class="hidden mt-1.5 text-xs text-red-600">Selecciona una fecha válida.</p>
+      </div>
+
+      <div class="md:col-span-7">
+        <label for="quantity" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+          Cantidad de scooters (1–10 en línea)
+        </label>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="qtyDecrement"
+            aria-label="Disminuir scooters"
+            class="w-12 h-12 rounded-xl border border-slate-300 bg-white text-navy-900 text-lg font-bold hover:bg-ice-100 transition-colors shrink-0"
+          >
+            −
+          </button>
+          <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            value="1"
+            min="1"
+            max="10"
+            readonly
+            class="w-24 h-12 text-center font-mono text-base font-bold text-navy-900 border border-slate-200 rounded-xl bg-subtle tabular-price shrink-0"
+          />
+          <button
+            type="button"
+            id="qtyIncrement"
+            aria-label="Aumentar scooters"
+            class="w-12 h-12 rounded-xl border border-slate-300 bg-white text-navy-900 text-lg font-bold hover:bg-ice-100 transition-colors shrink-0"
+          >
+            +
+          </button>
+
+          <!-- Group Discount Unlock Micro-Bar -->
+          <div class="hidden sm:block flex-1 pl-2">
+            <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div
+                id="groupUnlockBar"
+                class="h-full bg-cobalt-600 transition-transform duration-300 ease-out origin-left"
+                style="transform: scaleX(0.2);"
+              ></div>
+            </div>
+            <p id="groupDiscountHint" class="mt-1.5 text-xs font-medium text-cobalt-600">
+              Agrega 4 más para 10% automático
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Interactive Visual Time-Slot Grid (Synced with native hidden select) -->
+    <div>
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <label for="booking-time" class="text-xs font-display font-semibold text-ink-600">
+          Hora de salida * <span class="font-normal text-ink-500">(Capacidad máxima: 12 scooters por franja)</span>
+        </label>
+        <span id="slotAvailabilityHint" class="font-mono text-xs text-cobalt-600 tabular-nums">
+          Selecciona una franja disponible
+        </span>
+      </div>
+
+      <!-- Native select kept synced for form semantics & accessibility -->
+      <select id="booking-time" name="time" required class="sr-only" tabindex="-1" aria-hidden="true">
+        <option value="">Selecciona una hora</option>
+        {BOOKING_TIME_SLOTS.map((slot) => (
+          <option value={slot.value} data-base-label={slot.label}>{slot.label}</option>
+        ))}
+      </select>
+
+      <!-- Tactile Slot Matrix -->
+      <div id="slotGridMatrix" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2" role="radiogroup" aria-label="Franjas horarias disponibles">
+        {BOOKING_TIME_SLOTS.map((slot) => (
+          <button
+            type="button"
+            role="radio"
+            aria-checked="false"
+            data-slot-btn={slot.value}
+            data-slot-label={slot.shortLabel}
+            class="slot-tile-btn group text-left p-2.5 rounded-xl border border-slate-200 bg-white hover:border-cobalt-500/60 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-600 disabled:opacity-45 disabled:cursor-not-allowed"
+          >
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="font-display text-xs font-bold text-navy-900 tabular-nums whitespace-nowrap">
+                {slot.shortLabel}
+              </span>
+              {slot.window === 'sunset' && (
+                <svg viewBox="0 0 14 14" class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M2 10h10M4 10a3 3 0 0 1 6 0M7 3v2" stroke-linecap="round" />
+                </svg>
+              )}
+              {slot.window === 'night' && (
+                <svg viewBox="0 0 14 14" class="w-3.5 h-3.5 text-navy-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M10.5 8.5A4.2 4.2 0 0 1 5.5 3.5a4.2 4.2 0 1 0 5 5Z" stroke-linejoin="round" />
+                </svg>
+              )}
+            </div>
+            <p class="slot-rem-text font-mono text-[10px] text-ink-500 tabular-nums">12 disp.</p>
+            <div class="mt-1.5 h-1 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div class="slot-occ-bar h-full bg-sky-500 origin-left transition-transform duration-200" style="transform: scaleX(0.08);"></div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <p id="error-time" class="hidden mt-2 text-xs font-medium text-red-600">
+        Selecciona una hora disponible para continuar.
+      </p>
+    </div>
+
+    <!-- Row 3: Coupon Code & Next Step Primary Action -->
+    <div class="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+      <div class="flex-1 max-w-md">
+        <label for="coupon-code" class="block text-xs font-display font-semibold text-ink-600 mb-2">
+          Código promocional <span class="font-normal text-ink-500">(opcional · SEGUNDAVUELTA10 o MALECON15)</span>
+        </label>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="coupon-code"
+            name="coupon"
+            placeholder="Ej. SEGUNDAVUELTA10"
+            class="flex-1 h-11 px-4 rounded-xl border border-slate-300 bg-white font-mono text-sm uppercase text-navy-900 focus:border-cobalt-600 focus:outline-none"
+          />
+          <button
+            type="button"
+            id="applyCouponBtn"
+            class="px-4 h-11 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 font-display text-xs font-semibold text-navy-900 transition-colors whitespace-nowrap shrink-0"
+          >
+            Aplicar
+          </button>
+        </div>
+        <p id="couponFeedback" class="mt-1.5 text-xs text-ink-500"></p>
+      </div>
+
+      <button type="button" id="toStep2Btn" class="btn-primary-blue whitespace-nowrap shrink-0">
+        <span>Continuar al Pre-Check-In</span>
+        <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .slot-tile-btn[aria-checked='true'] {
+    border-color: #1d4ed8;
+    background-color: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16);
+  }
+  .slot-tile-btn[aria-checked='true'] .slot-rem-text {
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+</style>

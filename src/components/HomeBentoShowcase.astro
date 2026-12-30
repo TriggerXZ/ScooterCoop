@@ -1,0 +1,199 @@
+---
+import { MEDIA } from '../data/catalog';
+---
+
+<section class="py-20 lg:py-24 bg-subtle border-y border-slate-200/80">
+  <div class="editorial-container">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow-label mb-3">Ingeniería y respaldo</p>
+        <h2 class="section-heading">Diseñado para rodar con seguridad desde el primer minuto</h2>
+      </div>
+      <a
+        href="/servicios"
+        class="font-display font-semibold text-sm text-cobalt-600 hover:text-navy-900 inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+      >
+        <span>Ver todos los servicios</span>
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="btn-arrow-shaft" d="M5 12h14" />
+          <path class="btn-arrow-head" d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Bento 01: Large Light Precision Fleet Card (7 cols) -->
+      <div class="lg:col-span-7" data-reveal="kinetic">
+        <article data-tilt="3" class="surface-card ae-card-glow h-full overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch group">
+          <div class="md:col-span-6 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <p class="text-xs font-mono font-semibold text-cobalt-600">01. Flota de precisión</p>
+                <!-- Animated Digital Cockpit Emblem SVG -->
+                <svg viewBox="0 0 36 36" class="w-9 h-9 shrink-0" fill="none" aria-hidden="true">
+                  <rect width="36" height="36" rx="10" fill="#EFF6FF" />
+                  <rect x="8" y="10" width="20" height="14" rx="4" stroke="#1D4ED8" stroke-width="1.8" />
+                  <path d="M12 19 L16 15 L19 18 L24 14" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="ae-svg-draw" style="--dash-len: 24;" />
+                  <line x1="15" y1="27" x2="21" y2="27" stroke="#0B1F3A" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl font-bold text-navy-900 mb-3">Control digital intuitivo</h3>
+              <p class="text-sm sm:text-base text-ink-600 leading-relaxed">
+                Cada unidad integra tablero LED visible bajo el sol del Caribe, aceleración progresiva suave y doble freno E-ABS revisado antes de cada salida.
+              </p>
+            </div>
+            <div class="pt-5 mt-6 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-ink-500">
+              <span>Sin licencia</span>
+              <span aria-hidden="true">·</span>
+              <span>Inducción 5 min</span>
+              <span aria-hidden="true">·</span>
+              <span class="text-cobalt-600 font-semibold tabular-price">75 km</span>
+            </div>
+          </div>
+          <div class="md:col-span-6 min-h-[240px] md:min-h-full media-fallback overflow-hidden border-t md:border-t-0 md:border-l border-slate-100">
+            <img
+              src={MEDIA.fleetDetail}
+              alt="Manillar y pantalla digital LED de scooter eléctrico ScooterCoop"
+              referrerPolicy="no-referrer"
+              class="w-full h-full md:h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+            />
+          </div>
+        </article>
+      </div>
+
+      <!-- Bento 02: Deep Marine Navy Active Safety Card (5 cols) -->
+      <div class="lg:col-span-5" data-reveal="kinetic" style="transition-delay: 100ms">
+        <article data-tilt="3" class="ae-card-glow h-full rounded-2xl bg-navy-950 text-white border border-navy-800 overflow-hidden flex flex-col justify-between shadow-elevated group">
+          <div class="p-7 sm:p-8">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <p class="text-xs font-mono font-semibold text-sky-400">02. Seguridad activa</p>
+              <!-- Animated 15 km/h Limiter Shield SVG -->
+              <svg viewBox="0 0 36 36" class="w-9 h-9 shrink-0" fill="none" aria-hidden="true">
+                <rect width="36" height="36" rx="10" fill="rgba(56,189,248,0.12)" />
+                <path d="M18 8 L26 11.5 V17.5 C26 22.5 22.6 26.2 18 28 C13.4 26.2 10 22.5 10 17.5 V11.5 L18 8 Z" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round" class="ae-svg-draw" style="--dash-len: 64;" />
+                <path d="M14.5 18 L17 20.5 L22 15.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="ae-svg-draw ae-svg-draw-delay" style="--dash-len: 16;" />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mb-3">Rodada tranquila a 15 km/h</h3>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Velocidad máxima fija calibrada para convivir con peatones, casco certificado e higienizado y baterías verificadas sobre el 85% antes de cada turno.
+            </p>
+          </div>
+          <div class="h-48 media-fallback overflow-hidden border-t border-white/10">
+            <img
+              src={MEDIA.safetyKit}
+              alt="Casco azul marino y equipamiento de seguridad ScooterCoop"
+              referrerPolicy="no-referrer"
+              class="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+            />
+          </div>
+        </article>
+      </div>
+
+      <!-- Bento 03: Animated Eco-River Telemetry SVG Card (5 cols) -->
+      <div class="lg:col-span-5" data-reveal="kinetic" style="transition-delay: 140ms">
+        <article data-tilt="3" class="surface-card ae-card-glow h-full p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-mono font-semibold text-cobalt-600 mb-3">03. Movilidad limpia</p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-navy-900 mb-3">Cero emisiones, cero ruido</h3>
+            <p class="text-sm sm:text-base text-ink-600 leading-relaxed mb-6">
+              Disfruta la brisa del Magdalena sin humo ni motores ruidosos. Nuestra comunidad ha evitado más de 12.5 toneladas de CO2 frente al transporte convencional.
+            </p>
+          </div>
+
+          <div>
+            <!-- Dual-Layer Animated Eco-River Wave Telemetry SVG -->
+            <div class="rounded-2xl bg-ice-50 border border-ice-200/80 px-4 py-3.5 mb-5" aria-hidden="true">
+              <div class="flex items-center justify-between text-[11px] font-mono text-ink-500 mb-2">
+                <span>Flujo eléctrico silencioso</span>
+                <span class="text-cobalt-600 font-semibold tabular-price">-12.5 t CO2</span>
+              </div>
+              <svg viewBox="0 0 280 46" class="w-full h-10 overflow-visible" fill="none">
+                <path
+                  d="M 4 32 C 44 10, 76 36, 120 20 C 164 6, 200 34, 276 12"
+                  stroke="#CBD5E1"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M 4 32 C 44 10, 76 36, 120 20 C 164 6, 200 34, 276 12"
+                  stroke="#0EA5E9"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  class="ae-dash-flow"
+                />
+                <path
+                  d="M 4 38 Q 70 28, 140 36 T 276 30"
+                  stroke="#1D4ED8"
+                  stroke-width="1.4"
+                  opacity="0.35"
+                  stroke-linecap="round"
+                  class="ae-energy-pulse"
+                />
+                <circle cx="276" cy="12" r="7" fill="rgba(14,165,233,0.18)" />
+                <circle cx="276" cy="12" r="3.8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 flex items-baseline justify-between">
+              <span class="font-mono text-2xl font-bold text-cobalt-600 tabular-price">0 g/km</span>
+              <span class="text-xs font-mono text-ink-500">Emisiones directas en pista</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bento 04: Wide Guided Route Preview Card with Mini Corridor SVG (7 cols) -->
+      <div class="lg:col-span-7" data-reveal="kinetic" style="transition-delay: 190ms">
+        <article data-tilt="3" class="surface-card ae-card-glow h-full overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch group">
+          <div class="md:col-span-5 min-h-[220px] md:min-h-full media-fallback overflow-hidden border-b md:border-b-0 md:border-r border-slate-100">
+            <img
+              src={MEDIA.guidedTourSunset}
+              alt="Visitantes recorriendo el Malecón al atardecer en scooters eléctricos"
+              referrerPolicy="no-referrer"
+              class="w-full h-full md:h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+            />
+          </div>
+          <div class="md:col-span-7 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-mono font-semibold text-cobalt-600 mb-3">04. Rutas con anfitrión local</p>
+              <h3 class="font-display text-2xl font-bold text-navy-900 mb-3">De Puerta de Oro a la Aleta del Tiburón</h3>
+              <p class="text-sm sm:text-base text-ink-600 leading-relaxed mb-5">
+                Recorre en orden de norte a sur los hitos más emblemáticos del Malecón con paradas fotográficas al atardecer y acompañamiento cercano.
+              </p>
+
+              <!-- Precision North -> South Mini Corridor Vector -->
+              <div class="rounded-xl bg-subtle border border-slate-200/80 px-3.5 py-3 mb-5" aria-hidden="true">
+                <svg viewBox="0 0 320 38" class="w-full h-9 overflow-visible" fill="none">
+                  <line x1="14" y1="12" x2="306" y2="12" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
+                  <line x1="14" y1="12" x2="306" y2="12" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round" class="ae-energy-pulse" />
+                  <circle cx="14" cy="12" r="4" fill="#1D4ED8" />
+                  <circle cx="72" cy="12" r="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" />
+                  <circle cx="131" cy="12" r="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" />
+                  <circle cx="189" cy="12" r="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" />
+                  <circle cx="247" cy="12" r="3" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" />
+                  <circle cx="306" cy="12" r="4.2" fill="#0EA5E9" stroke="#0B1F3A" stroke-width="1.6" />
+                  <text x="14" y="32" fill="#475569" font-family="JetBrains Mono, monospace" font-size="8.5">Km 0.0 Puerta de Oro</text>
+                  <text x="306" y="32" text-anchor="end" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">Km 5.0 Aleta</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a
+                href="/experiencias"
+                class="font-display font-semibold text-sm text-cobalt-600 hover:text-navy-900 inline-flex items-center gap-2 transition-colors whitespace-nowrap"
+              >
+                <span>Conocer las 3 rutas guiadas</span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path class="btn-arrow-shaft" d="M5 12h14" />
+                  <path class="btn-arrow-head" d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

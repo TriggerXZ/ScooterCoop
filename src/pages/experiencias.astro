@@ -1,102 +1,239 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ActionButton from '../components/ActionButton.astro';
-import MaleconInteractiveMap from '../components/MaleconInteractiveMap.astro';
-import { GUIDED_ROUTES, MEDIA } from '../data/catalog';
+import SubpageHero from '../components/SubpageHero.astro';
+import ExperienceRouteStudio from '../components/ExperienceRouteStudio.astro';
+import ExperienceRouteDossiers from '../components/ExperienceRouteDossiers.astro';
+import ExperienceDepartureGuide from '../components/ExperienceDepartureGuide.astro';
+import { MEDIA } from '../data/catalog';
 ---
 
 <Layout
   title="Experiencias"
-  description="Rutas guiadas en scooter eléctrico por los monumentos e íconos del Gran Malecón del Río en Barranquilla."
+  description="Rutas guiadas en scooter eléctrico por los monumentos e íconos del Gran Malecón del Río en Barranquilla. Velocidad fija 15 km/h y 75 km de autonomía."
   schemaType="website"
 >
-  <!-- Hero -->
-  <section class="relative bg-navy-950 text-white py-20 lg:py-28 overflow-hidden border-b border-navy-800">
-    <div data-parallax="0.06" class="absolute inset-0">
-      <img
-        src={MEDIA.guidedTourSunset}
-        alt="Recorrido guiado ScooterCoop al atardecer"
-        class="w-full h-full object-cover opacity-35 scale-110"
-      />
-    </div>
-    <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/85 to-navy-950/60"></div>
-
-    <div class="editorial-container relative z-10 max-w-3xl" data-reveal>
-      <p class="text-xs font-mono font-semibold text-sky-400 mb-4">Tours Guiados · Gran Malecón</p>
-      <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-5">
-        Rutas diseñadas para descubrir Barranquilla frente al río
-      </h1>
-      <p class="text-lg text-slate-300 leading-relaxed mb-8">
-        Acompañamiento experto, paradas fotográficas en los monumentos más representativos y el mejor ambiente del Caribe colombiano.
-      </p>
-      <ActionButton href="#rutas" variant="sky" size="lg">
-        Explorar las 3 rutas
+  <SubpageHero
+    breadcrumb="Experiencias"
+    eyebrow="Tours Guiados · Gran Malecón del Río"
+    title="Rutas guiadas para descubrir Barranquilla frente al Magdalena"
+    subtitle="Recorre de norte a sur con anfitrión barranquillero, paradas fotográficas curadas en cada monumento y flota calibrada a 15 km/h con 75 km de autonomía."
+    align="left"
+    image={MEDIA.experienceGoldenMoment}
+    imageAlt="Anfitrión local y grupo de visitantes con scooters eléctricos frente al río Magdalena al atardecer"
+  >
+    <div class="mt-7 flex flex-col sm:flex-row sm:items-center gap-5">
+      <ActionButton href="#explorador-rutas" variant="sky" size="lg">
+        Planear mi ruta guiada
       </ActionButton>
-    </div>
-  </section>
-
-  <!-- Interactive Malecón Map -->
-  <MaleconInteractiveMap compact />
-
-  <!-- Routes List -->
-  <section id="rutas" class="py-20 lg:py-24 bg-canvas">
-    <div class="editorial-container space-y-10">
-      <div class="max-w-2xl" data-reveal>
-        <p class="eyebrow-label mb-2">Itinerarios disponibles</p>
-        <h2 class="section-heading">Elige tu recorrido guiado</h2>
+      <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-300">
+        <span>3 rutas curadas</span>
+        <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
+        <span>Desde $35.000 COP</span>
+        <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
+        <span>Salida en Puerta de Oro</span>
       </div>
-
-      {GUIDED_ROUTES.map((route, idx) => (
-        <div data-reveal="curtain" style={`transition-delay: ${idx * 80}ms`}>
-          <article
-            data-tilt="3"
-            class="surface-card ae-card-glow overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
-          >
-          <div class:list={['lg:col-span-5 min-h-[260px] lg:min-h-[380px] media-fallback overflow-hidden', idx % 2 === 1 && 'lg:order-2']}>
-            <img
-              src={route.image}
-              alt={route.alt}
-              referrerPolicy="no-referrer"
-              class="w-full h-full object-cover transition-transform duration-700 ease-editorial hover:scale-105"
-            />
-          </div>
-
-          <div class:list={['lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between', idx % 2 === 1 && 'lg:order-1']}>
-            <div>
-              <p class="text-xs font-mono font-semibold text-cobalt-600 mb-2">{route.kicker}</p>
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 mb-3">{route.title}</h3>
-              <p class="text-sm sm:text-base text-ink-600 leading-relaxed mb-6">{route.description}</p>
-
-              <div class="space-y-3 mb-8">
-                {route.stops.map((stop, stopIdx) => (
-                  <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-subtle border border-slate-200/75">
-                    <span class="font-mono text-xs font-bold text-cobalt-600 bg-ice-100 w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 tabular-price">
-                      0{stopIdx + 1}
-                    </span>
-                    <div>
-                      <h4 class="font-display text-sm font-bold text-navy-900">{stop.name}</h4>
-                      <p class="text-xs sm:text-sm text-ink-600 mt-0.5">{stop.detail}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div class="pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <span class="font-display text-3xl font-extrabold text-navy-900 tabular-price">
-                  ${route.price.toLocaleString('es-CO')}
-                </span>
-                <span class="text-xs text-ink-500 ml-1.5">COP / persona</span>
-              </div>
-              <ActionButton href={`/reservas?plan=${route.formValue}`} variant="primary">
-                Reservar esta ruta
-              </ActionButton>
-            </div>
-          </div>
-          </article>
-        </div>
-      ))}
     </div>
-  </section>
+  </SubpageHero>
+
+  <ExperienceRouteStudio />
+
+  <ExperienceRouteDossiers />
+
+  <ExperienceDepartureGuide />
 </Layout>
+
+<script>
+  import {
+    computeExperienceSchedule,
+    MALECON_MILESTONES_SHORT,
+    type DepartureSlotId,
+    type GuidedRouteId,
+  } from '../lib/experiencePlanner';
+
+  let activeRouteId: GuidedRouteId = 'ruta-atardecer';
+  let activeSlotId: DepartureSlotId = 'dorada';
+
+  const routeBtns = document.querySelectorAll<HTMLButtonElement>('[data-exp-route]');
+  const slotBtns = document.querySelectorAll<HTMLButtonElement>('[data-exp-slot]');
+  const corridorHeading = document.getElementById('expCorridorHeading');
+  const slotAtmosphere = document.getElementById('expSlotAtmosphere');
+  const clockWindow = document.getElementById('expClockWindow');
+
+  const skyDay = document.getElementById('expSkyDay');
+  const skySunset = document.getElementById('expSkySunset');
+  const skyNight = document.getElementById('expSkyNight');
+
+  const activeTrackLine = document.getElementById('expActiveTrackLine');
+  const activeTrackFlow = document.getElementById('expActiveTrackFlow');
+  const nodeGroups = document.querySelectorAll<SVGGElement>('[data-exp-node]');
+
+  const timeBreakdownText = document.getElementById('expTimeBreakdownText');
+  const barInduction = document.getElementById('expBarInduction');
+  const barRide = document.getElementById('expBarRide');
+  const barPhoto = document.getElementById('expBarPhoto');
+
+  const bestForEl = document.getElementById('expBestFor');
+  const selectedTitleEl = document.getElementById('expSelectedTitle');
+  const hostNoteEl = document.getElementById('expHostNote');
+  const priceSingleEl = document.getElementById('expPriceSingle');
+  const priceGroup5El = document.getElementById('expPriceGroup5');
+  const batteryFreeEl = document.getElementById('expBatteryFree');
+  const photoDeliverableEl = document.getElementById('expPhotoDeliverable');
+  const studioCta = document.getElementById('expStudioCta') as HTMLAnchorElement | null;
+  const studioCtaLabel = document.getElementById('expStudioCtaLabel');
+
+  const formatCOP = (val: number) => `$${val.toLocaleString('es-CO')} COP`;
+
+  const renderStudio = () => {
+    const summary = computeExperienceSchedule(activeRouteId, activeSlotId);
+    const { route, slot } = summary;
+
+    // Sync route tab styles
+    routeBtns.forEach((btn) => {
+      const id = btn.getAttribute('data-exp-route');
+      const active = id === route.id;
+      btn.setAttribute('aria-selected', String(active));
+      btn.classList.toggle('bg-navy-800', active);
+      btn.classList.toggle('border-sky-400', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('shadow-sm', active);
+      btn.classList.toggle('bg-navy-900/70', !active);
+      btn.classList.toggle('border-white/10', !active);
+      btn.classList.toggle('text-slate-300', !active);
+
+      const num = btn.querySelector('[data-route-num]');
+      if (num) {
+        num.classList.toggle('text-sky-400', active);
+        num.classList.toggle('text-slate-400', !active);
+      }
+    });
+
+    // Sync departure slot button styles
+    slotBtns.forEach((btn) => {
+      const id = btn.getAttribute('data-exp-slot');
+      const active = id === slot.id;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.classList.toggle('bg-sky-400', active);
+      btn.classList.toggle('text-navy-950', active);
+      btn.classList.toggle('shadow-sm', active);
+      btn.classList.toggle('text-slate-300', !active);
+    });
+
+    // Sync celestial sky SVG
+    skyDay?.classList.toggle('opacity-100', slot.skyMode === 'day');
+    skyDay?.classList.toggle('opacity-0', slot.skyMode !== 'day');
+    skySunset?.classList.toggle('opacity-100', slot.skyMode === 'sunset');
+    skySunset?.classList.toggle('opacity-0', slot.skyMode !== 'sunset');
+    skyNight?.classList.toggle('opacity-100', slot.skyMode === 'night');
+    skyNight?.classList.toggle('opacity-0', slot.skyMode !== 'night');
+
+    // Sync corridor heading & clock
+    const furthestStop = MALECON_MILESTONES_SHORT[route.maxStopIndex];
+    if (corridorHeading && furthestStop) {
+      corridorHeading.textContent = `Norte (Km 0.0) → Sur (Km ${furthestStop.km.toFixed(1)}) · Ida y vuelta ${route.roundTripKm.toFixed(1)} km`;
+    }
+    if (slotAtmosphere) slotAtmosphere.textContent = slot.breezeLabel;
+    if (clockWindow) clockWindow.textContent = `${summary.departureClock} → ${summary.returnClock}`;
+
+    // Sync SVG track length & illuminated stops
+    if (furthestStop) {
+      activeTrackLine?.setAttribute('x2', String(furthestStop.x));
+      activeTrackFlow?.setAttribute('x2', String(furthestStop.x));
+    }
+
+    nodeGroups.forEach((g) => {
+      const idx = parseInt(g.getAttribute('data-exp-node') || '0', 10);
+      const isHighlighted = route.activeStopIndices.includes(idx);
+
+      const halo = g.querySelector('[data-node-halo]');
+      const dot = g.querySelector('[data-node-dot]');
+      const km = g.querySelector('[data-node-km]');
+      const label = g.querySelector('[data-node-label]');
+      const role = g.querySelector('[data-node-role]');
+
+      if (halo) {
+        halo.classList.toggle('opacity-100', isHighlighted);
+        halo.classList.toggle('opacity-0', !isHighlighted);
+      }
+      if (dot) {
+        dot.setAttribute('r', isHighlighted ? '7' : '5');
+        dot.setAttribute('fill', isHighlighted ? '#38BDF8' : '#1E293B');
+        dot.setAttribute('stroke', isHighlighted ? '#FFFFFF' : '#64748B');
+      }
+      if (km) km.setAttribute('fill', isHighlighted ? '#7DD3FC' : '#64748B');
+      if (label) {
+        label.setAttribute('fill', isHighlighted ? '#FFFFFF' : '#64748B');
+        label.setAttribute('font-weight', isHighlighted ? '700' : '500');
+      }
+      if (role) {
+        role.setAttribute('fill', isHighlighted ? '#38BDF8' : 'transparent');
+      }
+    });
+
+    // Sync time allocation bar
+    if (timeBreakdownText) {
+      timeBreakdownText.textContent = `${route.inductionMinutes}m inducción · ${route.rideMinutes}m rodada · ${route.photoStopMinutes}m paradas y fotos`;
+    }
+    if (barInduction) barInduction.style.width = `${summary.inductionPct}%`;
+    if (barRide) barRide.style.width = `${summary.ridePct}%`;
+    if (barPhoto) barPhoto.style.width = `${summary.photoStopPct}%`;
+
+    // Sync right telemetry card
+    if (bestForEl) bestForEl.textContent = route.bestFor;
+    if (selectedTitleEl) selectedTitleEl.textContent = route.title;
+    if (hostNoteEl) hostNoteEl.textContent = route.hostNote;
+    if (priceSingleEl) priceSingleEl.textContent = formatCOP(route.price);
+    if (priceGroup5El) priceGroup5El.textContent = formatCOP(summary.groupFiveTotal);
+    if (batteryFreeEl) batteryFreeEl.textContent = `${summary.batteryRemainingPct}% libre`;
+    if (photoDeliverableEl) photoDeliverableEl.textContent = route.photoDeliverable;
+    if (studioCta) studioCta.setAttribute('href', summary.actionHref);
+    if (studioCtaLabel) studioCtaLabel.textContent = `Reservar Ruta ${route.shortTitle}`;
+  };
+
+  routeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-exp-route') as GuidedRouteId | null;
+      if (id) {
+        activeRouteId = id;
+        renderStudio();
+      }
+    });
+  });
+
+  slotBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-exp-slot') as DepartureSlotId | null;
+      if (id) {
+        activeSlotId = id;
+        renderStudio();
+      }
+    });
+  });
+
+  // Preview buttons in Dossiers jump cleanly to Studio with that route selected
+  document.querySelectorAll<HTMLButtonElement>('[data-preview-route]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-preview-route') as GuidedRouteId | null;
+      if (id) {
+        activeRouteId = id;
+        renderStudio();
+        document.getElementById('explorador-rutas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Jump buttons in Departure Guide select that departure slot and jump to Studio
+  document.querySelectorAll<HTMLButtonElement>('[data-jump-slot]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-jump-slot') as DepartureSlotId | null;
+      if (id) {
+        activeSlotId = id;
+        renderStudio();
+        document.getElementById('explorador-rutas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  renderStudio();
+</script>
