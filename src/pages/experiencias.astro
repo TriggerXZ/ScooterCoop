@@ -29,9 +29,9 @@ import { MEDIA } from '../data/catalog';
       <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-300">
         <span>3 rutas curadas</span>
         <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
-        <span>Desde $35.000 COP</span>
+        <span>Desde $40.000 COP</span>
         <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
-        <span>Salida en Puerta de Oro</span>
+        <span>Salida en Calle 78 · Caimán del Río</span>
       </div>
     </div>
   </SubpageHero>
@@ -64,9 +64,9 @@ import { MEDIA } from '../data/catalog';
   const skySunset = document.getElementById('expSkySunset');
   const skyNight = document.getElementById('expSkyNight');
 
-  const activeTrackLine = document.getElementById('expActiveTrackLine');
-  const activeTrackFlow = document.getElementById('expActiveTrackFlow');
-  const nodeGroups = document.querySelectorAll<SVGGElement>('[data-exp-node]');
+  const corridorProgressFill = document.getElementById('expCorridorProgressFill');
+  const reachPercentLabel = document.getElementById('expReachPercentLabel');
+  const stopCards = document.querySelectorAll<HTMLLIElement>('[data-exp-stop-card]');
 
   const timeBreakdownText = document.getElementById('expTimeBreakdownText');
   const barInduction = document.getElementById('expBarInduction');
@@ -128,46 +128,82 @@ import { MEDIA } from '../data/catalog';
     skyNight?.classList.toggle('opacity-100', slot.skyMode === 'night');
     skyNight?.classList.toggle('opacity-0', slot.skyMode !== 'night');
 
-    // Sync corridor heading & clock
+    // Sync corridor heading, reach bar & clock
     const furthestStop = MALECON_MILESTONES_SHORT[route.maxStopIndex];
     if (corridorHeading && furthestStop) {
-      corridorHeading.textContent = `Norte (Km 0.0) → Sur (Km ${furthestStop.km.toFixed(1)}) · Ida y vuelta ${route.roundTripKm.toFixed(1)} km`;
+      corridorHeading.textContent = `Norte (Km 0.0 · Caimán Cll 78) → Sur (Km ${furthestStop.km.toFixed(1)} · ${furthestStop.shortName}) · Ida y vuelta ${route.roundTripKm.toFixed(1)} km`;
+    }
+    if (furthestStop) {
+      const pct = Math.max(10, Math.min(100, Math.round((furthestStop.km / 5.0) * 100)));
+      if (corridorProgressFill) corridorProgressFill.style.width = `${pct}%`;
+      if (reachPercentLabel) reachPercentLabel.textContent = `${pct}% del corredor (hasta Km ${furthestStop.km.toFixed(1)})`;
     }
     if (slotAtmosphere) slotAtmosphere.textContent = slot.breezeLabel;
     if (clockWindow) clockWindow.textContent = `${summary.departureClock} → ${summary.returnClock}`;
 
-    // Sync SVG track length & illuminated stops
-    if (furthestStop) {
-      activeTrackLine?.setAttribute('x2', String(furthestStop.x));
-      activeTrackFlow?.setAttribute('x2', String(furthestStop.x));
-    }
+    // Sync 6-stop corridor cards cleanly
+    stopCards.forEach((card) => {
+      const idx = parseInt(card.getAttribute('data-exp-stop-card') || '0', 10);
+      const hasPoint = card.getAttribute('data-has-point') === 'true';
+      const isIncluded = route.activeStopIndices.includes(idx);
+      const isReached = idx <= route.maxStopIndex;
 
-    nodeGroups.forEach((g) => {
-      const idx = parseInt(g.getAttribute('data-exp-node') || '0', 10);
-      const isHighlighted = route.activeStopIndices.includes(idx);
+      card.className = isIncluded
+        ? 'rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between gap-2.5 bg-sky-400/15 border-sky-400/70 text-white shadow-sm'
+        : isReached
+        ? 'rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between gap-2.5 bg-white/[0.06] border-white/15 text-slate-200'
+        : 'rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between gap-2.5 bg-white/[0.02] border-white/10 text-slate-500';
 
-      const halo = g.querySelector('[data-node-halo]');
-      const dot = g.querySelector('[data-node-dot]');
-      const km = g.querySelector('[data-node-km]');
-      const label = g.querySelector('[data-node-label]');
-      const role = g.querySelector('[data-node-role]');
+      const badge = card.querySelector('[data-stop-badge]');
+      const kmEl = card.querySelector('[data-stop-km]');
+      const nameEl = card.querySelector('[data-stop-name]');
+      const subEl = card.querySelector('[data-stop-sub]');
+      const statusEl = card.querySelector('[data-stop-status]');
 
-      if (halo) {
-        halo.classList.toggle('opacity-100', isHighlighted);
-        halo.classList.toggle('opacity-0', !isHighlighted);
+      if (badge) {
+        badge.className = isIncluded
+          ? 'w-6 h-6 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0 bg-sky-400 text-navy-950'
+          : isReached
+          ? 'w-6 h-6 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0 bg-navy-800 text-sky-300'
+          : 'w-6 h-6 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0 bg-navy-950 text-slate-500';
       }
-      if (dot) {
-        dot.setAttribute('r', isHighlighted ? '7' : '5');
-        dot.setAttribute('fill', isHighlighted ? '#38BDF8' : '#1E293B');
-        dot.setAttribute('stroke', isHighlighted ? '#FFFFFF' : '#64748B');
+      if (kmEl) {
+        kmEl.className = isIncluded
+          ? 'font-mono text-[11px] font-semibold tabular-price text-sky-300'
+          : isReached
+          ? 'font-mono text-[11px] font-semibold tabular-price text-slate-300'
+          : 'font-mono text-[11px] font-semibold tabular-price text-slate-500';
       }
-      if (km) km.setAttribute('fill', isHighlighted ? '#7DD3FC' : '#64748B');
-      if (label) {
-        label.setAttribute('fill', isHighlighted ? '#FFFFFF' : '#64748B');
-        label.setAttribute('font-weight', isHighlighted ? '700' : '500');
+      if (nameEl) {
+        nameEl.className = isIncluded
+          ? 'font-display text-sm font-bold leading-snug text-white'
+          : isReached
+          ? 'font-display text-sm font-bold leading-snug text-slate-200'
+          : 'font-display text-sm font-bold leading-snug text-slate-500';
       }
-      if (role) {
-        role.setAttribute('fill', isHighlighted ? '#38BDF8' : 'transparent');
+      if (subEl) {
+        subEl.className = isIncluded
+          ? 'text-[11px] mt-0.5 leading-snug text-slate-200'
+          : isReached
+          ? 'text-[11px] mt-0.5 leading-snug text-slate-400'
+          : 'text-[11px] mt-0.5 leading-snug text-slate-600';
+      }
+      if (statusEl) {
+        statusEl.className = isIncluded
+          ? 'font-mono text-[10px] pt-2 border-t border-sky-400/25 text-sky-300'
+          : isReached
+          ? 'font-mono text-[10px] pt-2 border-t border-white/10 text-slate-400'
+          : 'font-mono text-[10px] pt-2 border-t border-white/5 text-slate-600';
+
+        if (idx === 0) {
+          statusEl.textContent = 'Salida · Punto ScooterCoop #1';
+        } else if (isIncluded) {
+          statusEl.textContent = hasPoint ? `Parada foto · Punto #${idx + 1}` : 'Parada fotográfica incluida';
+        } else if (isReached) {
+          statusEl.textContent = hasPoint ? `Paso · Punto #${idx + 1}` : 'Paso panorámico';
+        } else {
+          statusEl.textContent = 'Disponible en Ruta Completa';
+        }
       }
     });
 

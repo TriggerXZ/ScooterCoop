@@ -19,11 +19,11 @@ export const MAX_UNITS_PER_SLOT = 12;
 
 export const PLAN_CATALOG = {
   '30min': { id: '30min', name: 'Recorrido Esencial', durationMinutes: 30, price: 25000 },
-  '40min': { id: '40min', name: 'Paseo Malecón', durationMinutes: 40, price: 30000 },
-  '60min': { id: '60min', name: 'Gran Travesía', durationMinutes: 60, price: 40000 },
-  'ruta-cultura': { id: 'ruta-cultura', name: 'Ruta Cultura Barranquillera', durationMinutes: 75, price: 35000 },
-  'ruta-atardecer': { id: 'ruta-atardecer', name: 'Ruta Atardecer Mágico', durationMinutes: 90, price: 40000 },
-  'ruta-completa': { id: 'ruta-completa', name: 'Ruta Completa del Malecón', durationMinutes: 120, price: 50000 },
+  '40min': { id: '40min', name: 'Paseo Malecón', durationMinutes: 40, price: 35000 },
+  '60min': { id: '60min', name: 'Gran Travesía', durationMinutes: 60, price: 45000 },
+  'ruta-cultura': { id: 'ruta-cultura', name: 'Ruta Cultura Barranquillera', durationMinutes: 75, price: 40000 },
+  'ruta-atardecer': { id: 'ruta-atardecer', name: 'Ruta Atardecer Mágico', durationMinutes: 90, price: 45000 },
+  'ruta-completa': { id: 'ruta-completa', name: 'Ruta Completa del Malecón', durationMinutes: 120, price: 55000 },
 } as const;
 
 export type PlanId = keyof typeof PLAN_CATALOG;

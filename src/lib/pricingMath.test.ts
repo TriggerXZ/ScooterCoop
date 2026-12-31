@@ -9,11 +9,11 @@ import {
 
 test('standard individual estimate calculates exact subtotal and COP per minute', () => {
   const quote = computePricingQuote({ planId: '40min', qty: 2 });
-  assert.equal(quote.subtotal, 60000);
+  assert.equal(quote.subtotal, 70000);
   assert.equal(quote.discountAmount, 0);
-  assert.equal(quote.totalPrice, 60000);
-  assert.equal(quote.effectiveUnitPrice, 30000);
-  assert.equal(quote.pricePerMinute, 750);
+  assert.equal(quote.totalPrice, 70000);
+  assert.equal(quote.effectiveUnitPrice, 35000);
+  assert.equal(quote.pricePerMinute, 875);
   assert.equal(quote.scootersUntilGroupDiscount, 3);
   assert.equal(quote.groupUnlockPct, 40);
   assert.equal(quote.isCorporateTier, false);
@@ -29,9 +29,9 @@ test('automatic 10% group discount activates strictly at 5 scooters', () => {
   const five = computePricingQuote({ planId: '40min', qty: 5 });
   assert.equal(five.hasGroupDiscount, true);
   assert.equal(five.discountCode, 'GRUPO5+');
-  assert.equal(five.subtotal, 150000);
-  assert.equal(five.discountAmount, 15000);
-  assert.equal(five.totalPrice, 135000);
+  assert.equal(five.subtotal, 175000);
+  assert.equal(five.discountAmount, 17500);
+  assert.equal(five.totalPrice, 157500);
   assert.equal(five.groupUnlockPct, 100);
   assert.equal(five.scootersUntilGroupDiscount, 0);
   assert.equal(five.actionHref, '/reservas?plan=40min&qty=5');
@@ -44,8 +44,8 @@ test('coupon validation supports SEGUNDAVUELTA10, MALECON15 precedence, and inva
     couponCode: ' segundavuelta10 ',
   });
   assert.equal(returnCoupon.couponStatus, 'applied');
-  assert.equal(returnCoupon.discountAmount, 8000);
-  assert.equal(returnCoupon.totalPrice, 72000);
+  assert.equal(returnCoupon.discountAmount, 9000);
+  assert.equal(returnCoupon.totalPrice, 81000);
 
   const promo15 = computePricingQuote({
     planId: 'ruta-atardecer',
@@ -54,8 +54,8 @@ test('coupon validation supports SEGUNDAVUELTA10, MALECON15 precedence, and inva
   });
   assert.equal(promo15.couponStatus, 'applied');
   assert.equal(promo15.discountRate, 0.15);
-  assert.equal(promo15.discountAmount, 36000);
-  assert.equal(promo15.totalPrice, 204000);
+  assert.equal(promo15.discountAmount, 40500);
+  assert.equal(promo15.totalPrice, 229500);
 
   const badCoupon = computePricingQuote({
     planId: '30min',
@@ -77,7 +77,7 @@ test('quantities above online slot cap route cleanly to corporate quote', () => 
   const twelve = computePricingQuote({ planId: 'ruta-completa', qty: 12 });
   assert.equal(twelve.isCorporateTier, true);
   assert.equal(twelve.actionHref, '/contacto?servicio=evento&qty=12');
-  assert.equal(twelve.totalPrice, 540000);
+  assert.equal(twelve.totalPrice, 594000);
 });
 
 test('fleet specs remain locked at 15 km/h and 75 km autonomy across all pricing calculations', () => {

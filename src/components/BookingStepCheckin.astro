@@ -1,4 +1,12 @@
 ---
+import EditorialSelect from './EditorialSelect.astro';
+
+const docTypeOptions = [
+  { value: 'CC', label: 'Cédula de Ciudadanía', meta: 'CC' },
+  { value: 'CE', label: 'Cédula de Extranjería', meta: 'CE' },
+  { value: 'Pasaporte', label: 'Pasaporte', meta: 'PAS' },
+  { value: 'TI', label: 'Tarjeta de Identidad', meta: 'TI' },
+];
 ---
 
 <div id="stepPanel2" class="hidden space-y-6">
@@ -64,16 +72,13 @@
         <label for="booking-doctype" class="block text-xs font-display font-semibold text-ink-600 mb-2">
           Tipo de documento *
         </label>
-        <select
+        <EditorialSelect
           id="booking-doctype"
           name="docType"
-          class="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:outline-none"
-        >
-          <option value="CC">Cédula de Ciudadanía (CC)</option>
-          <option value="CE">Cédula de Extranjería (CE)</option>
-          <option value="Pasaporte">Pasaporte</option>
-          <option value="TI">Tarjeta de Identidad (TI)</option>
-        </select>
+          options={docTypeOptions}
+          selectedValue="CC"
+          headerLabel="Tipo de documento"
+        />
       </div>
 
       <div>
@@ -119,7 +124,7 @@
         </div>
         <span class="font-mono text-xs text-ink-500">1 casco certificado por scooter</span>
       </div>
-      <div id="helmetSelectorsContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      <div id="helmetSelectorsContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
     </div>
 
     <!-- Optional Notes -->

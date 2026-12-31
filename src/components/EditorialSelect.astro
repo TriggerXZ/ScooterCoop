@@ -1,0 +1,319 @@
+---
+export interface EditorialSelectOption {
+  value: string;
+  label: string;
+  meta?: string;
+}
+
+interface Props {
+  id: string;
+  name: string;
+  options: EditorialSelectOption[];
+  placeholder?: string;
+  selectedValue?: string;
+  required?: boolean;
+  headerLabel?: string;
+  size?: 'md' | 'lg';
+}
+
+const {
+  id,
+  name,
+  options,
+  placeholder,
+  selectedValue = '',
+  required = false,
+  headerLabel,
+  size = 'md',
+} = Astro.props;
+
+const initialOption = options.find((o) => o.value === selectedValue) ?? (!placeholder ? options[0] : undefined);
+const initialValue = initialOption ? initialOption.value : '';
+const initialLabel = initialOption ? initialOption.label : placeholder || 'Selecciona una opción';
+const isPlaceholderInitial = !initialOption;
+const heightClass = size === 'lg' ? 'h-12' : 'h-11';
+---
+
+<div
+  class="editorial-select relative"
+  data-editorial-select={id}
+  data-placeholder={placeholder || ''}
+>
+  <!-- Synced native select for standard FormData, accessibility, and programmatic listeners -->
+  <select
+    id={id}
+    name={name}
+    required={required}
+    class="sr-only editorial-select-native"
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    {placeholder && <option value="" selected={initialValue === ''}>{placeholder}</option>}
+    {options.map((opt) => (
+      <option value={opt.value} selected={opt.value === initialValue}>
+        {opt.meta ? `${opt.label} (${opt.meta})` : opt.label}
+      </option>
+    ))}
+  </select>
+
+  <!-- Custom Styled Trigger -->
+  <button
+    type="button"
+    id={`${id}-trigger`}
+    role="combobox"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+    aria-controls={`${id}-listbox`}
+    class:list={[
+      'editorial-select-trigger w-full px-4 rounded-xl border border-slate-300/90 bg-white text-sm flex items-center justify-between gap-3 transition-all duration-150 hover:border-cobalt-500/70 hover:bg-ice-50/35 focus-visible:outline-none focus-visible:border-cobalt-600 focus-visible:ring-2 focus-visible:ring-cobalt-600/20',
+      heightClass,
+    ]}
+  >
+    <span
+      class:list={[
+        'editorial-select-label truncate text-left font-medium',
+        isPlaceholderInitial ? 'text-ink-400' : 'text-navy-900',
+      ]}
+    >
+      {initialLabel}
+    </span>
+    <span class="w-7 h-7 rounded-lg bg-ice-50 border border-ice-200/80 text-cobalt-600 flex items-center justify-center shrink-0 transition-colors">
+      <svg
+        class="editorial-select-chevron w-3.5 h-3.5 transition-transform duration-200 ease-editorial"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Styled Floating Listbox -->
+  <div
+    id={`${id}-listbox`}
+    role="listbox"
+    aria-hidden="true"
+    class="editorial-select-menu pointer-events-none opacity-0 translate-y-1.5 scale-[0.98] origin-top transition-all duration-200 ease-editorial absolute left-0 right-0 min-w-[260px] top-[calc(100%+8px)] z-40 rounded-2xl bg-white border border-slate-200 shadow-elevated overflow-hidden"
+  >
+    {headerLabel && (
+      <div class="bg-navy-950 text-white px-4 py-2.5 flex items-center justify-between gap-2">
+        <span class="font-mono text-[11px] font-semibold text-sky-300 whitespace-nowrap">{headerLabel}</span>
+        <span class="font-mono text-[10px] text-slate-400 shrink-0">ScooterCoop</span>
+      </div>
+    )}
+    <ul class="p-1.5 max-h-64 overflow-y-auto divide-y divide-slate-100/70">
+      {options.map((opt) => {
+        const isSel = opt.value === initialValue;
+        return (
+          <li class="py-0.5 first:pt-0 last:pb-0">
+            <button
+              type="button"
+              role="option"
+              aria-selected={isSel ? 'true' : 'false'}
+              data-option-value={opt.value}
+              data-option-label={opt.label}
+              class:list={[
+                'editorial-select-option w-full text-left px-3 py-2.5 rounded-xl text-sm flex items-center justify-between gap-3 transition-colors',
+                isSel
+                  ? 'bg-ice-50 text-cobalt-600 font-semibold'
+                  : 'text-navy-900 hover:bg-slate-50 font-medium',
+              ]}
+            >
+              <span class="truncate">{opt.label}</span>
+              <span class="flex items-center gap-2 shrink-0">
+                {opt.meta && (
+                  <span class="font-mono text-xs text-ink-500 tabular-price">{opt.meta}</span>
+                )}
+                <svg
+                  class:list={[
+                    'editorial-select-check w-4 h-4 text-cobalt-600 shrink-0 transition-opacity',
+                    isSel ? 'opacity-100' : 'opacity-0',
+                  ]}
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    if (window.__editorialSelectInitialized) return;
+    window.__editorialSelectInitialized = true;
+
+    const closeAll = (exceptRoot) => {
+      document.querySelectorAll('[data-editorial-select]').forEach((root) => {
+        if (root === exceptRoot) return;
+        const trigger = root.querySelector('.editorial-select-trigger');
+        const menu = root.querySelector('.editorial-select-menu');
+        const chevron = root.querySelector('.editorial-select-chevron');
+        trigger?.setAttribute('aria-expanded', 'false');
+        menu?.setAttribute('aria-hidden', 'true');
+        menu?.classList.add('pointer-events-none', 'opacity-0', 'translate-y-1.5', 'scale-[0.98]');
+        menu?.classList.remove('pointer-events-auto', 'opacity-100', 'translate-y-0', 'scale-100');
+        chevron?.classList.remove('rotate-180');
+        trigger?.classList.remove('border-cobalt-600', 'ring-2', 'ring-cobalt-600/20');
+      });
+    };
+
+    const syncFromNative = (root) => {
+      const nativeSel = root.querySelector('.editorial-select-native');
+      const labelEl = root.querySelector('.editorial-select-label');
+      const placeholder = root.getAttribute('data-placeholder') || '';
+      if (!nativeSel || !labelEl) return;
+
+      const val = nativeSel.value;
+      const optionBtns = Array.from(root.querySelectorAll('.editorial-select-option'));
+      let matchedLabel = '';
+
+      optionBtns.forEach((btn) => {
+        const isSel = btn.getAttribute('data-option-value') === val;
+        btn.setAttribute('aria-selected', String(isSel));
+        btn.classList.toggle('bg-ice-50', isSel);
+        btn.classList.toggle('text-cobalt-600', isSel);
+        btn.classList.toggle('font-semibold', isSel);
+        btn.classList.toggle('text-navy-900', !isSel);
+        btn.classList.toggle('font-medium', !isSel);
+        const check = btn.querySelector('.editorial-select-check');
+        check?.classList.toggle('opacity-100', isSel);
+        check?.classList.toggle('opacity-0', !isSel);
+        if (isSel) matchedLabel = btn.getAttribute('data-option-label') || '';
+      });
+
+      if (matchedLabel) {
+        labelEl.textContent = matchedLabel;
+        labelEl.classList.remove('text-ink-400');
+        labelEl.classList.add('text-navy-900');
+      } else {
+        labelEl.textContent = placeholder || 'Selecciona una opción';
+        labelEl.classList.add('text-ink-400');
+        labelEl.classList.remove('text-navy-900');
+      }
+    };
+
+    const initAll = () => {
+      document.querySelectorAll('[data-editorial-select]').forEach((root) => {
+        if (root.getAttribute('data-es-bound') === 'true') return;
+        root.setAttribute('data-es-bound', 'true');
+
+        const nativeSel = root.querySelector('.editorial-select-native');
+        const trigger = root.querySelector('.editorial-select-trigger');
+        const menu = root.querySelector('.editorial-select-menu');
+        const chevron = root.querySelector('.editorial-select-chevron');
+        const optionBtns = Array.from(root.querySelectorAll('.editorial-select-option'));
+
+        const setOpen = (open) => {
+          if (open) closeAll(root);
+          trigger?.setAttribute('aria-expanded', String(open));
+          menu?.setAttribute('aria-hidden', String(!open));
+          if (open) {
+            menu?.classList.remove('pointer-events-none', 'opacity-0', 'translate-y-1.5', 'scale-[0.98]');
+            menu?.classList.add('pointer-events-auto', 'opacity-100', 'translate-y-0', 'scale-100');
+            chevron?.classList.add('rotate-180');
+            trigger?.classList.add('border-cobalt-600', 'ring-2', 'ring-cobalt-600/20');
+          } else {
+            menu?.classList.add('pointer-events-none', 'opacity-0', 'translate-y-1.5', 'scale-[0.98]');
+            menu?.classList.remove('pointer-events-auto', 'opacity-100', 'translate-y-0', 'scale-100');
+            chevron?.classList.remove('rotate-180');
+            trigger?.classList.remove('border-cobalt-600', 'ring-2', 'ring-cobalt-600/20');
+          }
+        };
+
+        trigger?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          setOpen(!isOpen);
+        });
+
+        trigger?.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setOpen(true);
+            const activeIdx = optionBtns.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+            const focusTarget = optionBtns[activeIdx >= 0 ? activeIdx : 0];
+            focusTarget?.focus();
+          }
+        });
+
+        optionBtns.forEach((btn, idx) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-option-value') || '';
+            if (nativeSel) {
+              nativeSel.value = val;
+              nativeSel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            syncFromNative(root);
+            setOpen(false);
+            trigger?.focus();
+          });
+
+          btn.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              optionBtns[(idx + 1) % optionBtns.length]?.focus();
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              optionBtns[(idx - 1 + optionBtns.length) % optionBtns.length]?.focus();
+            } else if (e.key === 'Escape') {
+              e.preventDefault();
+              setOpen(false);
+              trigger?.focus();
+            }
+          });
+        });
+
+        // Also allow programmatic value updates or form.reset()
+        nativeSel?.addEventListener('change', () => syncFromNative(root));
+        nativeSel?.form?.addEventListener('reset', () => {
+          window.setTimeout(() => syncFromNative(root), 0);
+        });
+
+        // Bind label click to custom trigger
+        const nativeId = nativeSel?.getAttribute('id');
+        if (nativeId) {
+          document.querySelectorAll(`label[for="${nativeId}"]`).forEach((lbl) => {
+            lbl.addEventListener('click', (e) => {
+              e.preventDefault();
+              trigger?.focus();
+              setOpen(true);
+            });
+          });
+        }
+
+        syncFromNative(root);
+      });
+    };
+
+    document.addEventListener('click', (e) => {
+      const inside = e.target instanceof Element ? e.target.closest('[data-editorial-select]') : null;
+      if (!inside) closeAll(null);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll(null);
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
+  })();
+</script>

@@ -151,64 +151,48 @@ const corporateHighlights = [
         <div class="lg:col-span-5" data-reveal="kinetic" style="transition-delay: 100ms">
           <article
             data-tilt="2"
-            class="ae-card-glow h-full rounded-2xl bg-navy-950 text-white border border-navy-800 shadow-elevated p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden"
+            class="ae-card-glow h-full rounded-2xl bg-navy-950 text-white border border-navy-800 shadow-elevated overflow-hidden flex flex-col justify-between"
           >
-            <!-- Subtle Marine Top Glow -->
-            <div
-              class="absolute inset-0 pointer-events-none"
-              style="background: radial-gradient(360px circle at 90% 8%, rgba(14, 165, 233, 0.2), transparent 65%);"
-              aria-hidden="true"
-            />
-
-            <div class="relative z-10">
-              <div class="flex items-center justify-between gap-4 mb-6">
-                <span class="font-mono text-xs text-sky-400 font-semibold">02. Tours Guiados</span>
-                <span class="font-mono text-xs text-slate-300 tabular-price">Desde $35.000 COP</span>
+            <div>
+              <!-- Editorial Sunset Photography Header (Replaces Schematic SVG) -->
+              <div class="relative aspect-[16/9] overflow-hidden media-fallback border-b border-white/10">
+                <img
+                  src={MEDIA.guidedTourSunset}
+                  alt="Grupo recorriendo el Gran Malecón del Río al atardecer en tour guiado ScooterCoop"
+                  referrerPolicy="no-referrer"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div class="absolute inset-x-6 bottom-4 flex items-center justify-between text-xs font-mono text-white/95">
+                  <span class="text-sky-300 font-semibold">02. Tours Guiados</span>
+                  <span class="tabular-price font-semibold">Desde $40.000 COP</span>
+                </div>
               </div>
 
-              <!-- Bespoke Animated River Route & Compass SVG Card -->
-              <div class="rounded-2xl bg-navy-900/90 border border-white/10 p-4 mb-6">
-                <svg viewBox="0 0 320 96" class="w-full h-24 overflow-visible" fill="none" aria-hidden="true">
-                  <!-- Soft river curve -->
-                  <path d="M12 72 Q 90 54, 166 64 T 308 50" stroke="rgba(56,189,248,0.22)" stroke-width="10" stroke-linecap="round" />
-                  <!-- Animated dashed itinerary -->
-                  <path d="M22 66 C 84 44, 160 54, 294 36" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" class="ae-dash-flow" />
-                  <!-- North to South route nodes -->
-                  <circle cx="22" cy="66" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.6" />
-                  <circle cx="110" cy="52" r="4" fill="#0B1F3A" stroke="#7DD3FC" stroke-width="1.8" />
-                  <circle cx="204" cy="46" r="4" fill="#0B1F3A" stroke="#7DD3FC" stroke-width="1.8" />
-                  <circle cx="294" cy="36" r="5.5" fill="#1D4ED8" stroke="#38BDF8" stroke-width="2" />
-                  <!-- Labels -->
-                  <text x="22" y="88" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">PUERTA DE ORO</text>
-                  <text x="294" y="20" text-anchor="end" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9">ALETA 5.0 KM</text>
-                  <!-- Rotating miniature compass in corner -->
-                  <g transform="translate(292, 72)">
-                    <circle r="13" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" stroke-dasharray="3 3" class="ae-hud-spin" />
-                    <g class="ae-compass-needle">
-                      <polygon points="0,-7 2.5,0 0,7 -2.5,0" fill="#38BDF8" />
-                    </g>
-                  </g>
-                </svg>
+              <div class="p-7 sm:p-8">
+                <p class="font-mono text-xs text-sky-400 mb-1.5">Acompañados · 75, 90 o 120 minutos</p>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Tours Guiados</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                  Recorridos narrados de norte a sur saliendo desde Caimán del Río (Calle 78) por Sofía Vergara, Luna del Río, Shakira y la Aleta del Tiburón con paradas fotográficas al atardecer.
+                </p>
+
+                <ul class="space-y-2.5 pt-5 border-t border-white/10 mb-8">
+                  {guidedHighlights.map((item) => (
+                    <li class="flex items-start gap-2.5 text-sm text-slate-200">
+                      <svg class="w-4 h-4 text-sky-400 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Tours Guiados</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                Recorridos narrados de norte a sur por Caimán del Río, Luna del Río, Sofía Vergara, Shakira y la Aleta del Tiburón con paradas fotográficas al atardecer.
-              </p>
-
-              <ul class="space-y-2.5 pt-5 border-t border-white/10 mb-8">
-                {guidedHighlights.map((item) => (
-                  <li class="flex items-start gap-2.5 text-sm text-slate-200">
-                    <svg class="w-4 h-4 text-sky-400 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m5 12 5 5L20 7" />
-                    </svg>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <div class="relative z-10 space-y-3">
+            <div class="px-7 sm:px-8 pb-7 sm:pb-8 space-y-3">
               <ActionButton href="/experiencias" variant="sky" class="w-full">
                 Explorar Rutas Guiadas
               </ActionButton>

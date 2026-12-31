@@ -61,8 +61,8 @@ test('departure and return clocks calculate accurately across all slots and dura
 
 test('guided routes compute accurate 5-scooter automatic 10% group reference totals', () => {
   const summary = computeExperienceSchedule('ruta-atardecer', 'dorada');
-  // 5 * 40,000 = 200,000 -> 10% discount = 20,000 -> total 180,000
-  assert.equal(summary.groupFiveDiscount, 20000);
-  assert.equal(summary.groupFiveTotal, 180000);
+  // 5 * 45,000 = 225,000 -> 10% discount = 22,500 -> total 202,500
+  assert.equal(summary.groupFiveDiscount, 22500);
+  assert.equal(summary.groupFiveTotal, 202500);
   assert.equal(summary.actionHref, '/reservas?plan=ruta-atardecer');
 });

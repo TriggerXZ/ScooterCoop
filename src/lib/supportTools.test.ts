@@ -23,13 +23,13 @@ test('estimateContactQuote applies 10% group discount at 5–10 scooters and rou
   const single = estimateContactQuote('40min', 2);
   assert.equal(single.visible, true);
   assert.equal(single.discountPct, 0);
-  assert.equal(single.total, 60000);
+  assert.equal(single.total, 70000);
 
   const group = estimateContactQuote('40min', 5);
   assert.equal(group.discountPct, 10);
-  assert.equal(group.subtotal, 150000);
-  assert.equal(group.discountAmount, 15000);
-  assert.equal(group.total, 135000);
+  assert.equal(group.subtotal, 175000);
+  assert.equal(group.discountAmount, 17500);
+  assert.equal(group.total, 157500);
 
   const corp = estimateContactQuote('40min', 12);
   assert.equal(corp.isCustom, true);

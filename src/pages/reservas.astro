@@ -53,13 +53,13 @@ const bookingSchema = {
     <div class="editorial-container relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="max-w-2xl" data-reveal>
         <p class="text-xs font-mono font-semibold text-sky-400 mb-3">
-          Cupos en tiempo real · Pre-check-in digital · Pase QR
+          Cupos en tiempo real · Comprobante QR · Pago 100% presencial
         </p>
         <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white text-balance mb-3">
-          Reserva tu turno en el Malecón
+          Aparta tu turno en el Malecón
         </h1>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-          Verifica disponibilidad al instante, registra las tallas de casco y genera tu pase digital para salir sin filas en Puerta de Oro.
+          Verifica disponibilidad al instante, registra tus cascos y genera tu código QR de reserva sin pagos en línea: siempre pagas presencialmente al llegar.
         </p>
       </div>
 
@@ -179,6 +179,8 @@ const bookingSchema = {
   const form = document.getElementById('bookingForm') as HTMLFormElement | null;
   const radios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="plan"]'));
   const dateInput = document.getElementById('booking-date') as HTMLInputElement | null;
+  const quickDateBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-quick-date]'));
+  const periodTabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-period-tab]'));
   const timeSelect = document.getElementById('booking-time') as HTMLSelectElement | null;
   const slotTileBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slot-btn]'));
   const qtyInput = document.getElementById('quantity') as HTMLInputElement | null;
@@ -228,6 +230,7 @@ const bookingSchema = {
   let selectedRadio: HTMLInputElement | null = null;
   let slotBookedMap: Record<string, number> = {};
   let appliedCoupon = '';
+  let activePeriod: 'afternoon' | 'sunset' | 'night' = 'sunset';
   let currentStep = 1;
   let lookupTimerHandle: number | null = null;
 
@@ -276,27 +279,101 @@ const bookingSchema = {
   const renderHelmetSelectors = () => {
     if (!helmetContainer) return;
     const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
-    const existingValues = Array.from(helmetContainer.querySelectorAll<HTMLSelectElement>('select')).map((s) => s.value);
+    const existingValues = Array.from(helmetContainer.querySelectorAll<HTMLInputElement>('.helmet-size-input')).map((inp) => inp.value);
     helmetContainer.innerHTML = '';
 
     for (let i = 0; i < qty; i++) {
+      const currentVal = existingValues[i] || 'M';
       const wrapper = document.createElement('div');
-      const label = document.createElement('label');
-      label.className = 'block text-[11px] font-mono text-ink-500 mb-1';
+      wrapper.className = 'p-3 rounded-xl border border-slate-200/90 bg-subtle/70 flex items-center justify-between gap-2.5';
+
+      const label = document.createElement('span');
+      label.className = 'font-mono text-xs font-semibold text-navy-900 whitespace-nowrap';
       label.textContent = `Scooter ${i + 1}`;
-      const sel = document.createElement('select');
-      sel.className = 'helmet-size-select w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy-900 focus:border-cobalt-600 focus:outline-none';
+
+      const hiddenInput = document.createElement('input');
+      hiddenInput.type = 'hidden';
+      hiddenInput.className = 'helmet-size-input';
+      hiddenInput.value = currentVal;
+
+      const group = document.createElement('div');
+      group.className = 'inline-flex p-0.5 rounded-lg bg-white border border-slate-200 gap-0.5';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-label', `Talla de casco para scooter ${i + 1}`);
+
       ['S', 'M', 'L'].forEach((sz) => {
-        const opt = document.createElement('option');
-        opt.value = sz;
-        opt.textContent = sz === 'S' ? 'Talla S' : sz === 'M' ? 'Talla M' : 'Talla L';
-        if ((existingValues[i] || 'M') === sz) opt.selected = true;
-        sel.appendChild(opt);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        const active = currentVal === sz;
+        btn.setAttribute('aria-checked', String(active));
+        btn.textContent = sz;
+        btn.className = active
+          ? 'w-8 h-8 rounded-md font-mono text-xs font-bold bg-navy-950 text-white transition-colors'
+          : 'w-8 h-8 rounded-md font-mono text-xs font-semibold text-ink-600 hover:bg-ice-50 hover:text-navy-900 transition-colors';
+
+        btn.addEventListener('click', () => {
+          hiddenInput.value = sz;
+          Array.from(group.querySelectorAll('button')).forEach((b) => {
+            const isSel = b === btn;
+            b.setAttribute('aria-checked', String(isSel));
+            b.className = isSel
+              ? 'w-8 h-8 rounded-md font-mono text-xs font-bold bg-navy-950 text-white transition-colors'
+              : 'w-8 h-8 rounded-md font-mono text-xs font-semibold text-ink-600 hover:bg-ice-50 hover:text-navy-900 transition-colors';
+          });
+        });
+
+        group.appendChild(btn);
       });
+
       wrapper.appendChild(label);
-      wrapper.appendChild(sel);
+      wrapper.appendChild(hiddenInput);
+      wrapper.appendChild(group);
       helmetContainer.appendChild(wrapper);
     }
+  };
+
+  const syncQuickDateButtons = () => {
+    const curVal = dateInput?.value || '';
+    quickDateBtns.forEach((btn) => {
+      const targetVal = btn.getAttribute('data-quick-date') || '';
+      const active = curVal === targetVal;
+      btn.className = active
+        ? 'quick-date-btn px-2.5 py-1 rounded-lg border border-cobalt-600 bg-ice-50 text-cobalt-600 font-display text-[11px] font-semibold transition-colors whitespace-nowrap'
+        : 'quick-date-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-ink-600 hover:border-cobalt-500/60 hover:text-navy-900 font-display text-[11px] font-semibold transition-colors whitespace-nowrap';
+    });
+  };
+
+  const setActivePeriod = (period: 'afternoon' | 'sunset' | 'night') => {
+    activePeriod = period;
+    periodTabBtns.forEach((tab) => {
+      const id = tab.getAttribute('data-period-tab');
+      const active = id === period;
+      tab.setAttribute('aria-selected', String(active));
+      tab.className = active
+        ? 'slot-period-tab px-3 py-2.5 rounded-xl text-left transition-all duration-200 bg-navy-950 text-white shadow-sm'
+        : 'slot-period-tab px-3 py-2.5 rounded-xl text-left transition-all duration-200 bg-transparent text-ink-600 hover:bg-white/80 hover:text-navy-900';
+
+      const vibe = tab.querySelector('[data-period-vibe]');
+      if (vibe) {
+        vibe.className = active
+          ? 'hidden sm:inline font-mono text-[10px] truncate text-sky-300'
+          : 'hidden sm:inline font-mono text-[10px] truncate text-ink-400';
+      }
+      const range = tab.querySelector('[data-period-range]');
+      if (range) {
+        range.className = active
+          ? 'block font-mono text-[10px] sm:text-[11px] mt-0.5 tabular-price whitespace-nowrap text-slate-300'
+          : 'block font-mono text-[10px] sm:text-[11px] mt-0.5 tabular-price whitespace-nowrap text-ink-500';
+      }
+    });
+
+    slotTileBtns.forEach((btn) => {
+      const win = btn.getAttribute('data-slot-window');
+      const visible = win === period;
+      btn.classList.toggle('flex', visible);
+      btn.classList.toggle('hidden', !visible);
+    });
   };
 
   const updateSlotOptionsUI = () => {
@@ -322,12 +399,7 @@ const bookingSchema = {
 
       const remEl = btn.querySelector('.slot-rem-text');
       if (remEl) {
-        remEl.textContent = avail.soldOut ? 'Agotado' : `${avail.remaining} disp.`;
-      }
-      const barEl = btn.querySelector<HTMLElement>('.slot-occ-bar');
-      if (barEl) {
-        const freeRatio = Math.max(0.06, avail.remaining / MAX_UNITS_PER_SLOT);
-        barEl.style.transform = `scaleX(${freeRatio})`;
+        remEl.textContent = avail.soldOut ? 'Agotado' : `${avail.remaining} cupos libres`;
       }
     });
 
@@ -488,8 +560,31 @@ const bookingSchema = {
 
   dateInput?.addEventListener('change', () => {
     document.getElementById('error-date')?.classList.add('hidden');
+    syncQuickDateButtons();
     updateSummary();
     refreshSlotAvailability();
+  });
+
+  quickDateBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-quick-date') || '';
+      if (dateInput && val) {
+        dateInput.value = val;
+        document.getElementById('error-date')?.classList.add('hidden');
+        syncQuickDateButtons();
+        updateSummary();
+        refreshSlotAvailability();
+      }
+    });
+  });
+
+  periodTabBtns.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const p = tab.getAttribute('data-period-tab');
+      if (p === 'afternoon' || p === 'sunset' || p === 'night') {
+        setActivePeriod(p);
+      }
+    });
   });
 
   slotTileBtns.forEach((btn) => {
@@ -592,15 +687,15 @@ const bookingSchema = {
 
     if (waShare) {
       const msg = [
-        '*Reserva Confirmada - ScooterCoop*',
+        '*Reserva Apartada - ScooterCoop (Pago presencial)*',
         `*Código:* ${pass.code}`,
         `*Plan:* ${pass.planName}`,
         `*Fecha:* ${formatDateEs(pass.date)}`,
         `*Hora:* ${formatTime12(pass.time)}`,
         `*Scooters:* ${pass.qty} (Cascos ${pass.helmetSizes.join(', ')})`,
-        `*Total:* $${pass.totalPrice.toLocaleString('es-CO')} COP`,
+        `*Valor a pagar en estación:* $${pass.totalPrice.toLocaleString('es-CO')} COP`,
       ].join('\n');
-      waShare.setAttribute('href', `https://wa.me/573001234567?text=${encodeURIComponent(msg)}`);
+      waShare.setAttribute('href', `https://wa.me/573117012068?text=${encodeURIComponent(msg)}`);
     }
   };
 
@@ -657,7 +752,7 @@ const bookingSchema = {
       return;
     }
 
-    const helmetSizes = Array.from(document.querySelectorAll<HTMLSelectElement>('.helmet-size-select')).map((s) => s.value);
+    const helmetSizes = Array.from(document.querySelectorAll<HTMLInputElement>('.helmet-size-input')).map((inp) => inp.value);
     const planId = (selectedRadio?.value || '40min') as PlanId;
     const dateVal = dateInput?.value || '';
     const timeVal = timeSelect?.value || '';
@@ -817,6 +912,8 @@ const bookingSchema = {
     performLookup(paramPass);
   }
 
+  syncQuickDateButtons();
+  setActivePeriod(activePeriod);
   updateSummary();
   refreshSlotAvailability();
 </script>

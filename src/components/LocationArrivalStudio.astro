@@ -1,6 +1,7 @@
 ---
 import ActionButton from './ActionButton.astro';
 import { ARRIVAL_ROUTES, STATION_COORDS } from '../lib/locationAccess';
+import { SCOOTERCOOP_POINTS } from '../data/malecon';
 
 const defaultRoute = ARRIVAL_ROUTES[0];
 ---
@@ -9,11 +10,11 @@ const defaultRoute = ARRIVAL_ROUTES[0];
   <div class="editorial-container">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10" data-reveal>
       <div class="max-w-2xl">
-        <p class="eyebrow-label mb-2.5">Plano interactivo de acceso</p>
-        <h2 class="section-heading text-balance">Cómo llegar a la Estación Puerta de Oro</h2>
+        <p class="eyebrow-label mb-2.5">Plano interactivo y mapa de 4 puntos</p>
+        <h2 class="section-heading text-balance">Cómo llegar a nuestros puntos en el Malecón</h2>
       </div>
       <p class="text-sm sm:text-base text-ink-600 max-w-md leading-relaxed">
-        Selecciona tu medio de transporte para iluminar la ruta exacta desde la Vía 40 o el Malecón hasta nuestro punto base en el Km 0.0.
+        Consulta la ruta exacta de acceso por la Vía 40 con Calle 78 o alterna al mapa general con nuestros 4 puntos operativos en el Gran Malecón.
       </p>
     </div>
 
@@ -23,14 +24,27 @@ const defaultRoute = ARRIVAL_ROUTES[0];
         class="lg:col-span-7 bg-navy-950 rounded-3xl border border-navy-800 overflow-hidden flex flex-col justify-between shadow-elevated"
         data-reveal
       >
-        <!-- Top Architectural Metadata Strip -->
-        <div class="px-5 sm:px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 text-xs font-mono text-slate-300">
-            <svg viewBox="0 0 18 18" class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <circle cx="9" cy="9" r="7" />
-              <path d="M9 2v3M9 13v3M2 9h3M13 9h3" stroke-linecap="round" />
-            </svg>
-            <span>Plano Sector 1 · Puerta de Oro</span>
+        <!-- Top Architectural Metadata Strip + Map View Switcher -->
+        <div class="px-5 sm:px-6 py-3.5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex p-1 bg-white/10 rounded-xl border border-white/10" role="tablist" aria-label="Vista del mapa">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-loc-map-view="blueprint"
+              class="loc-map-view-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold bg-sky-400 text-navy-950 transition-colors whitespace-nowrap"
+            >
+              Plano Calle 78
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-loc-map-view="points-map"
+              class="loc-map-view-btn px-3 py-1.5 rounded-lg text-xs font-display font-semibold text-slate-300 hover:text-white transition-colors whitespace-nowrap"
+            >
+              Mapa 4 puntos ScooterCoop
+            </button>
           </div>
           <span
             id="blueprintActiveTag"
@@ -40,8 +54,8 @@ const defaultRoute = ARRIVAL_ROUTES[0];
           </span>
         </div>
 
-        <!-- Interactive Architectural SVG Schematic -->
-        <div class="relative w-full bg-navy-950 px-2 sm:px-4 py-3 flex-1 flex items-center">
+        <!-- View 1: Interactive Architectural SVG Schematic (Calle 78) -->
+        <div id="locViewBlueprint" class="relative w-full bg-navy-950 px-2 sm:px-4 py-3 flex-1 flex items-center">
           <svg
             id="stationBlueprintSvg"
             data-active-route={defaultRoute.id}
@@ -122,7 +136,7 @@ const defaultRoute = ARRIVAL_ROUTES[0];
               MALECÓN
             </text>
             <text x="494" y="400" fill="rgba(148,163,184,0.55)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">
-              HACIA CAIMÁN ↓
+              HACIA LA TOTI ↓
             </text>
 
             <!-- Vía 40 Avenue (West vertical corridor) -->
@@ -143,13 +157,13 @@ const defaultRoute = ARRIVAL_ROUTES[0];
               VÍA 40
             </text>
 
-            <!-- Calle 79 Connector & Glorieta Norte -->
+            <!-- Calle 78 Connector & Glorieta Norte -->
             <rect x="96" y="198" width="140" height="36" fill="#0F2644" />
             <line x1="96" y1="198" x2="220" y2="198" stroke="rgba(148,163,184,0.24)" stroke-width="1" />
             <line x1="96" y1="234" x2="220" y2="234" stroke="rgba(148,163,184,0.24)" stroke-width="1" />
             <line x1="106" y1="216" x2="212" y2="216" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="7 7" />
             <text x="158" y="190" fill="rgba(148,163,184,0.75)" font-size="9.5" font-family="JetBrains Mono, monospace" text-anchor="middle">
-              CALLE 79
+              CALLE 78
             </text>
 
             <!-- Roundabout -->
@@ -342,6 +356,36 @@ const defaultRoute = ARRIVAL_ROUTES[0];
               <text x="0" y="-26" fill="#7DD3FC" font-size="9" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">N</text>
             </g>
           </svg>
+        </div>
+
+        <!-- View 2: Official ScooterCoop 4-Point Distribution Map (/mapa.jpg) -->
+        <div id="locViewPointsMap" class="hidden flex-1 flex-col justify-center bg-navy-950 p-5 sm:p-6 gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <span class="text-sky-300 font-semibold">Distribución actual en el Gran Malecón</span>
+            <span class="text-slate-400">Accesos por Calle 78 y Calle 72</span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-white/15 bg-navy-900 shadow-lg">
+            <img
+              src="/mapa.jpg"
+              alt="Mapa oficial de distribución de patinetas ScooterCoop con los 4 puntos en el Gran Malecón: Calle 78, Plaza de las Luces (La Toti), Pabellón de Cristal (El Cubo) y Calle 72"
+              class="w-full h-auto object-contain block"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {SCOOTERCOOP_POINTS.map((pt, i) => (
+              <div class="px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-sky-400 text-navy-950 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  P{i + 1}
+                </span>
+                <div class="min-w-0">
+                  <p class="font-display text-xs font-bold text-white leading-snug">{pt.name}</p>
+                  <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">{pt.landmark}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <!-- Bottom Coordinate Copy & External Navigation Strip -->

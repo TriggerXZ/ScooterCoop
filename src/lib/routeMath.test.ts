@@ -9,11 +9,17 @@ import {
   isNorthToSouthOrdered,
 } from './routeMath';
 
-test('Malecón stops follow strict North to South km ordering from Puerta de Oro to Aleta del Tiburón', () => {
+test('Malecón stops follow strict North to South km ordering from Caimán del Río (Calle 78) to Aleta del Tiburón', () => {
   assert.equal(isNorthToSouthOrdered(MALECON_STOPS), true);
-  assert.equal(MALECON_STOPS[0].id, 'puerta-de-oro');
+  assert.equal(MALECON_STOPS[0].id, 'caiman-del-rio');
+  assert.equal(MALECON_STOPS[1].id, 'sofia-vergara');
+  assert.equal(MALECON_STOPS[2].id, 'luna-del-rio');
+  assert.equal(MALECON_STOPS[3].id, 'calle-72');
+  assert.equal(MALECON_STOPS[4].id, 'shakira');
   assert.equal(MALECON_STOPS[MALECON_STOPS.length - 1].id, 'aleta-tiburon');
   assert.equal(MALECON_STOPS[MALECON_STOPS.length - 1].km, 5.0);
+  const scooterPoints = MALECON_STOPS.filter((s) => s.hasScooterPoint);
+  assert.equal(scooterPoints.length, 4);
 });
 
 test('Fleet safety invariants enforce 15 km/h max speed and 75 km autonomy', () => {

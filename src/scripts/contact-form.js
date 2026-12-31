@@ -66,9 +66,9 @@ document.addEventListener('DOMContentLoaded', function () {
   if (servicioSelect && cantidadInput && totalContainer && totalPriceElement) {
     const precios = {
       '30min': 25000,
-      '40min': 30000,
-      '60min': 40000,
-      'grupo': 40000, // Por persona
+      '40min': 35000,
+      '60min': 45000,
+      'grupo': 45000, // Por persona
       'evento': 0 // A cotizar
     };
 

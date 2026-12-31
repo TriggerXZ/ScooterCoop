@@ -9,19 +9,19 @@ import { MEDIA } from '../data/catalog';
 
 <Layout
   title="Ubicación"
-  description="Encuentra la estación principal de ScooterCoop en el Gran Malecón del Río, Sector Puerta de Oro (Vía 40 con calle 79), Barranquilla."
+  description="Encuentra los 4 puntos ScooterCoop en el Gran Malecón del Río: Calle 78 (Caimán del Río), La Toti (Sofía Vergara), El Cubo (Luna del Río) y acceso Calle 72."
   schemaType="website"
 >
   <SubpageHero
     breadcrumb="Ubicación"
-    eyebrow="Vía 40 con Calle 79 · Sector Puerta de Oro"
-    title="Nuestra estación en el Gran Malecón del Río"
-    subtitle="Punto base en el extremo norte (Km 0.0) con acceso vehicular, Transmetro y salida inmediata a la ciclovía peatonal frente al río Magdalena."
+    eyebrow="Vía 40 con Calle 78 y acceso Calle 72 · 4 puntos"
+    title="Nuestros puntos en el Gran Malecón del Río"
+    subtitle="Estación principal en el acceso de la calle 78 (Caimán del Río / Puerta de Oro) y tres puntos adicionales en La Toti, El Cubo y el acceso de la calle 72."
     image={MEDIA.maleconAerial}
     imageAlt="Vista panorámica del Gran Malecón del Río en Barranquilla"
   >
     <div class="mt-7 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-mono text-slate-300">
-      <span>Km 0.0 · Puerta de Oro</span>
+      <span>Calle 78 · La Toti · El Cubo · Calle 72</span>
       <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
       <span>Coordenadas 11.0041, -74.8070</span>
       <span aria-hidden="true" class="hidden sm:inline text-slate-600">·</span>
@@ -85,9 +85,39 @@ import { MEDIA } from '../data/catalog';
     }
   };
 
+  const mapViewBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-loc-map-view]'));
+  const blueprintView = document.getElementById('locViewBlueprint');
+  const pointsMapView = document.getElementById('locViewPointsMap');
+
+  const selectMapView = (view: 'blueprint' | 'points-map') => {
+    mapViewBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-loc-map-view') === view;
+      btn.setAttribute('aria-selected', String(active));
+      btn.classList.toggle('bg-sky-400', active);
+      btn.classList.toggle('text-navy-950', active);
+      btn.classList.toggle('text-slate-300', !active);
+    });
+    if (blueprintView) {
+      blueprintView.classList.toggle('hidden', view !== 'blueprint');
+      blueprintView.classList.toggle('flex', view === 'blueprint');
+    }
+    if (pointsMapView) {
+      pointsMapView.classList.toggle('hidden', view !== 'points-map');
+      pointsMapView.classList.toggle('flex', view === 'points-map');
+    }
+  };
+
+  mapViewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = (btn.getAttribute('data-loc-map-view') || 'blueprint') as 'blueprint' | 'points-map';
+      selectMapView(v);
+    });
+  });
+
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const id = tab.getAttribute('data-arrival-tab') || 'car';
+      selectMapView('blueprint');
       selectArrivalMode(id);
     });
   });

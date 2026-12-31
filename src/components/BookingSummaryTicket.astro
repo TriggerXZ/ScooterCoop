@@ -63,14 +63,17 @@
     </div>
 
     <div class="py-5 flex items-baseline justify-between gap-3">
-      <span class="font-display text-sm font-semibold text-slate-200 whitespace-nowrap">Total estimado</span>
+      <div>
+        <span class="font-display text-sm font-semibold text-slate-200 whitespace-nowrap block">Total presencial</span>
+        <span class="font-mono text-[10px] text-slate-400">Sin cobro en línea</span>
+      </div>
       <span id="summary-total" class="font-display text-2xl font-extrabold text-sky-300 tabular-price whitespace-nowrap">$0 COP</span>
     </div>
 
     <div id="bookingFormFeedback" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed"></div>
 
     <button type="submit" id="submitBookingBtn" class="hidden btn-sky-on-dark w-full justify-center">
-      <span>Confirmar y Generar Pase QR</span>
+      <span>Apartar Cupo y Generar QR</span>
       <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14" />
         <path d="m12 5 7 7-7 7" />
@@ -78,11 +81,11 @@
     </button>
 
     <p id="step1AsideHint" class="text-xs text-slate-300 leading-relaxed pt-3 border-t border-white/10">
-      Elige tu plan, fecha y franja en el Paso 01 y haz clic en <strong class="text-white">Continuar al Pre-Check-In</strong> para emitir tu pase QR.
+      Elige tu plan, fecha y horario en el Paso 01 y continúa para emitir tu <strong class="text-white">comprobante QR de reserva</strong>.
     </p>
 
-    <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
-      Pagas al llegar a Puerta de Oro (efectivo, Nequi, Daviplata o tarjeta). Cancelación sin costo hasta 2 h antes.
+    <p class="text-[11px] text-slate-300 mt-4 pt-3 border-t border-white/10 leading-relaxed">
+      <strong class="text-sky-300">No recibimos pagos en línea.</strong> El QR aparta tu cupo y siempre pagas presencialmente al llegar (efectivo, Nequi, Daviplata o datáfono).
     </p>
   </div>
 </aside>

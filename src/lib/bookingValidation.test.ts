@@ -2,9 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BOOKING_TIME_SLOTS,
+  PASS_STATUS_LABELS,
+  SLOT_PERIODS,
   formatCountdown,
   formatTime12,
   getSlotAvailability,
+  getSlotsByWindow,
   validateBookingStep1,
   validateBookingStep2,
   validatePassCodeFormat,
@@ -22,6 +25,10 @@ test('getSlotAvailability calculates remaining units and soldOut accurately', ()
   assert.equal(slot1730.remaining, 0);
   assert.equal(slot1730.soldOut, true);
   assert.equal(BOOKING_TIME_SLOTS.length, 14);
+  assert.equal(SLOT_PERIODS.length, 3);
+  const groupedSlots = SLOT_PERIODS.flatMap((p) => getSlotsByWindow(p.id));
+  assert.deepEqual(groupedSlots, [...BOOKING_TIME_SLOTS]);
+  assert.match(PASS_STATUS_LABELS.pending, /presencial/i);
 });
 
 test('validateBookingStep1 rejects missing fields and over-capacity requests', () => {
@@ -75,7 +82,7 @@ test('validateBookingStep2 enforces Firestore schema length and waiver constrain
 
   const valid = validateBookingStep2({
     name: 'Laura Martínez',
-    phone: '+57 300 123 4567',
+    phone: '+57 311 701 2068',
     docNumber: '1045678912',
     adultConfirmed: true,
     waiverAccepted: true,

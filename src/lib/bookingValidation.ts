@@ -1,8 +1,23 @@
+export type SlotWindowId = 'afternoon' | 'sunset' | 'night';
+
+export interface SlotPeriodMeta {
+  id: SlotWindowId;
+  label: string;
+  rangeLabel: string;
+  vibe: string;
+}
+
+export const SLOT_PERIODS: SlotPeriodMeta[] = [
+  { id: 'afternoon', label: 'Tarde', rangeLabel: '2:00 – 4:30 PM', vibe: 'Brisa fresca' },
+  { id: 'sunset', label: 'Atardecer', rangeLabel: '5:00 – 6:00 PM', vibe: 'Hora dorada' },
+  { id: 'night', label: 'Noche', rangeLabel: '6:30 – 9:00 PM', vibe: 'Malecón iluminado' },
+];
+
 export interface TimeSlotMeta {
   value: string;
   label: string;
   shortLabel: string;
-  window: 'afternoon' | 'sunset' | 'night';
+  window: SlotWindowId;
   weekendOnly?: boolean;
 }
 
@@ -14,7 +29,7 @@ export const BOOKING_TIME_SLOTS: TimeSlotMeta[] = [
   { value: '16:30', label: '4:30 PM', shortLabel: '4:30 PM', window: 'afternoon' },
   { value: '17:00', label: '5:00 PM · Atardecer', shortLabel: '5:00 PM', window: 'sunset' },
   { value: '17:30', label: '5:30 PM · Atardecer', shortLabel: '5:30 PM', window: 'sunset' },
-  { value: '18:00', label: '6:00 PM', shortLabel: '6:00 PM', window: 'sunset' },
+  { value: '18:00', label: '6:00 PM · Atardecer', shortLabel: '6:00 PM', window: 'sunset' },
   { value: '18:30', label: '6:30 PM', shortLabel: '6:30 PM', window: 'night' },
   { value: '19:00', label: '7:00 PM', shortLabel: '7:00 PM', window: 'night' },
   { value: '19:30', label: '7:30 PM', shortLabel: '7:30 PM', window: 'night' },
@@ -23,8 +38,12 @@ export const BOOKING_TIME_SLOTS: TimeSlotMeta[] = [
   { value: '21:00', label: '9:00 PM', shortLabel: '9:00 PM', window: 'night' },
 ];
 
+export function getSlotsByWindow(windowId: SlotWindowId): TimeSlotMeta[] {
+  return BOOKING_TIME_SLOTS.filter((slot) => slot.window === windowId);
+}
+
 export const PASS_STATUS_LABELS: Record<string, string> = {
-  pending: 'Pendiente en estación',
+  pending: 'Reserva apartada · Pago presencial en estación',
   in_route: 'En ruta en el Malecón',
   completed: 'Recorrido finalizado',
   cancelled: 'Cancelada',

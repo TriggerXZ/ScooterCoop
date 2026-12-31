@@ -1,8 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SubpageHero from '../components/SubpageHero.astro';
+import EditorialSelect from '../components/EditorialSelect.astro';
 import { MEDIA } from '../data/catalog';
 import { CONTACT_SERVICES } from '../lib/supportTools';
+
+const serviceSelectOptions = CONTACT_SERVICES.map((svc) => ({
+  value: svc.id,
+  label: svc.label.replace(/\s*\(\$[\d.]+\)$/, ''),
+  meta: svc.unitPrice > 0 ? `$${svc.unitPrice.toLocaleString('es-CO')}` : 'A medida',
+}));
 ---
 
 <Layout
@@ -118,16 +125,14 @@ import { CONTACT_SERVICES } from '../lib/supportTools';
               <label for="servicio" class="block text-xs font-display font-semibold text-navy-900 mb-2">
                 Servicio de interés
               </label>
-              <select
+              <EditorialSelect
                 id="servicio"
                 name="servicio"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-navy-900 focus:border-cobalt-600 focus:ring-2 focus:ring-cobalt-600/15 focus:outline-none transition-colors"
-              >
-                <option value="">Selecciona una opción</option>
-                {CONTACT_SERVICES.map((svc) => (
-                  <option value={svc.id}>{svc.label}</option>
-                ))}
-              </select>
+                options={serviceSelectOptions}
+                placeholder="Selecciona una opción"
+                headerLabel="Tarifas ScooterCoop · COP"
+                size="lg"
+              />
             </div>
             <div>
               <label for="cantidad" class="block text-xs font-display font-semibold text-navy-900 mb-2">
@@ -219,8 +224,8 @@ import { CONTACT_SERVICES } from '../lib/supportTools';
                   <circle cx="12" cy="10" r="3" />
                 </svg>
                 <div>
-                  <dt class="font-semibold text-white">Malecón del Río · Puerta de Oro</dt>
-                  <dd class="text-slate-300 mt-0.5">Vía 40 con calle 79, Barranquilla</dd>
+                  <dt class="font-semibold text-white">Malecón del Río · 4 puntos activos</dt>
+                  <dd class="text-slate-300 mt-0.5">Vía 40 con calle 78, La Toti, El Cubo y calle 72</dd>
                 </div>
               </div>
 
@@ -229,7 +234,7 @@ import { CONTACT_SERVICES } from '../lib/supportTools';
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
                 </svg>
                 <div>
-                  <dt class="font-semibold text-white tabular-price">+57 300 123 4567</dt>
+                  <dt class="font-semibold text-white tabular-price">+57 311 701 2068</dt>
                   <dd class="text-slate-300 mt-0.5">Línea telefónica y atención por WhatsApp</dd>
                 </div>
               </div>
@@ -259,7 +264,7 @@ import { CONTACT_SERVICES } from '../lib/supportTools';
 
             <div class="pt-6 mt-6 border-t border-white/15">
               <a
-                href="https://wa.me/573001234567"
+                href="https://wa.me/573117012068"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-sky-on-dark w-full"
@@ -332,6 +337,7 @@ import { CONTACT_SERVICES } from '../lib/supportTools';
 
   if (paramServicio && servicioSelect) {
     servicioSelect.value = paramServicio;
+    servicioSelect.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   const updateTotal = () => {
@@ -399,7 +405,7 @@ import { CONTACT_SERVICES } from '../lib/supportTools';
       updateTotal();
     } catch {
       statusMessage.textContent =
-        'No pudimos conectar con el servicio de correo en este momento. Puedes escribirnos directo por WhatsApp al +57 300 123 4567.';
+        'No pudimos conectar con el servicio de correo en este momento. Puedes escribirnos directo por WhatsApp al +57 311 701 2068.';
       statusMessage.className = 'px-4 py-3.5 rounded-xl text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
     } finally {
       if (submitBtn) submitBtn.disabled = false;

@@ -7,11 +7,11 @@ export interface ContactServiceOption {
 
 export const CONTACT_SERVICES: ContactServiceOption[] = [
   { id: '30min', label: 'Alquiler 30 minutos ($25.000)', unitPrice: 25000, category: 'alquiler' },
-  { id: '40min', label: 'Alquiler 40 minutos ($30.000)', unitPrice: 30000, category: 'alquiler' },
-  { id: '60min', label: 'Alquiler 1 hora ($40.000)', unitPrice: 40000, category: 'alquiler' },
-  { id: 'ruta-cultura', label: 'Ruta Cultura ($35.000)', unitPrice: 35000, category: 'ruta' },
-  { id: 'ruta-atardecer', label: 'Ruta Atardecer ($40.000)', unitPrice: 40000, category: 'ruta' },
-  { id: 'ruta-completa', label: 'Ruta Completa ($50.000)', unitPrice: 50000, category: 'ruta' },
+  { id: '40min', label: 'Alquiler 40 minutos ($35.000)', unitPrice: 35000, category: 'alquiler' },
+  { id: '60min', label: 'Alquiler 1 hora ($45.000)', unitPrice: 45000, category: 'alquiler' },
+  { id: 'ruta-cultura', label: 'Ruta Cultura ($40.000)', unitPrice: 40000, category: 'ruta' },
+  { id: 'ruta-atardecer', label: 'Ruta Atardecer ($45.000)', unitPrice: 45000, category: 'ruta' },
+  { id: 'ruta-completa', label: 'Ruta Completa ($55.000)', unitPrice: 55000, category: 'ruta' },
   { id: 'evento', label: 'Evento corporativo / Grupos (+10 scooters)', unitPrice: 0, category: 'evento' },
 ];
 

@@ -9,6 +9,12 @@ import {
 
 const routeOrder: GuidedRouteId[] = ['ruta-cultura', 'ruta-atardecer', 'ruta-completa'];
 const slotOrder: DepartureSlotId[] = ['tarde', 'dorada', 'noche'];
+const defaultRoute = GUIDED_ROUTE_PROFILES['ruta-atardecer'];
+const initialMilestones = MALECON_MILESTONES_SHORT.map((stop) => {
+  const isIncluded = defaultRoute.activeStopIndices.includes(stop.idx);
+  const isReached = stop.idx <= defaultRoute.maxStopIndex;
+  return { ...stop, isIncluded, isReached };
+});
 ---
 
 <section id="explorador-rutas" class="py-16 lg:py-20 bg-navy-950 text-white border-b border-navy-800 relative overflow-hidden">
@@ -94,36 +100,33 @@ const slotOrder: DepartureSlotId[] = ['tarde', 'dorada', 'noche'];
       })}
     </div>
 
-    <!-- Main Interactive Corridor Canvas + Telemetry Split -->
+    <!-- Main Interactive Corridor Board + Telemetry Split -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <!-- Left 8 cols: Animated North -> South Route Corridor SVG -->
-      <div class="lg:col-span-8 bg-navy-900/80 border border-white/15 rounded-2xl p-5 sm:p-7 flex flex-col justify-between">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <!-- Left 8 cols: Structured 6-Stop North -> South Itinerary Board (Zero Confusing Straight-Line SVG) -->
+      <div class="lg:col-span-8 bg-navy-900/80 border border-white/15 rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p class="font-mono text-[11px] text-sky-400" id="expCorridorHeading">
-              Norte (Km 0.0) → Sur (Km 3.5) · Ida y vuelta 7.4 km
+              Norte (Km 0.0 · Caimán Cll 78) → Sur (Km 3.5 · Shakira) · Ida y vuelta 7.4 km
             </p>
             <p class="text-xs text-slate-300 mt-0.5" id="expSlotAtmosphere">
               Brisa fresca y cielo coral sobre el Magdalena
             </p>
           </div>
 
-          <!-- Dynamic Celestial Sky Indicator SVG -->
+          <!-- Dynamic Celestial Sky Indicator -->
           <div class="flex items-center gap-2.5 text-xs font-mono text-slate-200">
             <svg viewBox="0 0 36 36" class="w-8 h-8 shrink-0" fill="none" aria-hidden="true">
-              <!-- Day Sun -->
               <g id="expSkyDay" class="transition-opacity duration-500 opacity-0">
                 <circle cx="18" cy="18" r="6" fill="#FDE047" />
                 <path d="M18 4v4M18 28v4M4 18h4M28 18h4M8.1 8.1l2.8 2.8M25.1 25.1l2.8 2.8M27.9 8.1l-2.8 2.8M10.9 25.1l-2.8 2.8" stroke="#FDE047" stroke-width="1.6" stroke-linecap="round" />
               </g>
-              <!-- Golden Sunset -->
               <g id="expSkySunset" class="transition-opacity duration-500 opacity-100">
                 <path d="M6 23h24" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" />
                 <path d="M11 23a7 7 0 0 1 14 0" fill="#FB923C" />
                 <path d="M18 8v3M10 12l2 2M26 12l-2 2" stroke="#FDBA74" stroke-width="1.6" stroke-linecap="round" />
                 <path d="M9 27h18" stroke="#7DD3FC" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
               </g>
-              <!-- Night Moon + Stars -->
               <g id="expSkyNight" class="transition-opacity duration-500 opacity-0">
                 <path d="M23.5 21.8A8 8 0 0 1 14.2 12.5a8 8 0 1 0 9.3 9.3Z" fill="#7DD3FC" />
                 <circle cx="25" cy="11" r="1.4" fill="#E0F2FE" />
@@ -135,152 +138,113 @@ const slotOrder: DepartureSlotId[] = ['tarde', 'dorada', 'noche'];
           </div>
         </div>
 
-        <!-- Precision North -> South SVG Route Schematic -->
-        <div class="my-2">
-          <svg
-            viewBox="0 0 880 210"
-            class="w-full h-auto overflow-visible"
-            role="img"
-            aria-label="Mapa lineal norte a sur de las paradas de cada ruta guiada en el Gran Malecón"
-          >
-            <defs>
-              <linearGradient id="expActiveTrackGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#38BDF8" />
-                <stop offset="100%" stop-color="#0EA5E9" />
-              </linearGradient>
-              <linearGradient id="expRiverBandGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="rgba(14,165,233,0.06)" />
-                <stop offset="50%" stop-color="rgba(56,189,248,0.2)" />
-                <stop offset="100%" stop-color="rgba(14,165,233,0.06)" />
-              </linearGradient>
-            </defs>
+        <!-- Clean River Corridor Reach Bar + 6-Stop Authentic North -> South Grid -->
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+              <span class="text-sky-300 font-semibold">Norte · Km 0.0 (Calle 78)</span>
+              <span id="expReachPercentLabel" class="text-white tabular-price">70% del corredor (hasta Km 3.5)</span>
+              <span>Sur · Km 5.0 (Aleta)</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+              <div
+                id="expCorridorProgressFill"
+                class="h-full rounded-full bg-gradient-to-r from-cobalt-500 via-sky-400 to-sky-300 transition-all duration-500 ease-editorial"
+                style="width: 70%"
+              ></div>
+            </div>
+          </div>
 
-            <!-- Cardinal Orientation Labels -->
-            <text x="70" y="24" text-anchor="middle" fill="#7DD3FC" font-size="11" font-family="JetBrains Mono, monospace" font-weight="600">
-              NORTE · SALIDA
-            </text>
-            <text x="800" y="24" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="JetBrains Mono, monospace">
-              SUR · EXTREMO KM 5.0
-            </text>
-
-            <!-- Base 5km Malecón Track -->
-            <line x1="70" y1="104" x2="800" y2="104" stroke="rgba(255,255,255,0.14)" stroke-width="5" stroke-linecap="round" />
-
-            <!-- Active Route Segment Track (dynamically resized) -->
-            <line
-              id="expActiveTrackLine"
-              x1="70"
-              y1="104"
-              x2="646"
-              y2="104"
-              stroke="url(#expActiveTrackGrad)"
-              stroke-width="5"
-              stroke-linecap="round"
-              class="transition-all duration-500 ease-editorial"
-            />
-
-            <!-- Animated Energy Flow Overlay on Active Segment -->
-            <line
-              id="expActiveTrackFlow"
-              x1="70"
-              y1="104"
-              x2="646"
-              y2="104"
-              stroke="#E0F2FE"
-              stroke-width="2"
-              stroke-linecap="round"
-              class="ae-dash-flow transition-all duration-500 ease-editorial"
-            />
-
-            <!-- Magdalena River Flowing Wave Band Below Track -->
-            <path
-              d="M 20 176 Q 130 162, 240 176 T 460 176 T 680 176 T 860 176 L 860 202 L 20 202 Z"
-              fill="url(#expRiverBandGrad)"
-            />
-            <path
-              d="M 20 176 Q 130 162, 240 176 T 460 176 T 680 176 T 860 176"
-              fill="none"
-              stroke="rgba(56,189,248,0.45)"
-              stroke-width="1.4"
-              stroke-dasharray="8 6"
-              class="ae-dash-flow"
-            />
-            <text x="440" y="196" text-anchor="middle" fill="#7DD3FC" font-size="10" font-family="JetBrains Mono, monospace" opacity="0.8">
-              RÍO MAGDALENA · CORREDOR FLUVIAL DE 5.0 KM
-            </text>
-
-            <!-- 6 Ordered Malecón Milestones -->
-            {MALECON_MILESTONES_SHORT.map((stop) => {
-              const isInitiallyActive = [0, 1, 2, 4].includes(stop.idx);
+          <!-- 6 Ordered Riverfront Stops in Authentic Sequence -->
+          <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-label="Paradas ordenadas de norte a sur">
+            {initialMilestones.map((stop) => {
+              const { isIncluded, isReached } = stop;
               return (
-                <g data-exp-node={stop.idx} class="transition-opacity duration-300">
-                  {/* Subtle Halo Ring for Highlighted Photo Stops */}
-                  <circle
-                    data-node-halo
-                    cx={stop.x}
-                    cy="104"
-                    r="16"
-                    fill="rgba(56, 189, 248, 0.16)"
-                    stroke="#38BDF8"
-                    stroke-width="1.2"
-                    class:list={['transition-opacity duration-300', isInitiallyActive ? 'opacity-100' : 'opacity-0']}
-                  />
+                <li
+                  data-exp-stop-card={stop.idx}
+                  data-has-point={stop.hasPoint ? 'true' : 'false'}
+                  class:list={[
+                    'rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between gap-2.5',
+                    isIncluded
+                      ? 'bg-sky-400/15 border-sky-400/70 text-white shadow-sm'
+                      : isReached
+                      ? 'bg-white/[0.06] border-white/15 text-slate-200'
+                      : 'bg-white/[0.02] border-white/10 text-slate-500',
+                  ]}
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      data-stop-badge
+                      class:list={[
+                        'w-6 h-6 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0',
+                        isIncluded
+                          ? 'bg-sky-400 text-navy-950'
+                          : isReached
+                          ? 'bg-navy-800 text-sky-300'
+                          : 'bg-navy-950 text-slate-500',
+                      ]}
+                    >
+                      {stop.idx + 1}
+                    </span>
+                    <span
+                      data-stop-km
+                      class:list={[
+                        'font-mono text-[11px] font-semibold tabular-price',
+                        isIncluded ? 'text-sky-300' : isReached ? 'text-slate-300' : 'text-slate-500',
+                      ]}
+                    >
+                      Km {stop.km.toFixed(1)}
+                    </span>
+                  </div>
 
-                  {/* Main Milestone Dot */}
-                  <circle
-                    data-node-dot
-                    cx={stop.x}
-                    cy="104"
-                    r={isInitiallyActive ? '7' : '5'}
-                    fill={isInitiallyActive ? '#38BDF8' : '#1E293B'}
-                    stroke={isInitiallyActive ? '#FFFFFF' : '#64748B'}
-                    stroke-width="2"
-                  />
+                  <div>
+                    <p
+                      data-stop-name
+                      class:list={[
+                        'font-display text-sm font-bold leading-snug',
+                        isIncluded ? 'text-white' : isReached ? 'text-slate-200' : 'text-slate-500',
+                      ]}
+                    >
+                      {stop.shortName}
+                    </p>
+                    <p
+                      data-stop-sub
+                      class:list={[
+                        'text-[11px] mt-0.5 leading-snug',
+                        isIncluded ? 'text-slate-200' : isReached ? 'text-slate-400' : 'text-slate-600',
+                      ]}
+                    >
+                      {stop.subtitle}
+                    </p>
+                  </div>
 
-                  {/* Km Marker Above */}
-                  <text
-                    data-node-km
-                    x={stop.x}
-                    y="74"
-                    text-anchor="middle"
-                    fill={isInitiallyActive ? '#7DD3FC' : '#64748B'}
-                    font-size="11"
-                    font-family="JetBrains Mono, monospace"
-                    font-weight="600"
+                  <p
+                    data-stop-status
+                    class:list={[
+                      'font-mono text-[10px] pt-2 border-t',
+                      isIncluded
+                        ? 'border-sky-400/25 text-sky-300'
+                        : isReached
+                        ? 'border-white/10 text-slate-400'
+                        : 'border-white/5 text-slate-600',
+                    ]}
                   >
-                    Km {stop.km.toFixed(1)}
-                  </text>
-
-                  {/* Stop Name Below */}
-                  <text
-                    data-node-label
-                    x={stop.x}
-                    y="138"
-                    text-anchor="middle"
-                    fill={isInitiallyActive ? '#FFFFFF' : '#64748B'}
-                    font-size="12"
-                    font-family="Plus Jakarta Sans, sans-serif"
-                    font-weight={isInitiallyActive ? '700' : '500'}
-                  >
-                    {stop.shortName}
-                  </text>
-
-                  {/* Tiny Camera / Start Indicator */}
-                  <text
-                    data-node-role
-                    x={stop.x}
-                    y="155"
-                    text-anchor="middle"
-                    fill={isInitiallyActive ? '#38BDF8' : 'transparent'}
-                    font-size="10"
-                    font-family="JetBrains Mono, monospace"
-                  >
-                    {stop.idx === 0 ? 'Base' : 'Parada foto'}
-                  </text>
-                </g>
+                    {stop.idx === 0
+                      ? 'Salida · Punto ScooterCoop #1'
+                      : isIncluded
+                      ? stop.hasPoint
+                        ? `Parada foto · Punto #${stop.idx + 1}`
+                        : 'Parada fotográfica incluida'
+                      : isReached
+                      ? stop.hasPoint
+                        ? `Paso · Punto #${stop.idx + 1}`
+                        : 'Paso panorámico'
+                      : 'Disponible en Ruta Completa'}
+                  </p>
+                </li>
               );
             })}
-          </svg>
+          </ol>
         </div>
 
         <!-- Bottom Time Allocation Stacked Bar -->
@@ -324,18 +288,18 @@ const slotOrder: DepartureSlotId[] = ['tarde', 'dorada', 'noche'];
               Ruta Atardecer Mágico
             </h3>
             <p id="expHostNote" class="text-sm text-slate-300 leading-relaxed mt-2">
-              Ritmo pausado con parada gastronómica en Caimán del Río y miradores en hora dorada.
+              {defaultRoute.hostNote}
             </p>
           </div>
 
           <dl class="space-y-2.5 text-sm">
             <div class="flex items-center justify-between gap-3">
               <dt class="text-slate-400">Tarifa individual</dt>
-              <dd id="expPriceSingle" class="font-mono font-bold text-white tabular-price">$40.000 COP</dd>
+              <dd id="expPriceSingle" class="font-mono font-bold text-white tabular-price">$45.000 COP</dd>
             </div>
             <div class="flex items-center justify-between gap-3">
               <dt class="text-slate-400">Grupo de 5 (10% OFF)</dt>
-              <dd id="expPriceGroup5" class="font-mono font-semibold text-sky-300 tabular-price">$180.000 COP</dd>
+              <dd id="expPriceGroup5" class="font-mono font-semibold text-sky-300 tabular-price">$202.500 COP</dd>
             </div>
             <div class="flex items-center justify-between gap-3">
               <dt class="text-slate-400">Velocidad y autonomía</dt>
@@ -350,7 +314,7 @@ const slotOrder: DepartureSlotId[] = ['tarde', 'dorada', 'noche'];
           <div class="pt-3 border-t border-white/10">
             <p class="font-mono text-[11px] text-slate-400">Recuerdo incluido</p>
             <p id="expPhotoDeliverable" class="text-xs sm:text-sm text-slate-200 mt-1">
-              Retratos con luz cálida frente al Magdalena y Luna del Río
+              {defaultRoute.photoDeliverable}
             </p>
           </div>
         </div>

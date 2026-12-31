@@ -8,24 +8,32 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
-  { label: 'Servicios', href: '/servicios' },
-  { label: 'Precios', href: '/precios' },
-  { label: 'Experiencias', href: '/experiencias' },
-  { label: 'Galería', href: '/galeria' },
-  { label: 'Ubicación', href: '/ubicacion' },
+  { label: 'Servicios', href: '/servicios', desc: 'Alquiler libre, flota y grupos' },
+  { label: 'Precios', href: '/precios', desc: 'Tarifas 30, 40 y 60 min' },
+  { label: 'Experiencias', href: '/experiencias', desc: '3 rutas guiadas en el río' },
+  { label: 'Galería', href: '/galeria', desc: 'Fotos del Gran Malecón' },
+  { label: 'Ubicación', href: '/ubicacion', desc: 'Calle 78, Calle 72 y 4 puntos' },
+];
+
+const moreItems = [
+  { label: 'Preguntas Frecuentes', href: '/faq', desc: 'Requisitos, edades y lluvia' },
+  { label: 'Guía del Malecón', href: '/blog', desc: 'Consejos y rutas locales' },
+  { label: 'Contacto y Eventos', href: '/contacto', desc: 'Grupos y cotizaciones' },
 ];
 
 const isActive = (href: string) => {
   if (href === '/') return currentPath === '/';
   return currentPath.startsWith(href);
 };
+
+const isMoreActive = moreItems.some((item) => isActive(item.href));
 ---
 
 <header
   id="siteHeader"
-  class="fixed top-0 inset-x-0 z-50 h-16 md:h-[72px] bg-white/88 backdrop-blur-md border-b border-slate-200/75 transition-all duration-300"
+  class="fixed top-0 inset-x-0 z-50 h-16 md:h-[72px] bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300"
 >
-  <div class="editorial-container h-full flex items-center justify-between gap-8">
+  <div class="editorial-container h-full flex items-center justify-between gap-6">
     <!-- Zone 1: Brand Wordmark -->
     <a
       href="/"
@@ -35,10 +43,10 @@ const isActive = (href: string) => {
       <span>Scooter<span class="text-cobalt-600 group-hover/brand:text-navy-900 transition-colors">Coop</span></span>
     </a>
 
-    <!-- Zone 2: Primary Navigation Links with Liquid Gliding Indicator -->
+    <!-- Zone 2: Primary Navigation Links + Refined Desktop Submenu -->
     <nav
       id="desktopPrimaryNav"
-      class="relative hidden lg:flex items-center gap-7"
+      class="relative hidden lg:flex items-center gap-6"
       aria-label="Navegación principal"
     >
       {navItems.map((item) => {
@@ -58,6 +66,77 @@ const isActive = (href: string) => {
           </a>
         );
       })}
+
+      <!-- Desktop Submenu ("Más") -->
+      <div class="relative" id="desktopSubmenuWrapper">
+        <button
+          type="button"
+          id="desktopSubmenuToggle"
+          data-nav-link
+          data-active={isMoreActive ? 'true' : 'false'}
+          aria-expanded="false"
+          aria-controls="desktopSubmenuPanel"
+          class:list={[
+            'relative py-2 inline-flex items-center gap-1.5 text-sm font-display font-semibold whitespace-nowrap shrink-0 transition-colors duration-200',
+            isMoreActive ? 'text-cobalt-600' : 'text-ink-600 hover:text-navy-900',
+          ]}
+        >
+          <span>Más</span>
+          <svg
+            id="desktopSubmenuChevron"
+            class="w-3.5 h-3.5 transition-transform duration-200"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        <div
+          id="desktopSubmenuPanel"
+          aria-hidden="true"
+          class="pointer-events-none opacity-0 translate-y-2 scale-[0.98] origin-top-right transition-all duration-200 ease-editorial absolute right-0 top-[calc(100%+14px)] w-[360px] rounded-2xl bg-white border border-slate-200 shadow-elevated overflow-hidden"
+        >
+          <div class="bg-navy-950 text-white px-4 py-3 flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] text-sky-300 font-semibold">Guía y atención</span>
+            <span class="font-mono text-[11px] text-slate-300 tabular-price">Calle 78 · Calle 72</span>
+          </div>
+          <div class="p-2.5 grid grid-cols-1 gap-1">
+            {moreItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'group/sub flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl transition-colors',
+                    active ? 'bg-ice-50 text-cobalt-600' : 'hover:bg-slate-50 text-navy-900',
+                  ]}
+                >
+                  <div>
+                    <p class="font-display text-sm font-semibold leading-tight group-hover/sub:text-cobalt-600 transition-colors">
+                      {item.label}
+                    </p>
+                    <p class="text-xs text-ink-500 mt-0.5">{item.desc}</p>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400 group-hover/sub:text-cobalt-600 group-hover/sub:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </a>
+              );
+            })}
+          </div>
+          <div class="px-4 py-2.5 bg-subtle border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-ink-500">
+            <span>4 puntos en el Malecón</span>
+            <span class="text-cobalt-600 font-semibold tabular-price">15 km/h · 75 km</span>
+          </div>
+        </div>
+      </div>
+
       <span
         id="navGlideInk"
         aria-hidden="true"
@@ -97,43 +176,79 @@ const isActive = (href: string) => {
   </div>
 </header>
 
-<!-- Mobile Navigation Drawer -->
+<!-- Mobile / Tablet Navigation Submenu Drawer -->
 <div
   id="mobileNavDrawer"
-  class="fixed inset-0 z-40 lg:hidden pointer-events-none opacity-0 transition-opacity duration-300"
+  class="fixed inset-0 z-40 lg:hidden pointer-events-none opacity-0 transition-opacity duration-250"
   aria-hidden="true"
 >
-  <div id="mobileNavBackdrop" class="absolute inset-0 bg-navy-950/50 backdrop-blur-sm"></div>
+  <div id="mobileNavBackdrop" class="absolute inset-0 bg-navy-950/60 backdrop-blur-sm"></div>
   <nav
     aria-label="Menú móvil"
-    class="absolute top-[72px] inset-x-4 bg-white border border-slate-200 rounded-2xl shadow-elevated p-5 flex flex-col gap-1 transform -translate-y-4 transition-transform duration-300 ease-editorial"
     id="mobileNavPanel"
+    class="absolute top-[72px] md:top-[80px] inset-x-4 max-h-[calc(100vh-88px)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-elevated transform -translate-y-3 scale-[0.98] transition-all duration-300 ease-editorial"
   >
-    <div class="flex items-center justify-between gap-2 px-3 pb-3 mb-1 border-b border-slate-100">
-      <span class="font-mono text-[11px] text-cobalt-600 font-semibold whitespace-nowrap">Puerta de Oro · Vía 40</span>
-      <span class="font-mono text-[11px] text-ink-500 tabular-price whitespace-nowrap">15 km/h · 75 km</span>
+    <!-- Dark Marine Context Banner -->
+    <div class="bg-navy-950 text-white px-5 py-3.5 flex items-center justify-between gap-3">
+      <div>
+        <p class="font-mono text-[11px] font-semibold text-sky-400">Gran Malecón del Río · 4 puntos</p>
+        <p class="text-xs text-slate-300 mt-0.5">Calle 78 · La Toti · El Cubo · Calle 72</p>
+      </div>
+      <span class="font-mono text-[11px] text-sky-300 tabular-price shrink-0">15 km/h</span>
     </div>
 
-    {navItems.map((item, idx) => {
-      const active = isActive(item.href);
-      return (
-        <a
-          href={item.href}
-          class:list={[
-            'mobile-nav-item px-3.5 py-3 rounded-xl font-display font-semibold text-base transition-all duration-200 flex items-center justify-between',
-            active ? 'bg-ice-50 text-cobalt-600' : 'text-navy-900 hover:bg-slate-50',
-          ]}
-          style={`transition-delay: ${idx * 35}ms;`}
-        >
-          <span>{item.label}</span>
-          <svg class:list={['w-4 h-4 transition-transform', active ? 'text-cobalt-600' : 'text-slate-400']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </a>
-      );
-    })}
+    <!-- Primary Routes -->
+    <div class="p-3 divide-y divide-slate-100">
+      {navItems.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'mobile-nav-item px-3.5 py-3 rounded-xl transition-colors flex items-center justify-between gap-3',
+              active ? 'bg-ice-50 text-cobalt-600' : 'text-navy-900 hover:bg-slate-50',
+            ]}
+          >
+            <div>
+              <p class="font-display font-semibold text-[15px] leading-tight">{item.label}</p>
+              <p class="text-xs text-ink-500 mt-0.5">{item.desc}</p>
+            </div>
+            <svg class:list={['w-4 h-4 shrink-0', active ? 'text-cobalt-600' : 'text-slate-400']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+        );
+      })}
+    </div>
 
-    <div class="pt-3 mt-2 border-t border-slate-100 space-y-3">
+    <!-- Secondary Support Submenu Grid -->
+    <div class="px-4 py-3.5 bg-subtle border-t border-slate-100">
+      <p class="font-mono text-[10px] uppercase tracking-wider text-ink-500 mb-2.5">Más secciones</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        {moreItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'px-3.5 py-2.5 rounded-xl border text-xs font-display font-semibold transition-colors flex items-center justify-between gap-2',
+                active
+                  ? 'bg-white border-cobalt-500 text-cobalt-600'
+                  : 'bg-white border-slate-200/80 text-navy-900 hover:border-cobalt-400 hover:text-cobalt-600',
+              ]}
+            >
+              <span>{item.label}</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 sm:hidden shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <!-- Primary CTA Footer -->
+    <div class="p-4 border-t border-slate-100 bg-white">
       <a href="/reservas" class="btn-primary-blue w-full">
         <span>Reservar Ahora</span>
         <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -141,11 +256,6 @@ const isActive = (href: string) => {
           <path d="m12 5 7 7-7 7" />
         </svg>
       </a>
-      <div class="flex items-center justify-center gap-5 pt-1 text-xs font-display font-semibold text-ink-500">
-        <a href="/faq" class="hover:text-cobalt-600 transition-colors">Preguntas Frecuentes</a>
-        <span aria-hidden="true" class="text-slate-300">·</span>
-        <a href="/contacto" class="hover:text-cobalt-600 transition-colors">Contacto</a>
-      </div>
     </div>
   </nav>
 </div>
@@ -160,15 +270,20 @@ const isActive = (href: string) => {
     const desktopNav = document.getElementById('desktopPrimaryNav');
     const glideInk = document.getElementById('navGlideInk');
 
+    const subWrapper = document.getElementById('desktopSubmenuWrapper');
+    const subToggle = document.getElementById('desktopSubmenuToggle');
+    const subPanel = document.getElementById('desktopSubmenuPanel');
+    const subChevron = document.getElementById('desktopSubmenuChevron');
+
     // Scroll elevation state
     const updateScrollState = () => {
       if (!header) return;
       if (window.scrollY > 16) {
         header.classList.add('bg-white/95', 'shadow-[0_10px_30px_-14px_rgba(7,20,38,0.14)]', 'border-slate-200');
-        header.classList.remove('bg-white/88', 'border-slate-200/75');
+        header.classList.remove('bg-white/90', 'border-slate-200/80');
       } else {
         header.classList.remove('bg-white/95', 'shadow-[0_10px_30px_-14px_rgba(7,20,38,0.14)]', 'border-slate-200');
-        header.classList.add('bg-white/88', 'border-slate-200/75');
+        header.classList.add('bg-white/90', 'border-slate-200/80');
       }
     };
     window.addEventListener('scroll', updateScrollState, { passive: true });
@@ -205,22 +320,62 @@ const isActive = (href: string) => {
       window.addEventListener('resize', () => moveInk(activeLink), { passive: true });
     }
 
-    // Mobile drawer controller
+    // Desktop Submenu ("Más") controller
+    let subHoverTimer = 0;
+    const setSubmenuOpen = (isOpen) => {
+      if (!subToggle || !subPanel) return;
+      subToggle.setAttribute('aria-expanded', String(isOpen));
+      subPanel.setAttribute('aria-hidden', String(!isOpen));
+      if (isOpen) {
+        subPanel.classList.remove('pointer-events-none', 'opacity-0', 'translate-y-2', 'scale-[0.98]');
+        subPanel.classList.add('pointer-events-auto', 'opacity-100', 'translate-y-0', 'scale-100');
+        subChevron?.classList.add('rotate-180');
+      } else {
+        subPanel.classList.add('pointer-events-none', 'opacity-0', 'translate-y-2', 'scale-[0.98]');
+        subPanel.classList.remove('pointer-events-auto', 'opacity-100', 'translate-y-0', 'scale-100');
+        subChevron?.classList.remove('rotate-180');
+      }
+    };
+
+    subToggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = subToggle.getAttribute('aria-expanded') === 'true';
+      setSubmenuOpen(!open);
+    });
+
+    subWrapper?.addEventListener('mouseenter', () => {
+      window.clearTimeout(subHoverTimer);
+      setSubmenuOpen(true);
+    });
+
+    subWrapper?.addEventListener('mouseleave', () => {
+      window.clearTimeout(subHoverTimer);
+      subHoverTimer = window.setTimeout(() => setSubmenuOpen(false), 160);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (subWrapper && !subWrapper.contains(e.target)) {
+        setSubmenuOpen(false);
+      }
+    });
+
+    // Mobile drawer controller with smooth scale/translate and scroll lock
     const setMenuOpen = (isOpen) => {
       if (!drawer || !panel || !toggle) return;
       toggle.setAttribute('aria-expanded', String(isOpen));
       toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
       drawer.setAttribute('aria-hidden', String(!isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
       if (isOpen) {
         drawer.classList.remove('pointer-events-none', 'opacity-0');
         drawer.classList.add('pointer-events-auto', 'opacity-100');
-        panel.classList.remove('-translate-y-4');
-        panel.classList.add('translate-y-0');
+        panel.classList.remove('-translate-y-3', 'scale-[0.98]');
+        panel.classList.add('translate-y-0', 'scale-100');
       } else {
         drawer.classList.add('pointer-events-none', 'opacity-0');
         drawer.classList.remove('pointer-events-auto', 'opacity-100');
-        panel.classList.add('-translate-y-4');
-        panel.classList.remove('translate-y-0');
+        panel.classList.add('-translate-y-3', 'scale-[0.98]');
+        panel.classList.remove('translate-y-0', 'scale-100');
       }
     };
 
@@ -236,7 +391,10 @@ const isActive = (href: string) => {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setSubmenuOpen(false);
+      }
     });
   })();
 </script>

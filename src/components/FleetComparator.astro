@@ -1,5 +1,6 @@
 ---
 import { FLEET_SPECS } from '../data/malecon';
+import { MEDIA } from '../data/catalog';
 import ActionButton from './ActionButton.astro';
 
 const telemetryBars: Record<'standard' | 'pro', { label: string; value: string; pct: number }[]> = {
@@ -13,6 +14,21 @@ const telemetryBars: Record<'standard' | 'pro', { label: string; value: string; 
     { label: 'Confort en adoquín', value: 'Doble susp. 10.5"', pct: 98 },
     { label: 'Capacidad de carga', value: '125 kg', pct: 100 },
   ],
+};
+
+const fleetVisuals: Record<'standard' | 'pro', { src: string; alt: string; specLine: string; metaLine: string }> = {
+  standard: {
+    src: MEDIA.heroMalecon,
+    alt: 'Scooter eléctrico ScooterCoop Urbano S1 sobre el Gran Malecón del Río',
+    specLine: 'CHASIS ALUMINIO MARINO · 15.2 KG',
+    metaLine: 'LLANTAS 10" · FRENO E-ABS + DISCO',
+  },
+  pro: {
+    src: MEDIA.pricingLineup,
+    alt: 'Scooter eléctrico ScooterCoop Travesía Pro con doble suspensión en el Malecón',
+    specLine: 'DOBLE SUSPENSIÓN HIDRÁULICA · 18.5 KG',
+    metaLine: 'LLANTAS 10.5" · DOBLE DISCO VENTILADO',
+  },
 };
 ---
 
@@ -62,191 +78,104 @@ const telemetryBars: Record<'standard' | 'pro', { label: string; value: string; 
     {FLEET_SPECS.map((unit, idx) => {
       const isPro = unit.id === 'pro';
       const bars = telemetryBars[unit.id];
+      const visual = fleetVisuals[unit.id];
       return (
         <article
           data-fleet-card={unit.id}
           data-reveal="kinetic"
-          data-tilt="3"
+          data-tilt="2"
           style={`transition-delay: ${idx * 90}ms`}
           class:list={[
-            'ae-card-glow rounded-3xl p-7 sm:p-8 border transition-all duration-300 flex flex-col justify-between',
+            'ae-card-glow rounded-3xl overflow-hidden border transition-all duration-300 flex flex-col justify-between group',
             isPro
               ? 'bg-navy-950 text-white border-navy-800 shadow-elevated'
               : 'bg-white border-slate-200 shadow-card',
           ]}
         >
           <div>
-            <!-- Model Header & Unboxed Metadata -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <p class:list={['font-mono text-xs font-semibold', isPro ? 'text-sky-400' : 'text-cobalt-600']}>
+            <!-- High-Craft Editorial Photography Showcase (Replaces Stick-Figure Scooter SVGs) -->
+            <div class:list={['relative aspect-[16/9] overflow-hidden media-fallback border-b', isPro ? 'border-white/10' : 'border-slate-100']}>
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                referrerPolicy="no-referrer"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <div class="absolute inset-x-6 bottom-4 flex flex-wrap items-end justify-between gap-2 text-white">
+                <div>
+                  <p class="font-mono text-[11px] font-semibold text-sky-300">{visual.specLine}</p>
+                  <p class="font-mono text-[10px] text-slate-300 mt-0.5">{visual.metaLine}</p>
+                </div>
+                <span class="font-mono text-xs font-bold text-white tabular-price">15 km/h · 75 km</span>
+              </div>
+            </div>
+
+            <div class="p-7 sm:p-8">
+              <!-- Model Header -->
+              <p class:list={['font-mono text-xs font-semibold mb-1.5', isPro ? 'text-sky-400' : 'text-cobalt-600']}>
                 {unit.tag}
               </p>
-              <span class:list={['font-mono text-xs tabular-price', isPro ? 'text-slate-400' : 'text-ink-500']}>
-                15 km/h · 75 km
-              </span>
-            </div>
 
-            <h3 class:list={['font-display text-2xl sm:text-[1.7rem] font-bold mb-2', isPro ? 'text-white' : 'text-navy-900']}>
-              {unit.name}
-            </h3>
-            <p class:list={['text-sm leading-relaxed mb-6', isPro ? 'text-slate-300' : 'text-ink-600']}>
-              {unit.idealFor}
-            </p>
+              <h3 class:list={['font-display text-2xl sm:text-[1.7rem] font-bold mb-2', isPro ? 'text-white' : 'text-navy-900']}>
+                {unit.name}
+              </h3>
+              <p class:list={['text-sm leading-relaxed mb-6', isPro ? 'text-slate-300' : 'text-ink-600']}>
+                {unit.idealFor}
+              </p>
 
-            <!-- Bespoke Inline Vector Blueprint Silhouette -->
-            <div
-              class:list={[
-                'rounded-2xl p-4 sm:p-5 mb-6 border overflow-hidden relative',
-                isPro ? 'bg-navy-900/90 border-white/10' : 'bg-ice-50/75 border-ice-200/80',
-              ]}
-            >
-              <svg viewBox="0 0 360 130" class="w-full h-28 sm:h-32 overflow-visible" fill="none" aria-hidden="true">
-                <!-- Baseline axis -->
-                <line x1="16" y1="108" x2="344" y2="108" stroke={isPro ? 'rgba(56,189,248,0.28)' : 'rgba(29,78,216,0.18)'} stroke-width="1.5" stroke-dasharray="5 5" />
-
-                <!-- Rear fender -->
-                <path
-                  d="M66 80 C 75 68, 96 68, 106 81"
-                  stroke={isPro ? '#94A3B8' : '#64748B'}
-                  stroke-width="3.2"
-                  stroke-linecap="round"
-                />
-
-                <!-- Sculpted Deck + Lithium 75 km Core -->
-                <path
-                  d="M96 90 H226 L242 78"
-                  stroke={isPro ? '#F8FAFC' : '#0B1F3A'}
-                  stroke-width={isPro ? '10' : '8.5'}
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <rect x="114" y="86.5" width="94" height="6.5" rx="3.25" fill={isPro ? '#071426' : '#EFF6FF'} stroke="#0EA5E9" stroke-width="1.2" />
-                <rect x="119" y="88.5" width="22" height="2.5" rx="1.2" fill="#38BDF8" class="ae-bat-bar ae-bat-bar-1" />
-                <rect x="145" y="88.5" width="22" height="2.5" rx="1.2" fill="#38BDF8" class="ae-bat-bar ae-bat-bar-2" />
-                <rect x="171" y="88.5" width="22" height="2.5" rx="1.2" fill="#38BDF8" class="ae-bat-bar ae-bat-bar-3" />
-
-                <!-- Steering Column & Cockpit -->
-                <path
-                  d="M240 80 L256 20 L272 23"
-                  stroke={isPro ? '#E2E8F0' : '#0B1F3A'}
-                  stroke-width="6.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <rect x="249" y="13" width="16" height="6" rx="3" fill="#0EA5E9" />
-                <circle cx="262" cy="29" r="3.4" fill="#38BDF8" />
-
-                {isPro ? (
-                  <!-- Travesía Pro: Highlighted Front & Rear Dual Suspension Coils -->
-                  <g>
-                    <!-- Rear hydraulic shock coil -->
-                    <path
-                      d="M96 86 L90 77 L98 73 L90 69 L96 64"
-                      stroke="#38BDF8"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="ae-coil-pulse"
-                    />
-                    <!-- Front telescopic fork + suspension spring -->
-                    <path d="M244 76 L264 93" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" />
-                    <path
-                      d="M248 64 L257 68 L249 72 L258 76 L251 80"
-                      stroke="#7DD3FC"
-                      stroke-width="2.2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="ae-coil-pulse"
-                    />
-                    <!-- Wide-angle headlight beam -->
-                    <polygon points="265,27 336,42 336,68 264,33" fill="#38BDF8" opacity="0.16" />
-                  </g>
-                ) : (
-                  <!-- Urbano S1: Clean Lightweight Single Fork -->
-                  <g>
-                    <path d="M243 78 L262 93" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round" />
-                    <polygon points="265,27 320,40 320,58 264,32" fill="#0EA5E9" opacity="0.14" />
-                  </g>
-                )}
-
-                <!-- Rear Wheel -->
-                <g transform="translate(86, 93)">
-                  <circle r={isPro ? '16' : '14.5'} stroke={isPro ? '#E2E8F0' : '#0B1F3A'} stroke-width="4.2" fill={isPro ? '#0B1F3A' : '#FFFFFF'} />
-                  <g class="ae-wheel-spin-slow">
-                    <line x1="-8" y1="0" x2="8" y2="0" stroke="#0EA5E9" stroke-width="1.5" />
-                    <line x1="0" y1="-8" x2="0" y2="8" stroke="#0EA5E9" stroke-width="1.5" />
-                  </g>
-                  <circle r="3" fill="#38BDF8" />
-                </g>
-
-                <!-- Front Wheel -->
-                <g transform="translate(264, 93)">
-                  <circle r={isPro ? '16' : '14.5'} stroke={isPro ? '#E2E8F0' : '#0B1F3A'} stroke-width="4.2" fill={isPro ? '#0B1F3A' : '#FFFFFF'} />
-                  <g class="ae-wheel-spin-slow">
-                    <line x1="-8" y1="0" x2="8" y2="0" stroke="#38BDF8" stroke-width="1.5" />
-                    <line x1="0" y1="-8" x2="0" y2="8" stroke="#38BDF8" stroke-width="1.5" />
-                  </g>
-                  <circle r="3.4" fill="#1D4ED8" stroke="#38BDF8" stroke-width="1.4" />
-                </g>
-
-                <!-- Blueprint Callout Legend -->
-                <text x="20" y="24" fill={isPro ? '#7DD3FC' : '#1D4ED8'} font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">
-                  {isPro ? 'DOBLE SUSPENSIÓN + E-ABS' : 'CHASIS LIGERO ALUMINIO'}
-                </text>
-                <text x="20" y="40" fill={isPro ? '#94A3B8' : '#64748B'} font-family="JetBrains Mono, monospace" font-size="9.5">
-                  {isPro ? 'LLANTAS 10.5" · CARGA 125 KG' : 'LLANTAS 10" · PESO 15.2 KG'}
-                </text>
-              </svg>
-            </div>
-
-            <!-- Visual SVG Telemetry Bars -->
-            <div class="space-y-3.5 mb-6">
-              {bars.map((bar) => (
-                <div>
-                  <div class="flex items-center justify-between text-xs mb-1.5">
-                    <span class={isPro ? 'text-slate-300 font-medium' : 'text-ink-600 font-medium'}>{bar.label}</span>
-                    <span class:list={['font-mono font-semibold tabular-price', isPro ? 'text-sky-300' : 'text-navy-900']}>
-                      {bar.value}
-                    </span>
+              <!-- Visual Telemetry Bars -->
+              <div class="space-y-3.5 mb-6">
+                {bars.map((bar) => (
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                      <span class={isPro ? 'text-slate-300 font-medium' : 'text-ink-600 font-medium'}>{bar.label}</span>
+                      <span class:list={['font-mono font-semibold tabular-price', isPro ? 'text-sky-300' : 'text-navy-900']}>
+                        {bar.value}
+                      </span>
+                    </div>
+                    <div class:list={['h-1.5 rounded-full overflow-hidden', isPro ? 'bg-white/10' : 'bg-slate-100']}>
+                      <div
+                        class:list={['h-full rounded-full transition-all duration-700', isPro ? 'bg-gradient-to-r from-cobalt-500 to-sky-400' : 'bg-gradient-to-r from-navy-900 to-cobalt-600']}
+                        style={`width: ${bar.pct}%`}
+                      />
+                    </div>
                   </div>
-                  <div class:list={['h-1.5 rounded-full overflow-hidden', isPro ? 'bg-white/10' : 'bg-slate-100']}>
-                    <div
-                      class:list={['h-full rounded-full transition-all duration-700', isPro ? 'bg-gradient-to-r from-cobalt-500 to-sky-400' : 'bg-gradient-to-r from-navy-900 to-cobalt-600']}
-                      style={`width: ${bar.pct}%`}
-                    />
-                  </div>
+                ))}
+              </div>
+
+              <!-- Detailed Technical Specs -->
+              <dl class="space-y-2.5 text-sm mb-7">
+                <div class:list={['flex items-center justify-between gap-4 py-2 border-b', isPro ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Velocidad fija</dt>
+                  <dd class="font-mono font-semibold text-right tabular-price">{unit.topSpeed}</dd>
                 </div>
-              ))}
+                <div class:list={['flex items-center justify-between gap-4 py-2 border-b', isPro ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Autonomía</dt>
+                  <dd class="font-mono font-semibold text-right tabular-price">{unit.range}</dd>
+                </div>
+                <div class:list={['flex items-center justify-between gap-4 py-2 border-b', isPro ? 'border-white/10' : 'border-slate-100']}>
+                  <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Frenado</dt>
+                  <dd class="font-medium text-right">{unit.braking}</dd>
+                </div>
+                <div class="flex items-center justify-between gap-4 py-2">
+                  <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Iluminación</dt>
+                  <dd class="font-medium text-right">{unit.lighting}</dd>
+                </div>
+              </dl>
+
+              <ActionButton
+                href={isPro ? '/reservas?plan=60min' : '/reservas?plan=40min'}
+                variant={isPro ? 'sky' : 'outline'}
+                class="w-full"
+              >
+                {isPro ? 'Reservar con Travesía Pro' : 'Reservar con Urbano S1'}
+              </ActionButton>
             </div>
-
-            <!-- Detailed Technical Specs -->
-            <dl class="space-y-2.5 text-sm mb-7">
-              <div class:list={['flex items-center justify-between gap-4 py-2 border-b', isPro ? 'border-white/10' : 'border-slate-100']}>
-                <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Velocidad fija</dt>
-                <dd class="font-mono font-semibold text-right tabular-price">{unit.topSpeed}</dd>
-              </div>
-              <div class:list={['flex items-center justify-between gap-4 py-2 border-b', isPro ? 'border-white/10' : 'border-slate-100']}>
-                <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Autonomía</dt>
-                <dd class="font-mono font-semibold text-right tabular-price">{unit.range}</dd>
-              </div>
-              <div class:list={['flex items-center justify-between gap-4 py-2 border-b', isPro ? 'border-white/10' : 'border-slate-100']}>
-                <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Frenado</dt>
-                <dd class="font-medium text-right">{unit.braking}</dd>
-              </div>
-              <div class="flex items-center justify-between gap-4 py-2">
-                <dt class={isPro ? 'text-slate-400' : 'text-ink-500'}>Iluminación</dt>
-                <dd class="font-medium text-right">{unit.lighting}</dd>
-              </div>
-            </dl>
           </div>
-
-          <ActionButton
-            href={isPro ? '/reservas?plan=60min' : '/reservas?plan=40min'}
-            variant={isPro ? 'sky' : 'outline'}
-            class="w-full"
-          >
-            {isPro ? 'Reservar con Travesía Pro' : 'Reservar con Urbano S1'}
-          </ActionButton>
         </article>
       );
     })}
