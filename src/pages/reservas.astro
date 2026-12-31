@@ -3,15 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import BookingStepRail from '../components/BookingStepRail.astro';
 import BookingStepPlanAndSlot from '../components/BookingStepPlanAndSlot.astro';
 import BookingStepCheckin from '../components/BookingStepCheckin.astro';
-import BookingConfirmedPass from '../components/BookingConfirmedPass.astro';
 import BookingSummaryTicket from '../components/BookingSummaryTicket.astro';
-import BookingPassLookup from '../components/BookingPassLookup.astro';
 
 const bookingSchema = {
   '@context': 'https://schema.org',
   '@type': 'ReservationService',
   name: 'Reservas ScooterCoop',
-  description: 'Reserva tu scooter eléctrico con disponibilidad en tiempo real, pre-check-in digital y pase QR en el Malecón de Barranquilla.',
+  description: 'Configura tu recorrido en scooter eléctrico en el Malecón de Barranquilla y confirma tu turno directamente por WhatsApp.',
   provider: {
     '@type': 'LocalBusiness',
     name: 'ScooterCoop',
@@ -29,7 +27,7 @@ const bookingSchema = {
 
 <Layout
   title="Reservas"
-  description="Configura tu reserva en tiempo real, completa el pre-check-in digital y obtén tu pase QR para rodar en el Gran Malecón."
+  description="Configura tu plan, punto de salida, fecha y horario y envía tu solicitud de reserva directamente por WhatsApp."
   schemaType="website"
 >
   <script type="application/ld+json" set:html={JSON.stringify(bookingSchema)} />
@@ -53,43 +51,28 @@ const bookingSchema = {
     <div class="editorial-container relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="max-w-2xl" data-reveal>
         <p class="text-xs font-mono font-semibold text-sky-400 mb-3" data-i18n="res.heroEyebrow">
-          Cupos en tiempo real · 4 puntos · Comprobante QR · Pago 100% presencial
+          Reserva por WhatsApp · 4 puntos · Pago 100% presencial
         </p>
         <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white text-balance mb-3" data-i18n="res.heroTitle">
           Aparta tu turno en el Malecón
         </h1>
         <p class="text-base sm:text-lg text-slate-300 leading-relaxed" data-i18n="res.heroCopy">
-          Elige en cuál de nuestros 4 puntos deseas salir, verifica disponibilidad al instante y genera tu código QR descargable. Sin pagos en línea: siempre pagas presencialmente al llegar.
+          Elige en cuál de nuestros 4 puntos deseas salir, selecciona tu horario preferido y envíanos tu solicitud pre-armada por WhatsApp. Sin pagos en línea: siempre pagas presencialmente al llegar.
         </p>
       </div>
 
-      <!-- Mode Switcher: New Booking vs Pass Lookup -->
-      <div
-        class="inline-flex p-1.5 bg-white/10 rounded-xl border border-white/15 self-start shrink-0"
-        role="tablist"
-        aria-label="Opciones de reserva"
+      <a
+        href="https://wa.me/573117012068?text=Hola%20ScooterCoop%2C%20quiero%20reservar%20un%20scooter%20en%20el%20Malec%C3%B3n."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-sky-on-dark self-start shrink-0 whitespace-nowrap"
       >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          data-booking-mode="create"
-          data-i18n="res.tabCreate"
-          class="booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap"
-        >
-          Nueva Reserva
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-booking-mode="lookup"
-          data-i18n="res.tabLookup"
-          class="booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition-all whitespace-nowrap"
-        >
-          Consultar Mi Pase (QR)
-        </button>
-      </div>
+        <span>Escribir por WhatsApp</span>
+        <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
     </div>
 
     <div class="absolute inset-x-0 bottom-0 h-8 overflow-hidden pointer-events-none opacity-40" aria-hidden="true">
@@ -102,116 +85,121 @@ const bookingSchema = {
   <!-- Main Workspace -->
   <section class="py-10 lg:py-14 bg-subtle">
     <div class="editorial-container">
-      <!-- Active Last Pass Banner (Hydrated if found in localStorage) -->
-      <div id="recentPassBanner" class="hidden mb-6 p-4 rounded-2xl bg-ice-50 border border-ice-200 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-navy-900 text-sky-300 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 20 20" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <rect x="3" y="3" width="5" height="5" rx="1" />
-              <rect x="12" y="3" width="5" height="5" rx="1" />
-              <rect x="3" y="12" width="5" height="5" rx="1" />
-              <path d="M12 12h2v2h-2zM15 15h2v2h-2zM15 12h2M12 15v2" stroke-linecap="round" />
-            </svg>
-          </span>
-          <div>
-            <p class="text-xs font-mono text-cobalt-600 font-semibold">Pase guardado en este dispositivo</p>
-            <p class="text-sm font-display font-bold text-navy-900">
-              Código <span id="recentPassCodeText" class="font-mono"></span>
-            </p>
+      <BookingStepRail />
+
+      <form id="bookingForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <BookingStepPlanAndSlot />
+          <BookingStepCheckin />
+
+          <!-- Step 3: Direct WhatsApp Confirmation Panel -->
+          <div id="stepPanel3" class="hidden bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-subtle space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200/80">
+              <div>
+                <p class="eyebrow-label text-emerald-700 mb-1">Solicitud lista</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">
+                  Envía tu reserva por WhatsApp
+                </h2>
+                <p class="text-sm text-ink-600 mt-1.5 leading-relaxed max-w-xl">
+                  Tu mensaje ya tiene todos los detalles listos. Si no se abrió WhatsApp automáticamente, usa el botón de abajo para enviarlo y confirmar disponibilidad.
+                </p>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-semibold whitespace-nowrap">
+                Sin pago en línea
+              </span>
+            </div>
+
+            <div class="bg-subtle border border-slate-200/80 rounded-2xl p-5">
+              <p class="font-mono text-[11px] font-semibold text-ink-500 mb-2">Vista previa del mensaje</p>
+              <pre id="waMessagePreview" class="whitespace-pre-wrap break-words font-sans text-sm text-navy-900 leading-relaxed"></pre>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                id="waDirectSendBtn"
+                href="https://wa.me/573117012068"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary-blue !px-6 !py-3.5"
+              >
+                <span>Abrir WhatsApp y enviar</span>
+                <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <button type="button" id="copyWaMessageBtn" class="btn-outline-blue !px-5 !py-3.5">
+                Copiar mensaje
+              </button>
+              <button type="button" id="editBookingBtn" class="px-4 py-3 text-sm font-display font-semibold text-ink-600 hover:text-navy-900 transition-colors">
+                Editar datos
+              </button>
+              <button type="button" id="newBookingBtn" class="px-4 py-3 text-sm font-display font-semibold text-ink-500 hover:text-navy-900 transition-colors">
+                Nueva solicitud
+              </button>
+            </div>
+            <p id="copyWaFeedback" class="hidden text-xs font-medium text-emerald-700"></p>
           </div>
         </div>
-        <button type="button" id="openRecentPassBtn" class="btn-outline-blue !px-4 !py-2 !text-xs">
-          Ver pase digital
-        </button>
-      </div>
 
-      <!-- MODE 1: 3-Step Booking Configurator -->
-      <div id="createModePanel">
-        <BookingStepRail />
-
-        <form id="bookingForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-8 space-y-6">
-            <BookingStepPlanAndSlot />
-            <BookingStepCheckin />
-            <BookingConfirmedPass />
-          </div>
-
-          <BookingSummaryTicket />
-        </form>
-      </div>
-
-      <!-- MODE 2: Pass Lookup Panel -->
-      <BookingPassLookup />
+        <BookingSummaryTicket />
+      </form>
     </div>
   </section>
 </Layout>
 
 <script>
+  import { calculatePricing, PLAN_CATALOG, type PlanId } from '../lib/bookingPricing';
   import {
-    calculatePricing,
-    cancelPublicPassTransaction,
-    createBookingTransaction,
-    getSlotCapacitiesForDate,
-    lookupPublicPass,
-    MAX_UNITS_PER_SLOT,
-    reschedulePublicPassTransaction,
-    type PlanId,
-    type PublicPassRecord,
-  } from '../lib/bookingService';
-  import {
-    formatCountdown,
     formatDateEs,
     formatTime12,
-    getSlotAvailability,
-    PASS_STATUS_LABELS,
     validateBookingStep1,
     validateBookingStep2,
-    validatePassCodeFormat,
   } from '../lib/bookingValidation';
-  import { buildPassQrSvg } from '../lib/qrPass';
   import {
-    buildStationMapsUrl,
     DEFAULT_PICKUP_POINT_ID,
     getPickupPoint,
-    isValidPickupPointId,
     type PickupPointId,
   } from '../lib/pickupPoints';
-  import { downloadOfflinePassPng, triggerCalendarDownload } from '../lib/passUtilities';
 
-  const getSiteLang = (): 'es' | 'en' =>
-    document.documentElement.lang?.toLowerCase().startsWith('en') ? 'en' : 'es';
+  const WHATSAPP_NUMBER = '573117012068';
+  const HELMET_SIZES = ['S', 'M', 'L', 'XL'];
 
-  const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.booking-mode-btn'));
-  const createModePanel = document.getElementById('createModePanel');
-  const lookupModePanel = document.getElementById('lookupModePanel');
+  const toLocalIso = (d: Date) => {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
 
+  const todayIso = toLocalIso(new Date());
+  const formatCop = (amount: number) => `$${amount.toLocaleString('es-CO')}`;
+
+  // Core DOM refs
+  const form = document.getElementById('bookingForm') as HTMLFormElement | null;
   const stepPanel1 = document.getElementById('stepPanel1');
   const stepPanel2 = document.getElementById('stepPanel2');
   const stepPanel3 = document.getElementById('stepPanel3');
-  const stepNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-step-item]'));
   const stepTrackFill = document.getElementById('bookingStepTrackFill');
+  const stepNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-step-item]'));
 
-  const form = document.getElementById('bookingForm') as HTMLFormElement | null;
-  const radios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="plan"]'));
-  const pickupRadios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="pickupPoint"]'));
   const dateInput = document.getElementById('booking-date') as HTMLInputElement | null;
-  const quickDateBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-quick-date]'));
-  const periodTabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-period-tab]'));
   const timeSelect = document.getElementById('booking-time') as HTMLSelectElement | null;
-  const slotTileBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-slot-btn]'));
   const qtyInput = document.getElementById('quantity') as HTMLInputElement | null;
-  const decBtn = document.getElementById('qtyDecrement');
-  const incBtn = document.getElementById('qtyIncrement');
+  const qtyDecBtn = document.getElementById('qtyDecrement');
+  const qtyIncBtn = document.getElementById('qtyIncrement');
+  const groupUnlockBar = document.getElementById('groupUnlockBar');
+  const groupDiscountHint = document.getElementById('groupDiscountHint');
   const couponInput = document.getElementById('coupon-code') as HTMLInputElement | null;
   const applyCouponBtn = document.getElementById('applyCouponBtn');
   const couponFeedback = document.getElementById('couponFeedback');
-  const groupDiscountHint = document.getElementById('groupDiscountHint');
-  const groupUnlockBar = document.getElementById('groupUnlockBar');
-
-  const slotSyncStatus = document.getElementById('slotSyncStatus');
   const slotAvailabilityHint = document.getElementById('slotAvailabilityHint');
-  const summaryCapacityArc = document.getElementById('summaryCapacityArc');
-  const summaryCapacityNum = document.getElementById('summaryCapacityNum');
+
+  const toStep2Btn = document.getElementById('toStep2Btn');
+  const backToStep1Btn = document.getElementById('backToStep1Btn');
+  const submitBtn = document.getElementById('submitBookingBtn') as HTMLButtonElement | null;
+  const step1AsideHint = document.getElementById('step1AsideHint');
+  const feedbackEl = document.getElementById('bookingFormFeedback');
 
   const nameInput = document.getElementById('booking-name') as HTMLInputElement | null;
   const phoneInput = document.getElementById('booking-phone') as HTMLInputElement | null;
@@ -219,19 +207,21 @@ const bookingSchema = {
   const docNumberInput = document.getElementById('booking-docnumber') as HTMLInputElement | null;
   const emailInput = document.getElementById('booking-email') as HTMLInputElement | null;
   const notesInput = document.getElementById('booking-notes') as HTMLTextAreaElement | null;
-  const helmetContainer = document.getElementById('helmetSelectorsContainer');
   const waiverAdult = document.getElementById('waiverAdult') as HTMLInputElement | null;
   const waiverRules = document.getElementById('waiverRules') as HTMLInputElement | null;
+  const helmetContainer = document.getElementById('helmetSelectorsContainer');
 
-  const toStep2Btn = document.getElementById('toStep2Btn');
-  const backToStep1Btn = document.getElementById('backToStep1Btn');
-  const submitBookingBtn = document.getElementById('submitBookingBtn') as HTMLButtonElement | null;
-  const step1AsideHint = document.getElementById('step1AsideHint');
-  const feedbackEl = document.getElementById('bookingFormFeedback');
+  const waMessagePreview = document.getElementById('waMessagePreview');
+  const waDirectSendBtn = document.getElementById('waDirectSendBtn') as HTMLAnchorElement | null;
+  const copyWaMessageBtn = document.getElementById('copyWaMessageBtn');
+  const copyWaFeedback = document.getElementById('copyWaFeedback');
+  const editBookingBtn = document.getElementById('editBookingBtn');
+  const newBookingBtn = document.getElementById('newBookingBtn');
 
+  // Summary refs
+  const summaryKmHeading = document.getElementById('summary-km-heading');
   const summaryPlan = document.getElementById('summary-plan');
   const summaryStation = document.getElementById('summary-station');
-  const summaryKmHeading = document.getElementById('summary-km-heading');
   const summaryDate = document.getElementById('summary-date');
   const summaryTime = document.getElementById('summary-time');
   const summaryQty = document.getElementById('summary-qty');
@@ -241,38 +231,47 @@ const bookingSchema = {
   const summaryDiscountVal = document.getElementById('summary-discount-val');
   const summaryTotal = document.getElementById('summary-total');
 
-  const recentPassBanner = document.getElementById('recentPassBanner');
-  const recentPassCodeText = document.getElementById('recentPassCodeText');
-  const openRecentPassBtn = document.getElementById('openRecentPassBtn');
-
-  let selectedRadio: HTMLInputElement | null = null;
-  let selectedPickupPoint: PickupPointId = DEFAULT_PICKUP_POINT_ID;
-  let slotBookedMap: Record<string, number> = {};
-  let appliedCoupon = '';
-  let activePeriod: 'afternoon' | 'sunset' | 'night' = 'sunset';
   let currentStep = 1;
-  let lookupTimerHandle: number | null = null;
-  let lastConfirmedPass: PublicPassRecord | null = null;
-  let activeLookupPass: PublicPassRecord | null = null;
+  let lastWaMessage = '';
+  let appliedCoupon = '';
 
-  const setBookingMode = (mode: 'create' | 'lookup') => {
-    modeBtns.forEach((btn) => {
-      const active = btn.getAttribute('data-booking-mode') === mode;
-      btn.setAttribute('aria-selected', String(active));
-      btn.className = active
-        ? 'booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap'
-        : 'booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition-all whitespace-nowrap';
-    });
-    createModePanel?.classList.toggle('hidden', mode !== 'create');
-    lookupModePanel?.classList.toggle('hidden', mode !== 'lookup');
+  const getSelectedPlanId = (): PlanId | '' => {
+    const checked = document.querySelector<HTMLInputElement>('input[name="plan"]:checked');
+    const val = checked?.value ?? '';
+    return val in PLAN_CATALOG ? (val as PlanId) : '';
   };
 
-  modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = btn.getAttribute('data-booking-mode') === 'lookup' ? 'lookup' : 'create';
-      setBookingMode(m);
-    });
-  });
+  const getSelectedPickupPointId = (): PickupPointId => {
+    const checked = document.querySelector<HTMLInputElement>('input[name="pickupPoint"]:checked');
+    return (checked?.value as PickupPointId) || DEFAULT_PICKUP_POINT_ID;
+  };
+
+  const getQty = (): number => {
+    const raw = Number(qtyInput?.value || 1);
+    return Math.min(10, Math.max(1, Number.isFinite(raw) ? Math.floor(raw) : 1));
+  };
+
+  const toggleError = (id: string, show: boolean, msg?: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (msg) el.textContent = msg;
+    el.classList.toggle('hidden', !show);
+  };
+
+  const clearFeedback = () => {
+    if (!feedbackEl) return;
+    feedbackEl.classList.add('hidden');
+    feedbackEl.textContent = '';
+  };
+
+  const showFeedback = (msg: string, isError = true) => {
+    if (!feedbackEl) return;
+    feedbackEl.textContent = msg;
+    feedbackEl.className = isError
+      ? 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/30 text-red-100'
+      : 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-emerald-500/15 border border-emerald-400/30 text-emerald-100';
+    feedbackEl.classList.remove('hidden');
+  };
 
   const setStep = (step: number) => {
     currentStep = step;
@@ -280,862 +279,443 @@ const bookingSchema = {
     stepPanel2?.classList.toggle('hidden', step !== 2);
     stepPanel3?.classList.toggle('hidden', step !== 3);
 
-    submitBookingBtn?.classList.toggle('hidden', step !== 2);
+    submitBtn?.classList.toggle('hidden', step !== 2);
     step1AsideHint?.classList.toggle('hidden', step !== 1);
 
-    stepNodes.forEach((node) => {
-      const num = parseInt(node.getAttribute('data-step-item') || '1', 10);
-      const state = num === step ? 'current' : num < step ? 'done' : 'upcoming';
-      node.setAttribute('data-state', state);
-    });
-
     if (stepTrackFill) {
-      const ratio = step === 1 ? 0.333 : step === 2 ? 0.666 : 1;
-      stepTrackFill.style.transform = `scaleX(${ratio})`;
+      stepTrackFill.style.transform = `scaleX(${Math.min(1, step / 3)})`;
     }
 
-    window.scrollTo({ top: 170, behavior: 'smooth' });
+    stepNodes.forEach((node) => {
+      const n = Number(node.dataset.stepItem);
+      node.dataset.state = n < step ? 'done' : n === step ? 'current' : 'upcoming';
+    });
+
+    if (step === 2) {
+      renderHelmetSelectors(getQty());
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const renderHelmetSelectors = () => {
+  const renderHelmetSelectors = (qty: number) => {
     if (!helmetContainer) return;
-    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
-    const existingValues = Array.from(helmetContainer.querySelectorAll<HTMLInputElement>('.helmet-size-input')).map((inp) => inp.value);
+    const prevValues = Array.from(helmetContainer.querySelectorAll<HTMLSelectElement>('select')).map(
+      (s) => s.value
+    );
     helmetContainer.innerHTML = '';
 
     for (let i = 0; i < qty; i++) {
-      const currentVal = existingValues[i] || 'M';
-      const wrapper = document.createElement('div');
-      wrapper.className = 'p-3 rounded-xl border border-slate-200/90 bg-subtle/70 flex items-center justify-between gap-2.5';
+      const wrapper = document.createElement('label');
+      wrapper.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-subtle border border-slate-200';
 
-      const label = document.createElement('span');
-      label.className = 'font-mono text-xs font-semibold text-navy-900 whitespace-nowrap';
-      label.textContent = `Scooter ${i + 1}`;
+      const title = document.createElement('span');
+      title.className = 'text-xs font-display font-semibold text-navy-900';
+      title.textContent = `Scooter ${i + 1}`;
 
-      const hiddenInput = document.createElement('input');
-      hiddenInput.type = 'hidden';
-      hiddenInput.className = 'helmet-size-input';
-      hiddenInput.value = currentVal;
+      const select = document.createElement('select');
+      select.className = 'px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-cobalt-600';
+      select.dataset.helmetIndex = String(i);
 
-      const group = document.createElement('div');
-      group.className = 'inline-flex p-0.5 rounded-lg bg-white border border-slate-200 gap-0.5';
-      group.setAttribute('role', 'radiogroup');
-      group.setAttribute('aria-label', `Talla de casco para scooter ${i + 1}`);
-
-      ['S', 'M', 'L'].forEach((sz) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('role', 'radio');
-        const active = currentVal === sz;
-        btn.setAttribute('aria-checked', String(active));
-        btn.textContent = sz;
-        btn.className = active
-          ? 'w-8 h-8 rounded-md font-mono text-xs font-bold bg-navy-950 text-white transition-colors'
-          : 'w-8 h-8 rounded-md font-mono text-xs font-semibold text-ink-600 hover:bg-ice-50 hover:text-navy-900 transition-colors';
-
-        btn.addEventListener('click', () => {
-          hiddenInput.value = sz;
-          Array.from(group.querySelectorAll('button')).forEach((b) => {
-            const isSel = b === btn;
-            b.setAttribute('aria-checked', String(isSel));
-            b.className = isSel
-              ? 'w-8 h-8 rounded-md font-mono text-xs font-bold bg-navy-950 text-white transition-colors'
-              : 'w-8 h-8 rounded-md font-mono text-xs font-semibold text-ink-600 hover:bg-ice-50 hover:text-navy-900 transition-colors';
-          });
-        });
-
-        group.appendChild(btn);
+      HELMET_SIZES.forEach((size) => {
+        const opt = document.createElement('option');
+        opt.value = size;
+        opt.textContent = `Talla ${size}`;
+        if ((prevValues[i] || 'M') === size) opt.selected = true;
+        select.appendChild(opt);
       });
 
-      wrapper.appendChild(label);
-      wrapper.appendChild(hiddenInput);
-      wrapper.appendChild(group);
+      wrapper.appendChild(title);
+      wrapper.appendChild(select);
       helmetContainer.appendChild(wrapper);
     }
   };
 
-  const syncQuickDateButtons = () => {
-    const curVal = dateInput?.value || '';
-    quickDateBtns.forEach((btn) => {
-      const targetVal = btn.getAttribute('data-quick-date') || '';
-      const active = curVal === targetVal;
-      btn.className = active
-        ? 'quick-date-btn px-2.5 py-1 rounded-lg border border-cobalt-600 bg-ice-50 text-cobalt-600 font-display text-[11px] font-semibold transition-colors whitespace-nowrap'
-        : 'quick-date-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-ink-600 hover:border-cobalt-500/60 hover:text-navy-900 font-display text-[11px] font-semibold transition-colors whitespace-nowrap';
-    });
+  const getHelmetSizes = (): string[] => {
+    if (!helmetContainer) return ['M'];
+    const selects = Array.from(helmetContainer.querySelectorAll<HTMLSelectElement>('select'));
+    if (!selects.length) return Array.from({ length: getQty() }, () => 'M');
+    return selects.map((s) => s.value || 'M');
   };
 
-  const setActivePeriod = (period: 'afternoon' | 'sunset' | 'night') => {
-    activePeriod = period;
-    periodTabBtns.forEach((tab) => {
-      const id = tab.getAttribute('data-period-tab');
-      const active = id === period;
-      tab.setAttribute('aria-selected', String(active));
-      tab.className = active
-        ? 'slot-period-tab px-3 py-2.5 rounded-xl text-left transition-all duration-200 bg-navy-950 text-white shadow-sm'
-        : 'slot-period-tab px-3 py-2.5 rounded-xl text-left transition-all duration-200 bg-transparent text-ink-600 hover:bg-white/80 hover:text-navy-900';
+  const setActivePeriod = (periodId: string) => {
+    document.querySelectorAll<HTMLButtonElement>('[data-period-tab]').forEach((tab) => {
+      const active = tab.dataset.periodTab === periodId;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.classList.toggle('bg-navy-950', active);
+      tab.classList.toggle('text-white', active);
+      tab.classList.toggle('shadow-sm', active);
+      tab.classList.toggle('bg-transparent', !active);
+      tab.classList.toggle('text-ink-600', !active);
 
       const vibe = tab.querySelector('[data-period-vibe]');
-      if (vibe) {
-        vibe.className = active
-          ? 'hidden sm:inline font-mono text-[10px] truncate text-sky-300'
-          : 'hidden sm:inline font-mono text-[10px] truncate text-ink-400';
-      }
+      vibe?.classList.toggle('text-sky-300', active);
+      vibe?.classList.toggle('text-ink-400', !active);
+
       const range = tab.querySelector('[data-period-range]');
-      if (range) {
-        range.className = active
-          ? 'block font-mono text-[10px] sm:text-[11px] mt-0.5 tabular-price whitespace-nowrap text-slate-300'
-          : 'block font-mono text-[10px] sm:text-[11px] mt-0.5 tabular-price whitespace-nowrap text-ink-500';
-      }
+      range?.classList.toggle('text-slate-300', active);
+      range?.classList.toggle('text-ink-500', !active);
     });
 
-    slotTileBtns.forEach((btn) => {
-      const win = btn.getAttribute('data-slot-window');
-      const visible = win === period;
+    document.querySelectorAll<HTMLButtonElement>('[data-slot-btn]').forEach((btn) => {
+      const visible = btn.dataset.slotWindow === periodId;
       btn.classList.toggle('flex', visible);
       btn.classList.toggle('hidden', !visible);
     });
   };
 
-  const updateSlotOptionsUI = () => {
-    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
-    const selectedTime = timeSelect?.value || '';
+  const updateSlotSelectionUI = (selectedValue: string) => {
+    document.querySelectorAll<HTMLButtonElement>('[data-slot-btn]').forEach((btn) => {
+      const active = btn.dataset.slotBtn === selectedValue;
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      btn.classList.toggle('border-cobalt-600', active);
+      btn.classList.toggle('bg-ice-50', active);
+      btn.classList.toggle('ring-2', active);
+      btn.classList.toggle('ring-cobalt-600/20', active);
+      btn.classList.toggle('border-slate-200', !active);
+      btn.classList.toggle('bg-white', !active);
 
-    if (timeSelect) {
-      Array.from(timeSelect.options).forEach((opt) => {
-        if (!opt.value) return;
-        const avail = getSlotAvailability(opt.value, slotBookedMap, MAX_UNITS_PER_SLOT);
-        opt.disabled = avail.remaining < qty;
-      });
-    }
-
-    slotTileBtns.forEach((btn) => {
-      const slotVal = btn.getAttribute('data-slot-btn') || '';
-      const avail = getSlotAvailability(slotVal, slotBookedMap, MAX_UNITS_PER_SLOT);
-      const canBook = avail.remaining >= qty;
-      const isSelected = slotVal === selectedTime;
-
-      btn.disabled = !canBook;
-      btn.setAttribute('aria-checked', String(isSelected));
-
-      const remEl = btn.querySelector('.slot-rem-text');
-      if (remEl) {
-        remEl.textContent = avail.soldOut ? 'Agotado' : `${avail.remaining} cupos libres`;
-      }
+      const dot = btn.querySelector('.slot-check-dot');
+      const svg = btn.querySelector('.slot-check-svg');
+      dot?.classList.toggle('bg-cobalt-600', active);
+      dot?.classList.toggle('border-cobalt-600', active);
+      dot?.classList.toggle('border-slate-300', !active);
+      svg?.classList.toggle('opacity-100', active);
+      svg?.classList.toggle('opacity-0', !active);
     });
 
-    const activeAvail = selectedTime
-      ? getSlotAvailability(selectedTime, slotBookedMap, MAX_UNITS_PER_SLOT)
-      : { remaining: MAX_UNITS_PER_SLOT, maxUnits: MAX_UNITS_PER_SLOT };
-
-    if (summaryCapacityNum) {
-      summaryCapacityNum.textContent = `${activeAvail.remaining}/${MAX_UNITS_PER_SLOT}`;
+    if (slotAvailabilityHint) {
+      slotAvailabilityHint.textContent = selectedValue
+        ? `Hora elegida: ${formatTime12(selectedValue)}`
+        : 'Selecciona tu horario preferido';
     }
-    if (summaryCapacityArc) {
-      const circ = 100.5;
-      const offset = circ * (1 - activeAvail.remaining / MAX_UNITS_PER_SLOT);
-      summaryCapacityArc.setAttribute('stroke-dashoffset', String(offset.toFixed(1)));
-    }
-
-    if (selectedTime && slotAvailabilityHint) {
-      slotAvailabilityHint.textContent =
-        activeAvail.remaining >= qty
-          ? `${activeAvail.remaining} de ${MAX_UNITS_PER_SLOT} scooters libres en esta franja`
-          : `Solo quedan ${activeAvail.remaining} scooters; reduce cantidad o elige otra hora`;
-      slotAvailabilityHint.className =
-        activeAvail.remaining >= qty
-          ? 'font-mono text-xs text-cobalt-600 tabular-nums'
-          : 'font-mono text-xs text-red-600 tabular-nums';
-    }
-  };
-
-  const refreshSlotAvailability = async () => {
-    const dateVal = dateInput?.value;
-    if (!dateVal) return;
-    if (slotSyncStatus) slotSyncStatus.textContent = 'Actualizando cupos...';
-    try {
-      slotBookedMap = await getSlotCapacitiesForDate(dateVal);
-      if (slotSyncStatus) slotSyncStatus.textContent = 'Cupos sincronizados en vivo';
-    } catch {
-      slotBookedMap = {};
-      if (slotSyncStatus) slotSyncStatus.textContent = 'Capacidad estándar (12 scooters)';
-    }
-    updateSlotOptionsUI();
   };
 
   const updateSummary = () => {
-    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
-    if (qtyInput) qtyInput.value = String(qty);
+    const planId = getSelectedPlanId();
+    const pickup = getPickupPoint(getSelectedPickupPointId());
+    const qty = getQty();
+    const dateVal = dateInput?.value || '';
+    const timeVal = timeSelect?.value || '';
+
+    if (summaryKmHeading) {
+      summaryKmHeading.textContent = `Pre-reserva · ${pickup.km}`;
+    }
+    if (summaryStation) {
+      summaryStation.textContent = pickup.shortName;
+    }
+    if (summaryDate) {
+      summaryDate.textContent = dateVal ? formatDateEs(dateVal) : '—';
+    }
+    if (summaryTime) {
+      summaryTime.textContent = timeVal ? formatTime12(timeVal) : '—';
+    }
+    if (summaryQty) {
+      summaryQty.textContent = String(qty);
+    }
 
     if (groupUnlockBar) {
-      const ratio = Math.min(1, qty / 5);
-      groupUnlockBar.style.transform = `scaleX(${ratio})`;
+      const pct = Math.min(100, (qty / 5) * 100);
+      groupUnlockBar.style.width = `${pct}%`;
     }
     if (groupDiscountHint) {
       groupDiscountHint.textContent =
         qty >= 5
-          ? '10% de descuento grupal automático desbloqueado'
-          : `Agrega ${5 - qty} ${5 - qty === 1 ? 'scooter más' : 'más'} para 10% automático`;
+          ? '¡Descuento grupal del 10% desbloqueado!'
+          : `Agrega ${5 - qty} más para 10% de descuento grupal`;
     }
 
-    const planId = (selectedRadio?.value || '40min') as PlanId;
-    const planName = selectedRadio?.getAttribute('data-name') || 'Sin seleccionar';
+    if (!planId) {
+      if (summaryPlan) summaryPlan.textContent = 'Sin seleccionar';
+      if (summarySubtotal) summarySubtotal.textContent = '$0';
+      if (summaryTotal) summaryTotal.textContent = '$0 COP';
+      summaryDiscountRow?.classList.add('hidden');
+      summaryDiscountRow?.classList.remove('flex');
+      return;
+    }
+
+    const plan = PLAN_CATALOG[planId];
     const pricing = calculatePricing(planId, qty, appliedCoupon);
-    const station = getPickupPoint(selectedPickupPoint);
 
-    if (summaryPlan) summaryPlan.textContent = planName;
-    if (summaryStation) {
-      summaryStation.textContent = getSiteLang() === 'en' ? station.nameEn : station.name;
-    }
-    if (summaryKmHeading) {
-      summaryKmHeading.textContent = `Pre-ticket · ${station.kmLabel}`;
-    }
-    if (summaryDate) summaryDate.textContent = formatDateEs(dateInput?.value || '');
-    if (summaryTime) summaryTime.textContent = formatTime12(timeSelect?.value || '');
-    if (summaryQty) summaryQty.textContent = String(qty);
-    if (summarySubtotal) summarySubtotal.textContent = `$${pricing.subtotal.toLocaleString('es-CO')}`;
+    if (summaryPlan) summaryPlan.textContent = `${plan.name} (${plan.durationMinutes} min)`;
+    if (summarySubtotal) summarySubtotal.textContent = formatCop(pricing.subtotal);
+    if (summaryTotal) summaryTotal.textContent = `${formatCop(pricing.totalPrice)} COP`;
 
-    if (pricing.discountAmount > 0 && summaryDiscountRow && summaryDiscountLabel && summaryDiscountVal) {
-      summaryDiscountRow.classList.remove('hidden');
-      summaryDiscountRow.classList.add('flex');
-      summaryDiscountLabel.textContent = pricing.discountLabel;
-      summaryDiscountVal.textContent = `-$${pricing.discountAmount.toLocaleString('es-CO')}`;
-    } else if (summaryDiscountRow) {
-      summaryDiscountRow.classList.add('hidden');
-      summaryDiscountRow.classList.remove('flex');
+    if (pricing.discountAmount > 0) {
+      summaryDiscountRow?.classList.remove('hidden');
+      summaryDiscountRow?.classList.add('flex');
+      if (summaryDiscountLabel) summaryDiscountLabel.textContent = pricing.discountLabel;
+      if (summaryDiscountVal) summaryDiscountVal.textContent = `-${formatCop(pricing.discountAmount)}`;
+    } else {
+      summaryDiscountRow?.classList.add('hidden');
+      summaryDiscountRow?.classList.remove('flex');
     }
-
-    if (summaryTotal) summaryTotal.textContent = `$${pricing.totalPrice.toLocaleString('es-CO')} COP`;
-    renderHelmetSelectors();
-    updateSlotOptionsUI();
   };
 
-  const runStep1Validation = (): boolean => {
-    const timeVal = timeSelect?.value || '';
-    const result = validateBookingStep1({
-      planId: selectedRadio?.value || '',
-      date: dateInput?.value || '',
-      time: timeVal,
-      qty: parseInt(qtyInput?.value || '1', 10),
-      bookedInSlot: timeVal ? slotBookedMap[timeVal] || 0 : 0,
-      maxUnits: MAX_UNITS_PER_SLOT,
-    });
-
-    const errPlan = document.getElementById('error-plan');
-    const errDate = document.getElementById('error-date');
-    const errTime = document.getElementById('error-time');
-
-    errPlan?.classList.toggle('hidden', !result.errors.plan);
-    errDate?.classList.toggle('hidden', !result.errors.date);
-    if (errTime) {
-      if (result.errors.time) errTime.textContent = result.errors.time;
-      errTime.classList.toggle('hidden', !result.errors.time);
+  const applyCoupon = () => {
+    const raw = (couponInput?.value || '').trim().toUpperCase();
+    appliedCoupon = raw;
+    if (!couponFeedback) {
+      updateSummary();
+      return;
     }
 
+    if (!raw) {
+      couponFeedback.textContent = '';
+      couponFeedback.className = 'mt-1.5 text-xs text-ink-500';
+    } else if (raw === 'SEGUNDAVUELTA10' || raw === 'MALECON15') {
+      couponFeedback.textContent = `Cupón ${raw} aplicado al estimado.`;
+      couponFeedback.className = 'mt-1.5 text-xs font-medium text-emerald-700';
+    } else {
+      couponFeedback.textContent = 'Cupón no reconocido (igualmente puedes mencionarlo por WhatsApp).';
+      couponFeedback.className = 'mt-1.5 text-xs text-amber-700';
+    }
+    updateSummary();
+  };
+
+  const validateCurrentStep1 = () => {
+    const result = validateBookingStep1(
+      {
+        planId: getSelectedPlanId(),
+        date: dateInput?.value || '',
+        time: timeSelect?.value || '',
+        qty: getQty(),
+      },
+      todayIso
+    );
+
+    toggleError('error-plan', Boolean(result.errors.plan), result.errors.plan);
+    toggleError('error-date', Boolean(result.errors.date), result.errors.date);
+    toggleError('error-time', Boolean(result.errors.time), result.errors.time);
     return result.valid;
   };
 
-  // Hydrate URL params & localStorage recent pass
+  const buildWhatsAppMessage = () => {
+    const planId = getSelectedPlanId() as PlanId;
+    const plan = PLAN_CATALOG[planId];
+    const pickup = getPickupPoint(getSelectedPickupPointId());
+    const qty = getQty();
+    const dateVal = dateInput?.value || '';
+    const timeVal = timeSelect?.value || '';
+    const pricing = calculatePricing(planId, qty, appliedCoupon);
+    const helmets = getHelmetSizes()
+      .map((s, idx) => `#${idx + 1}: ${s}`)
+      .join(', ');
+
+    const lines = [
+      'Hola ScooterCoop, quiero solicitar una reserva en el Malecón:',
+      '',
+      `Plan: ${plan.name} (${plan.durationMinutes} min)`,
+      `Punto de salida: ${pickup.name} (${pickup.km})`,
+      `Fecha: ${formatDateEs(dateVal)} (${dateVal})`,
+      `Hora preferida: ${formatTime12(timeVal)}`,
+      `Cantidad: ${qty} ${qty === 1 ? 'scooter' : 'scooters'}`,
+      `Tallas de casco: ${helmets}`,
+    ];
+
+    if (pricing.discountAmount > 0) {
+      lines.push(`Descuento: ${pricing.discountLabel} (-${formatCop(pricing.discountAmount)})`);
+    }
+    lines.push(`Total estimado presencial: ${formatCop(pricing.totalPrice)} COP`);
+    lines.push('');
+    lines.push(`Nombre: ${nameInput?.value.trim() || ''}`);
+    lines.push(`WhatsApp: ${phoneInput?.value.trim() || ''}`);
+    lines.push(`Documento: ${docTypeSelect?.value || 'CC'} ${docNumberInput?.value.trim() || ''}`);
+
+    const email = emailInput?.value.trim();
+    if (email) lines.push(`Correo: ${email}`);
+
+    const notes = notesInput?.value.trim();
+    if (notes) lines.push(`Notas: ${notes}`);
+
+    lines.push('');
+    lines.push('Confirmo que soy mayor de edad (o acompaño a menores) y acepto las normas del recorrido.');
+    return lines.join('\n');
+  };
+
+  // Pre-select plan & pickup point from URL query params if present
   const params = new URLSearchParams(window.location.search);
   const paramPlan = params.get('plan');
-  const paramQty = parseInt(params.get('qty') || '1', 10);
-  const paramCoupon = params.get('coupon');
-  const paramPass = params.get('codigo');
-  const paramStation = params.get('punto');
-  const paramMode = params.get('modo');
-
-  if (!Number.isNaN(paramQty) && qtyInput) {
-    qtyInput.value = String(Math.min(10, Math.max(1, paramQty)));
+  if (paramPlan) {
+    const planRadio = document.querySelector<HTMLInputElement>(
+      `input[name="plan"][value="${CSS.escape(paramPlan)}"]`
+    );
+    if (planRadio) planRadio.checked = true;
+  }
+  const paramPoint = params.get('punto') || params.get('pickup');
+  if (paramPoint) {
+    const pointRadio = document.querySelector<HTMLInputElement>(
+      `input[name="pickupPoint"][value="${CSS.escape(paramPoint)}"]`
+    );
+    if (pointRadio) pointRadio.checked = true;
   }
 
-  if (isValidPickupPointId(paramStation)) {
-    selectedPickupPoint = paramStation;
-    const targetPickup = pickupRadios.find((r) => r.value === paramStation);
-    if (targetPickup) targetPickup.checked = true;
-  }
-
-  if (paramCoupon && couponInput) {
-    const upper = paramCoupon.trim().toUpperCase();
-    if (upper === 'SEGUNDAVUELTA10' || upper === 'MALECON15') {
-      couponInput.value = upper;
-      appliedCoupon = upper;
-      if (couponFeedback) {
-        couponFeedback.textContent = `Cupón ${upper} aplicado correctamente.`;
-        couponFeedback.className = 'mt-1.5 text-xs font-semibold text-cobalt-600';
-      }
-    }
-  }
-
-  const defaultPlan = radios.find((r) => r.value === paramPlan) || radios.find((r) => r.value === '40min');
-  if (defaultPlan) {
-    defaultPlan.checked = true;
-    selectedRadio = defaultPlan;
-  }
-
-  if (dateInput && !dateInput.value) {
-    dateInput.value = new Date().toISOString().split('T')[0];
-  }
-
-  try {
-    const savedPass = localStorage.getItem('scootercoop_last_pass');
-    if (savedPass && recentPassBanner && recentPassCodeText) {
-      recentPassCodeText.textContent = savedPass;
-      recentPassBanner.classList.remove('hidden');
-    }
-  } catch {
-    // Ignore storage read error
-  }
-
-  radios.forEach((radio) => {
-    radio.addEventListener('change', () => {
-      selectedRadio = radio;
-      document.getElementById('error-plan')?.classList.add('hidden');
+  // Event wiring
+  document.querySelectorAll('input[name="plan"], input[name="pickupPoint"]').forEach((el) => {
+    el.addEventListener('change', () => {
+      toggleError('error-plan', false);
       updateSummary();
     });
   });
 
-  pickupRadios.forEach((radio) => {
-    radio.addEventListener('change', () => {
-      if (isValidPickupPointId(radio.value)) {
-        selectedPickupPoint = radio.value;
+  document.querySelectorAll<HTMLButtonElement>('[data-quick-date]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (dateInput && btn.dataset.quickDate) {
+        dateInput.value = btn.dataset.quickDate;
+        toggleError('error-date', false);
         updateSummary();
       }
     });
-  });
-
-  window.addEventListener('scootercoop:langchange', () => {
-    updateSummary();
-    if (lastConfirmedPass) renderConfirmedPass(lastConfirmedPass);
-    if (activeLookupPass) renderLookupPass(activeLookupPass);
   });
 
   dateInput?.addEventListener('change', () => {
-    document.getElementById('error-date')?.classList.add('hidden');
-    syncQuickDateButtons();
+    toggleError('error-date', false);
     updateSummary();
-    refreshSlotAvailability();
   });
 
-  quickDateBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const val = btn.getAttribute('data-quick-date') || '';
-      if (dateInput && val) {
-        dateInput.value = val;
-        document.getElementById('error-date')?.classList.add('hidden');
-        syncQuickDateButtons();
-        updateSummary();
-        refreshSlotAvailability();
-      }
-    });
+  qtyDecBtn?.addEventListener('click', () => {
+    if (!qtyInput) return;
+    qtyInput.value = String(Math.max(1, getQty() - 1));
+    updateSummary();
   });
 
-  periodTabBtns.forEach((tab) => {
+  qtyIncBtn?.addEventListener('click', () => {
+    if (!qtyInput) return;
+    qtyInput.value = String(Math.min(10, getQty() + 1));
+    updateSummary();
+  });
+
+  qtyInput?.addEventListener('change', () => {
+    if (qtyInput) qtyInput.value = String(getQty());
+    updateSummary();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-period-tab]').forEach((tab) => {
     tab.addEventListener('click', () => {
-      const p = tab.getAttribute('data-period-tab');
-      if (p === 'afternoon' || p === 'sunset' || p === 'night') {
-        setActivePeriod(p);
-      }
+      if (tab.dataset.periodTab) setActivePeriod(tab.dataset.periodTab);
     });
   });
 
-  slotTileBtns.forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-slot-btn]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (btn.disabled) return;
-      const val = btn.getAttribute('data-slot-btn') || '';
-      if (timeSelect) timeSelect.value = val;
-      document.getElementById('error-time')?.classList.add('hidden');
+      const value = btn.dataset.slotBtn || '';
+      if (timeSelect) timeSelect.value = value;
+      toggleError('error-time', false);
+      updateSlotSelectionUI(value);
       updateSummary();
     });
   });
 
-  decBtn?.addEventListener('click', () => {
-    if (!qtyInput) return;
-    qtyInput.value = String(Math.max(1, parseInt(qtyInput.value || '1', 10) - 1));
-    updateSummary();
-  });
-
-  incBtn?.addEventListener('click', () => {
-    if (!qtyInput) return;
-    qtyInput.value = String(Math.min(10, parseInt(qtyInput.value || '1', 10) + 1));
-    updateSummary();
-  });
-
-  applyCouponBtn?.addEventListener('click', () => {
-    const code = (couponInput?.value || '').trim().toUpperCase();
-    if (!code) {
-      appliedCoupon = '';
-      if (couponFeedback) {
-        couponFeedback.textContent = 'Ingresa SEGUNDAVUELTA10 o MALECON15.';
-        couponFeedback.className = 'mt-1.5 text-xs text-ink-500';
-      }
-      updateSummary();
-      return;
+  applyCouponBtn?.addEventListener('click', applyCoupon);
+  couponInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyCoupon();
     }
-    if (code === 'SEGUNDAVUELTA10' || code === 'MALECON15') {
-      appliedCoupon = code;
-      if (couponFeedback) {
-        couponFeedback.textContent = `Cupón ${code} aplicado correctamente.`;
-        couponFeedback.className = 'mt-1.5 text-xs font-semibold text-cobalt-600';
-      }
-    } else {
-      appliedCoupon = '';
-      if (couponFeedback) {
-        couponFeedback.textContent = 'Código no reconocido. Prueba SEGUNDAVUELTA10 o MALECON15.';
-        couponFeedback.className = 'mt-1.5 text-xs text-red-600';
-      }
-    }
-    updateSummary();
   });
 
   toStep2Btn?.addEventListener('click', () => {
-    if (!runStep1Validation()) {
-      if (feedbackEl) {
-        feedbackEl.textContent = 'Selecciona fecha y una franja horaria con cupos disponibles.';
-        feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
-        feedbackEl.classList.remove('hidden');
-      }
+    clearFeedback();
+    if (!validateCurrentStep1()) {
+      showFeedback('Revisa los campos marcados en el Paso 01 para continuar.');
       return;
     }
-    feedbackEl?.classList.add('hidden');
     setStep(2);
   });
 
-  backToStep1Btn?.addEventListener('click', () => setStep(1));
+  backToStep1Btn?.addEventListener('click', () => {
+    clearFeedback();
+    setStep(1);
+  });
 
-  document.querySelectorAll('[data-step-jump="1"]').forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-step-jump]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (currentStep === 2) setStep(1);
+      const target = Number(btn.dataset.stepJump);
+      if (target === 1) {
+        setStep(1);
+      } else if (target === 2 && validateCurrentStep1()) {
+        setStep(2);
+      }
     });
   });
 
-  document.querySelectorAll('[data-step-jump="2"]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (currentStep === 1 && runStep1Validation()) setStep(2);
-    });
-  });
-
-  nameInput?.addEventListener('input', () => document.getElementById('error-name')?.classList.add('hidden'));
-  phoneInput?.addEventListener('input', () => document.getElementById('error-phone')?.classList.add('hidden'));
-  docNumberInput?.addEventListener('input', () => document.getElementById('error-docnumber')?.classList.add('hidden'));
-
-  const renderConfirmedPass = (pass: PublicPassRecord) => {
-    lastConfirmedPass = pass;
-    const station = getPickupPoint(pass.pickupPoint);
-    const stationLabel = getSiteLang() === 'en' ? station.nameEn : station.name;
-
-    const codeEl = document.getElementById('passCodeDisplay');
-    const qrEl = document.getElementById('passQrContainer');
-    const qrCaptionEl = document.getElementById('passQrStationCaption');
-    const statusEl = document.getElementById('passStatusText');
-    const planEl = document.getElementById('passPlanText');
-    const stationEl = document.getElementById('passStationText');
-    const dtEl = document.getElementById('passDateTimeText');
-    const unitsEl = document.getElementById('passUnitsText');
-    const totalEl = document.getElementById('passTotalText');
-    const waShare = document.getElementById('passWhatsappShare');
-    const mapsLink = document.getElementById('passMapsLink');
-
-    if (codeEl) codeEl.textContent = pass.code;
-    if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
-    if (qrCaptionEl) qrCaptionEl.textContent = `Escaneo rápido · ${station.shortName} (${station.kmLabel})`;
-    if (statusEl) statusEl.textContent = PASS_STATUS_LABELS[pass.status] || pass.status;
-    if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
-    if (stationEl) stationEl.textContent = `${stationLabel} (${station.kmLabel})`;
-    if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
-    if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos: ${pass.helmetSizes.join(', ')}`;
-    if (totalEl) totalEl.textContent = `$${pass.totalPrice.toLocaleString('es-CO')} COP`;
-    if (mapsLink) mapsLink.setAttribute('href', buildStationMapsUrl(station.id));
-
-    if (waShare) {
-      const msg = [
-        '*Reserva Apartada - ScooterCoop (Pago presencial)*',
-        `*Código:* ${pass.code}`,
-        `*Plan:* ${pass.planName}`,
-        `*Punto de salida:* ${station.name} (${station.kmLabel})`,
-        `*Fecha:* ${formatDateEs(pass.date)}`,
-        `*Hora:* ${formatTime12(pass.time)}`,
-        `*Scooters:* ${pass.qty} (Cascos ${pass.helmetSizes.join(', ')})`,
-        `*Valor a pagar en estación:* $${pass.totalPrice.toLocaleString('es-CO')} COP`,
-      ].join('\n');
-      waShare.setAttribute('href', `https://wa.me/573117012068?text=${encodeURIComponent(msg)}`);
-    }
-  };
-
-  document.getElementById('downloadPassPngBtn')?.addEventListener('click', async () => {
-    if (!lastConfirmedPass) return;
-    await downloadOfflinePassPng(lastConfirmedPass, buildPassQrSvg(lastConfirmedPass.code), getSiteLang());
-  });
-
-  document.getElementById('downloadPassIcsBtn')?.addEventListener('click', () => {
-    if (!lastConfirmedPass) return;
-    triggerCalendarDownload(lastConfirmedPass, getSiteLang());
-  });
-
-  document.getElementById('copyPassCodeBtn')?.addEventListener('click', async () => {
-    const code = document.getElementById('passCodeDisplay')?.textContent?.trim() || '';
-    const hint = document.getElementById('copyPassCodeHint');
-    if (!code) return;
-    try {
-      await navigator.clipboard?.writeText(code);
-    } catch {
-      // ignore
-    }
-    if (hint) {
-      hint.textContent = 'Código copiado';
-      window.setTimeout(() => {
-        hint.textContent = '';
-      }, 2200);
-    }
-  });
-
-  form?.addEventListener('submit', async (e) => {
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!runStep1Validation()) {
+    clearFeedback();
+
+    if (!validateCurrentStep1()) {
       setStep(1);
+      showFeedback('Completa el Paso 01 antes de enviar tu solicitud.');
       return;
     }
 
-    const name = (nameInput?.value || '').trim();
-    const phone = (phoneInput?.value || '').trim();
-    const docNum = (docNumberInput?.value || '').trim();
-    const email = (emailInput?.value || '').trim();
-    const notes = (notesInput?.value || '').trim();
-    const docType = (docTypeSelect?.value || 'CC') as 'CC' | 'CE' | 'Pasaporte' | 'TI';
-
-    const step2Check = validateBookingStep2({
-      name,
-      phone,
-      docNumber: docNum,
+    const step2Result = validateBookingStep2({
+      customerName: nameInput?.value || '',
+      customerPhone: phoneInput?.value || '',
+      customerEmail: emailInput?.value || '',
+      docNumber: docNumberInput?.value || '',
+      notes: notesInput?.value || '',
       adultConfirmed: Boolean(waiverAdult?.checked),
       waiverAccepted: Boolean(waiverRules?.checked),
     });
 
-    document.getElementById('error-name')?.classList.toggle('hidden', !step2Check.errors.name);
-    document.getElementById('error-phone')?.classList.toggle('hidden', !step2Check.errors.phone);
-    document.getElementById('error-docnumber')?.classList.toggle('hidden', !step2Check.errors.docNumber);
-    document.getElementById('error-waiver')?.classList.toggle('hidden', !step2Check.errors.waiver);
+    toggleError('error-name', Boolean(step2Result.errors.name), step2Result.errors.name);
+    toggleError('error-phone', Boolean(step2Result.errors.phone), step2Result.errors.phone);
+    toggleError(
+      'error-docnumber',
+      Boolean(step2Result.errors.docNumber),
+      step2Result.errors.docNumber
+    );
+    toggleError('error-waiver', Boolean(step2Result.errors.waiver), step2Result.errors.waiver);
 
-    if (!step2Check.valid) {
-      if (feedbackEl) {
-        feedbackEl.textContent = 'Completa tus datos de pre-check-in y acepta el acuerdo de uso.';
-        feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
-        feedbackEl.classList.remove('hidden');
-      }
+    if (!step2Result.valid) {
+      showFeedback('Revisa los datos marcados para preparar tu mensaje de WhatsApp.');
       return;
     }
 
-    const helmetSizes = Array.from(document.querySelectorAll<HTMLInputElement>('.helmet-size-input')).map((inp) => inp.value);
-    const planId = (selectedRadio?.value || '40min') as PlanId;
-    const dateVal = dateInput?.value || '';
-    const timeVal = timeSelect?.value || '';
-    const qty = Math.min(10, Math.max(1, parseInt(qtyInput?.value || '1', 10)));
+    lastWaMessage = buildWhatsAppMessage();
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastWaMessage)}`;
 
-    if (submitBookingBtn) {
-      submitBookingBtn.disabled = true;
-      submitBookingBtn.classList.add('opacity-70');
-    }
-    feedbackEl?.classList.add('hidden');
+    if (waMessagePreview) waMessagePreview.textContent = lastWaMessage;
+    if (waDirectSendBtn) waDirectSendBtn.href = waUrl;
+    copyWaFeedback?.classList.add('hidden');
 
+    setStep(3);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  copyWaMessageBtn?.addEventListener('click', async () => {
+    if (!lastWaMessage) return;
     try {
-      const pass = await createBookingTransaction({
-        planId,
-        pickupPoint: selectedPickupPoint,
-        date: dateVal,
-        time: timeVal,
-        qty,
-        couponCode: appliedCoupon,
-        customerName: name,
-        customerPhone: phone,
-        customerEmail: email,
-        docType,
-        docNumber: docNum,
-        helmetSizes,
-        notes,
-        adultConfirmed: true,
-        waiverAccepted: true,
-      });
-
-      try {
-        localStorage.setItem('scootercoop_last_pass', pass.code);
-        if (recentPassCodeText) recentPassCodeText.textContent = pass.code;
-        recentPassBanner?.classList.remove('hidden');
-      } catch {
-        // Ignore storage write issue
+      await navigator.clipboard.writeText(lastWaMessage);
+      if (copyWaFeedback) {
+        copyWaFeedback.textContent = 'Mensaje copiado al portapapeles.';
+        copyWaFeedback.classList.remove('hidden');
       }
-
-      renderConfirmedPass(pass);
-      await refreshSlotAvailability();
-      setStep(3);
-    } catch (error) {
-      const msg = error instanceof Error ? error.message : '';
-      if (feedbackEl) {
-        if (msg.startsWith('CAPACITY_EXCEEDED:')) {
-          const left = msg.split(':')[1] || '0';
-          feedbackEl.textContent = `Cupos insuficientes en este horario (quedan ${left} unidades). Elige otra hora en el Paso 01.`;
-          refreshSlotAvailability();
-        } else {
-          feedbackEl.textContent = 'No pudimos registrar la reserva en este momento. Intenta de nuevo o escríbenos por WhatsApp.';
-        }
-        feedbackEl.className = 'mb-4 p-3.5 rounded-xl text-xs leading-relaxed bg-red-500/15 border border-red-400/40 text-red-200';
-        feedbackEl.classList.remove('hidden');
-      }
-    } finally {
-      if (submitBookingBtn) {
-        submitBookingBtn.disabled = false;
-        submitBookingBtn.classList.remove('opacity-70');
+    } catch {
+      if (copyWaFeedback) {
+        copyWaFeedback.textContent = 'No se pudo copiar automáticamente. Selecciona el texto y cópialo.';
+        copyWaFeedback.classList.remove('hidden');
       }
     }
   });
 
-  document.getElementById('createAnotherBtn')?.addEventListener('click', () => {
+  editBookingBtn?.addEventListener('click', () => setStep(2));
+
+  newBookingBtn?.addEventListener('click', () => {
+    form?.reset();
+    appliedCoupon = '';
+    lastWaMessage = '';
+    if (couponFeedback) couponFeedback.textContent = '';
+    if (dateInput) dateInput.value = todayIso;
+    if (timeSelect) timeSelect.value = '';
+    updateSlotSelectionUI('');
+    updateSummary();
     setStep(1);
   });
 
-  // Pass lookup & self-service management flow
-  const lookupForm = document.getElementById('passLookupForm');
-  const lookupInput = document.getElementById('lookupCodeInput') as HTMLInputElement | null;
-  const lookupError = document.getElementById('lookupError');
-  const lookupResultCard = document.getElementById('lookupResultCard');
-  const lookupManageBar = document.getElementById('lookupManageBar');
-  const lookupActionFeedback = document.getElementById('lookupActionFeedback');
-  const reschedulePanel = document.getElementById('reschedulePanel');
-  const cancelConfirmBox = document.getElementById('cancelConfirmBox');
-  const rescheduleDateInput = document.getElementById('rescheduleDateInput') as HTMLInputElement | null;
-  const rescheduleTimeSelect = document.getElementById('rescheduleTime') as HTMLSelectElement | null;
-  const rescheduleStationSelect = document.getElementById('rescheduleStation') as HTMLSelectElement | null;
-
-  const setLookupFeedback = (message: string, tone: 'success' | 'error' | 'hidden') => {
-    if (!lookupActionFeedback) return;
-    if (tone === 'hidden') {
-      lookupActionFeedback.classList.add('hidden');
-      return;
-    }
-    lookupActionFeedback.textContent = message;
-    lookupActionFeedback.className =
-      tone === 'success'
-        ? 'mx-6 sm:mx-8 mb-4 p-3.5 rounded-xl text-xs font-medium leading-relaxed bg-ice-50 border border-cobalt-500/30 text-navy-900'
-        : 'mx-6 sm:mx-8 mb-4 p-3.5 rounded-xl text-xs font-medium leading-relaxed bg-red-50 border border-red-200 text-red-700';
-  };
-
-  const renderLookupPass = (pass: PublicPassRecord) => {
-    activeLookupPass = pass;
-    const station = getPickupPoint(pass.pickupPoint);
-    const stationLabel = getSiteLang() === 'en' ? station.nameEn : station.name;
-
-    if (lookupTimerHandle) {
-      window.clearInterval(lookupTimerHandle);
-      lookupTimerHandle = null;
-    }
-
-    const planEl = document.getElementById('lookupPlanName');
-    const statusEl = document.getElementById('lookupStatusBadge');
-    const qrEl = document.getElementById('lookupQrContainer');
-    const codeEl = document.getElementById('lookupCodeLabel');
-    const stationEl = document.getElementById('lookupStation');
-    const dtEl = document.getElementById('lookupDateTime');
-    const unitsEl = document.getElementById('lookupUnits');
-    const totalEl = document.getElementById('lookupTotal');
-    const timerRow = document.getElementById('lookupTimerRow');
-    const countdownEl = document.getElementById('lookupCountdown');
-    const lookupMapsLink = document.getElementById('lookupMapsLink');
-
-    if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
-    if (statusEl) statusEl.textContent = PASS_STATUS_LABELS[pass.status] || pass.status;
-    if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
-    if (codeEl) codeEl.textContent = pass.code;
-    if (stationEl) stationEl.textContent = `${stationLabel} (${station.kmLabel})`;
-    if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
-    if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos ${pass.helmetSizes.join(', ')}`;
-    if (totalEl) totalEl.textContent = `$${pass.totalPrice.toLocaleString('es-CO')} COP`;
-    if (lookupMapsLink) lookupMapsLink.setAttribute('href', buildStationMapsUrl(station.id));
-
-    // Pre-fill reschedule inputs with current booking values
-    if (rescheduleDateInput) rescheduleDateInput.value = pass.date;
-    if (rescheduleTimeSelect) {
-      rescheduleTimeSelect.value = pass.time;
-      rescheduleTimeSelect.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    if (rescheduleStationSelect) {
-      rescheduleStationSelect.value = station.id;
-      rescheduleStationSelect.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-
-    const canSelfManage = pass.status === 'pending';
-    lookupManageBar?.classList.toggle('hidden', !canSelfManage);
-    reschedulePanel?.classList.add('hidden');
-    cancelConfirmBox?.classList.add('hidden');
-
-    if (pass.status === 'in_route' && pass.endsAt && timerRow && countdownEl) {
-      timerRow.classList.remove('hidden');
-      const endMs = pass.endsAt.toMillis();
-      const tick = () => {
-        const remSec = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
-        countdownEl.textContent = formatCountdown(remSec);
-      };
-      tick();
-      lookupTimerHandle = window.setInterval(tick, 1000);
-    } else {
-      timerRow?.classList.add('hidden');
-    }
-
-    lookupResultCard?.classList.remove('hidden');
-  };
-
-  const performLookup = async (rawCode: string) => {
-    const check = validatePassCodeFormat(rawCode);
-    lookupError?.classList.add('hidden');
-    setLookupFeedback('', 'hidden');
-
-    if (!check.valid) {
-      if (lookupError) {
-        lookupError.textContent = 'Ingresa un código válido con formato SC-XXXXXX.';
-        lookupError.classList.remove('hidden');
-      }
-      lookupResultCard?.classList.add('hidden');
-      return;
-    }
-
-    try {
-      const pass = await lookupPublicPass(check.normalized);
-      if (!pass) {
-        if (lookupError) {
-          lookupError.textContent = `No encontramos un pase activo con el código ${check.normalized}.`;
-          lookupError.classList.remove('hidden');
-        }
-        lookupResultCard?.classList.add('hidden');
-        return;
-      }
-      renderLookupPass(pass);
-    } catch {
-      if (lookupError) {
-        lookupError.textContent = 'Error consultando el pase. Verifica tu conexión e intenta nuevamente.';
-        lookupError.classList.remove('hidden');
-      }
-    }
-  };
-
-  document.getElementById('lookupDownloadPngBtn')?.addEventListener('click', async () => {
-    if (!activeLookupPass) return;
-    await downloadOfflinePassPng(activeLookupPass, buildPassQrSvg(activeLookupPass.code), getSiteLang());
-  });
-
-  document.getElementById('lookupDownloadIcsBtn')?.addEventListener('click', () => {
-    if (!activeLookupPass) return;
-    triggerCalendarDownload(activeLookupPass, getSiteLang());
-  });
-
-  document.getElementById('toggleRescheduleBtn')?.addEventListener('click', () => {
-    cancelConfirmBox?.classList.add('hidden');
-    reschedulePanel?.classList.toggle('hidden');
-  });
-
-  document.getElementById('abortRescheduleBtn')?.addEventListener('click', () => {
-    reschedulePanel?.classList.add('hidden');
-  });
-
-  document.getElementById('requestCancelBtn')?.addEventListener('click', () => {
-    reschedulePanel?.classList.add('hidden');
-    cancelConfirmBox?.classList.toggle('hidden');
-  });
-
-  document.getElementById('abortCancelBtn')?.addEventListener('click', () => {
-    cancelConfirmBox?.classList.add('hidden');
-  });
-
-  const confirmRescheduleBtn = document.getElementById('confirmRescheduleBtn') as HTMLButtonElement | null;
-  confirmRescheduleBtn?.addEventListener('click', async () => {
-    if (!activeLookupPass) return;
-    const newDate = rescheduleDateInput?.value || activeLookupPass.date;
-    const newTime = rescheduleTimeSelect?.value || activeLookupPass.time;
-    const rawStation = rescheduleStationSelect?.value || activeLookupPass.pickupPoint;
-    const newPickupPoint: PickupPointId = isValidPickupPointId(rawStation)
-      ? rawStation
-      : DEFAULT_PICKUP_POINT_ID;
-
-    if (confirmRescheduleBtn) {
-      confirmRescheduleBtn.disabled = true;
-      confirmRescheduleBtn.classList.add('opacity-70');
-    }
-
-    try {
-      const updated = await reschedulePublicPassTransaction({
-        code: activeLookupPass.code,
-        newDate,
-        newTime,
-        newPickupPoint,
-      });
-      renderLookupPass(updated);
-      const st = getPickupPoint(updated.pickupPoint);
-      setLookupFeedback(
-        `Tu pase ${updated.code} fue reprogramado para el ${formatDateEs(updated.date)} a las ${formatTime12(updated.time)} desde ${st.name}.`,
-        'success'
-      );
-      refreshSlotAvailability();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : '';
-      if (msg.startsWith('CAPACITY_EXCEEDED:')) {
-        const left = msg.split(':')[1] || '0';
-        setLookupFeedback(`No hay cupos suficientes en esa franja (quedan ${left} unidades). Prueba otra hora.`, 'error');
-      } else {
-        setLookupFeedback('No pudimos reprogramar el pase en este momento. Intenta otra fecha/hora o contáctanos por WhatsApp.', 'error');
-      }
-    } finally {
-      if (confirmRescheduleBtn) {
-        confirmRescheduleBtn.disabled = false;
-        confirmRescheduleBtn.classList.remove('opacity-70');
-      }
-    }
-  });
-
-  const confirmCancelBtn = document.getElementById('confirmCancelBtn') as HTMLButtonElement | null;
-  confirmCancelBtn?.addEventListener('click', async () => {
-    if (!activeLookupPass) return;
-    if (confirmCancelBtn) {
-      confirmCancelBtn.disabled = true;
-      confirmCancelBtn.classList.add('opacity-70');
-    }
-    try {
-      const cancelled = await cancelPublicPassTransaction(activeLookupPass.code);
-      renderLookupPass(cancelled);
-      setLookupFeedback(
-        `Reserva ${cancelled.code} cancelada correctamente. Tus cupos ya fueron liberados sin ningún costo.`,
-        'success'
-      );
-      refreshSlotAvailability();
-    } catch {
-      setLookupFeedback('No pudimos cancelar el pase en este momento. Escríbenos al +57 311 701 2068 para ayudarte.', 'error');
-    } finally {
-      if (confirmCancelBtn) {
-        confirmCancelBtn.disabled = false;
-        confirmCancelBtn.classList.remove('opacity-70');
-      }
-    }
-  });
-
-  lookupForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    performLookup(lookupInput?.value || '');
-  });
-
-  openRecentPassBtn?.addEventListener('click', () => {
-    const saved = recentPassCodeText?.textContent || '';
-    if (saved && lookupInput) {
-      lookupInput.value = saved;
-      setBookingMode('lookup');
-      performLookup(saved);
-    }
-  });
-
-  if (paramPass && lookupInput) {
-    lookupInput.value = paramPass;
-    setBookingMode('lookup');
-    performLookup(paramPass);
-  } else if (paramMode === 'consultar' || window.location.hash === '#consultar') {
-    setBookingMode('lookup');
-  }
-
-  syncQuickDateButtons();
-  setActivePeriod(activePeriod);
+  // Initial state
+  if (dateInput && !dateInput.value) dateInput.value = todayIso;
+  setActivePeriod('sunset');
   updateSummary();
-  refreshSlotAvailability();
 </script>

@@ -189,12 +189,12 @@ const tomorrowIso = toLocalIso(tomorrow);
   <div class="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-subtle space-y-7">
     <div class="flex flex-wrap items-baseline justify-between gap-2 pb-5 border-b border-slate-200/80">
       <div>
-        <p class="eyebrow-label mb-1">Disponibilidad en vivo</p>
+        <p class="eyebrow-label mb-1">Confirmación por WhatsApp</p>
         <h2 class="font-display text-xl sm:text-2xl font-bold text-navy-900" data-i18n="res.dateSlotTitle">
           Fecha, horario y scooters
         </h2>
       </div>
-      <span id="slotSyncStatus" class="font-mono text-xs text-cobalt-600">Consultando cupos...</span>
+      <span id="slotSyncStatus" class="font-mono text-xs text-cobalt-600">Validamos cupos al confirmar</span>
     </div>
 
     <!-- Row 1: Date (with Quick Picks) + Quantity Stepper with Group Unlock Progress -->
@@ -305,7 +305,7 @@ const tomorrowIso = toLocalIso(tomorrow);
           </p>
         </div>
         <span id="slotAvailabilityHint" class="font-mono text-xs text-cobalt-600 tabular-nums">
-          Selecciona un horario disponible
+          Selecciona tu horario preferido
         </span>
       </div>
 
@@ -392,8 +392,8 @@ const tomorrowIso = toLocalIso(tomorrow);
                 <span class="font-display text-sm sm:text-base font-bold text-navy-900 tabular-nums whitespace-nowrap block">
                   {slot.shortLabel}
                 </span>
-                <span class="slot-rem-text font-mono text-[11px] text-ink-500 tabular-nums block mt-0.5">
-                  12 cupos libres
+                <span class="slot-rem-text font-mono text-[11px] text-ink-500 block mt-0.5">
+                  A confirmar por WhatsApp
                 </span>
               </div>
               <div class="flex flex-col items-end shrink-0">

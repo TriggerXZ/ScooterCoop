@@ -5,32 +5,12 @@
   <!-- Top Boarding Stub Strip -->
   <div class="px-6 sm:px-7 pt-6 pb-5 border-b border-white/10 flex items-center justify-between gap-3">
     <div>
-      <p class="font-mono text-[11px] text-sky-400" data-i18n="res.summaryTitle">Resumen en tiempo real</p>
-      <h2 id="summary-km-heading" class="font-display text-xl font-bold text-white mt-0.5">Pre-ticket · Km 0.0</h2>
+      <p class="font-mono text-[11px] text-sky-400" data-i18n="res.summaryTitle">Resumen de solicitud</p>
+      <h2 id="summary-km-heading" class="font-display text-xl font-bold text-white mt-0.5">Pre-reserva · Km 0.0</h2>
     </div>
-    <!-- Subtle Live Capacity SVG Ring -->
-    <div class="flex items-center gap-2.5" aria-label="Cupos de la franja seleccionada">
-      <svg viewBox="0 0 40 40" class="w-10 h-10 -rotate-90 shrink-0" aria-hidden="true">
-        <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3.5" />
-        <circle
-          id="summaryCapacityArc"
-          cx="20"
-          cy="20"
-          r="16"
-          fill="none"
-          stroke="#38BDF8"
-          stroke-width="3.5"
-          stroke-linecap="round"
-          stroke-dasharray="100.5"
-          stroke-dashoffset="0"
-          class="transition-all duration-300"
-        />
-      </svg>
-      <div class="leading-tight">
-        <p id="summaryCapacityNum" class="font-mono text-xs font-bold text-white tabular-nums">12/12</p>
-        <p class="font-mono text-[10px] text-slate-400">libres</p>
-      </div>
-    </div>
+    <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] font-semibold text-sky-300 whitespace-nowrap">
+      WhatsApp
+    </span>
   </div>
 
   <!-- Ticket Details -->
@@ -68,7 +48,7 @@
 
     <div class="py-5 flex items-baseline justify-between gap-3">
       <div>
-        <span class="font-display text-sm font-semibold text-slate-200 whitespace-nowrap block" data-i18n="res.summaryTotal">Total presencial</span>
+        <span class="font-display text-sm font-semibold text-slate-200 whitespace-nowrap block" data-i18n="res.summaryTotal">Total estimado presencial</span>
         <span class="font-mono text-[10px] text-slate-400" data-i18n="res.summaryNoOnline">Sin cobro en línea</span>
       </div>
       <span id="summary-total" class="font-display text-2xl font-extrabold text-sky-300 tabular-price whitespace-nowrap">$0 COP</span>
@@ -77,7 +57,7 @@
     <div id="bookingFormFeedback" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed"></div>
 
     <button type="submit" id="submitBookingBtn" class="hidden btn-sky-on-dark w-full justify-center">
-      <span data-i18n="res.submitBtn">Apartar Cupo y Generar QR</span>
+      <span>Solicitar reserva por WhatsApp</span>
       <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14" />
         <path d="m12 5 7 7-7 7" />
@@ -85,11 +65,11 @@
     </button>
 
     <p id="step1AsideHint" class="text-xs text-slate-300 leading-relaxed pt-3 border-t border-white/10">
-      Elige tu plan, punto de salida, fecha y horario en el Paso 01 y continúa para emitir tu <strong class="text-white">comprobante QR descargable</strong>.
+      Elige tu plan, punto de salida, fecha y horario en el Paso 01 y continúa para enviar tu solicitud por <strong class="text-white">WhatsApp</strong>.
     </p>
 
     <p class="text-[11px] text-slate-300 mt-4 pt-3 border-t border-white/10 leading-relaxed">
-      <strong class="text-sky-300">No recibimos pagos en línea.</strong> El QR aparta tu cupo y siempre pagas presencialmente al llegar (efectivo, Nequi, Daviplata o datáfono).
+      <strong class="text-sky-300">No recibimos pagos en línea.</strong> Confirmamos disponibilidad por WhatsApp y siempre pagas presencialmente al llegar (efectivo, Nequi, Daviplata o datáfono).
     </p>
   </div>
 </aside>
