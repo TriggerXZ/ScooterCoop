@@ -8,17 +8,17 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 
 const navItems = [
-  { label: 'Servicios', href: '/servicios', desc: 'Alquiler libre, flota y grupos' },
-  { label: 'Precios', href: '/precios', desc: 'Tarifas 30, 40 y 60 min' },
-  { label: 'Experiencias', href: '/experiencias', desc: '3 rutas guiadas en el río' },
-  { label: 'Galería', href: '/galeria', desc: 'Fotos del Gran Malecón' },
-  { label: 'Ubicación', href: '/ubicacion', desc: 'Calle 78, Calle 72 y 4 puntos' },
+  { label: 'Servicios', i18n: 'nav.servicios', href: '/servicios', desc: 'Alquiler libre, flota y grupos', descEn: 'Self-guided rides, fleet & groups' },
+  { label: 'Precios', i18n: 'nav.precios', href: '/precios', desc: 'Tarifas 30, 40 y 60 min', descEn: '30, 40 & 60 min transparent rates' },
+  { label: 'Experiencias', i18n: 'nav.experiencias', href: '/experiencias', desc: '3 rutas guiadas en el río', descEn: '3 bilingual riverfront guided tours' },
+  { label: 'Galería', i18n: 'nav.galeria', href: '/galeria', desc: 'Fotos del Gran Malecón', descEn: 'Gran Malecón highlights' },
+  { label: 'Ubicación', i18n: 'nav.ubicacion', href: '/ubicacion', desc: 'Calle 78, Calle 72 y 4 puntos', descEn: '4 Malecón pickup hubs & map' },
 ];
 
 const moreItems = [
-  { label: 'Preguntas Frecuentes', href: '/faq', desc: 'Requisitos, edades y lluvia' },
-  { label: 'Guía del Malecón', href: '/blog', desc: 'Consejos y rutas locales' },
-  { label: 'Contacto y Eventos', href: '/contacto', desc: 'Grupos y cotizaciones' },
+  { label: 'Preguntas Frecuentes', i18n: 'nav.faq', href: '/faq', desc: 'Requisitos, edades y lluvia', descI18n: 'nav.faqDesc' },
+  { label: 'Guía del Malecón', i18n: 'nav.blog', href: '/blog', desc: 'Consejos y rutas locales', descI18n: 'nav.blogDesc' },
+  { label: 'Contacto y Eventos', i18n: 'nav.contacto', href: '/contacto', desc: 'Grupos y cotizaciones', descI18n: 'nav.contactoDesc' },
 ];
 
 const isActive = (href: string) => {
@@ -33,7 +33,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
   id="siteHeader"
   class="fixed top-0 inset-x-0 z-50 h-16 md:h-[72px] bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300"
 >
-  <div class="editorial-container h-full flex items-center justify-between gap-6">
+  <div class="editorial-container h-full flex items-center justify-between gap-4 sm:gap-6">
     <!-- Zone 1: Brand Wordmark -->
     <a
       href="/"
@@ -56,6 +56,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
             href={item.href}
             data-nav-link
             data-active={active ? 'true' : 'false'}
+            data-i18n={item.i18n}
             aria-current={active ? 'page' : undefined}
             class:list={[
               'relative py-2 text-sm font-display font-semibold whitespace-nowrap shrink-0 transition-colors duration-200',
@@ -81,7 +82,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
             isMoreActive ? 'text-cobalt-600' : 'text-ink-600 hover:text-navy-900',
           ]}
         >
-          <span>Más</span>
+          <span data-i18n="nav.mas">Más</span>
           <svg
             id="desktopSubmenuChevron"
             class="w-3.5 h-3.5 transition-transform duration-200"
@@ -103,7 +104,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
           class="pointer-events-none opacity-0 translate-y-2 scale-[0.98] origin-top-right transition-all duration-200 ease-editorial absolute right-0 top-[calc(100%+14px)] w-[360px] rounded-2xl bg-white border border-slate-200 shadow-elevated overflow-hidden"
         >
           <div class="bg-navy-950 text-white px-4 py-3 flex items-center justify-between gap-2">
-            <span class="font-mono text-[11px] text-sky-300 font-semibold">Guía y atención</span>
+            <span class="font-mono text-[11px] text-sky-300 font-semibold" data-i18n="nav.subHeader">Guía y atención</span>
             <span class="font-mono text-[11px] text-slate-300 tabular-price">Calle 78 · Calle 72</span>
           </div>
           <div class="p-2.5 grid grid-cols-1 gap-1">
@@ -118,10 +119,10 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
                   ]}
                 >
                   <div>
-                    <p class="font-display text-sm font-semibold leading-tight group-hover/sub:text-cobalt-600 transition-colors">
+                    <p class="font-display text-sm font-semibold leading-tight group-hover/sub:text-cobalt-600 transition-colors" data-i18n={item.i18n}>
                       {item.label}
                     </p>
-                    <p class="text-xs text-ink-500 mt-0.5">{item.desc}</p>
+                    <p class="text-xs text-ink-500 mt-0.5" data-i18n={item.descI18n}>{item.desc}</p>
                   </div>
                   <svg class="w-4 h-4 text-slate-400 group-hover/sub:text-cobalt-600 group-hover/sub:translate-x-0.5 transition-all shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m9 18 6-6-6-6" />
@@ -131,7 +132,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
             })}
           </div>
           <div class="px-4 py-2.5 bg-subtle border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-ink-500">
-            <span>4 puntos en el Malecón</span>
+            <span data-i18n="nav.subFooter">4 puntos en el Malecón</span>
             <span class="text-cobalt-600 font-semibold tabular-price">15 km/h · 75 km</span>
           </div>
         </div>
@@ -145,13 +146,36 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
       ></span>
     </nav>
 
-    <!-- Zone 3: Single Primary Action + Mobile Trigger -->
-    <div class="flex items-center gap-3 shrink-0">
+    <!-- Zone 3: Language Switcher (ES/EN) + Single Primary Action + Mobile Trigger -->
+    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+      <div
+        class="inline-flex items-center p-0.5 rounded-xl bg-subtle border border-slate-200/90"
+        role="group"
+        aria-label="Seleccionar idioma / Language"
+      >
+        <button
+          type="button"
+          data-lang-btn="es"
+          aria-pressed="true"
+          class="lang-switch-btn px-2 py-1.5 rounded-lg font-mono text-[11px] font-bold bg-navy-950 text-white transition-colors whitespace-nowrap"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          data-lang-btn="en"
+          aria-pressed="false"
+          class="lang-switch-btn px-2 py-1.5 rounded-lg font-mono text-[11px] font-bold text-ink-600 hover:text-navy-900 transition-colors whitespace-nowrap"
+        >
+          EN
+        </button>
+      </div>
+
       <a
         href="/reservas"
         class="btn-primary-blue !px-4 !py-2.5 !text-sm hidden sm:inline-flex"
       >
-        <span>Reservar</span>
+        <span data-i18n="nav.reservar">Reservar</span>
         <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />
@@ -186,12 +210,12 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
   <nav
     aria-label="Menú móvil"
     id="mobileNavPanel"
-    class="absolute top-[72px] md:top-[80px] inset-x-4 max-h-[calc(100vh-88px)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-elevated transform -translate-y-3 scale-[0.98] transition-all duration-300 ease-editorial"
+    class="absolute top-[72px] md:top-[80px] inset-x-4 max-h-[calc(100vh-148px)] overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-elevated transform -translate-y-3 scale-[0.98] transition-all duration-300 ease-editorial"
   >
     <!-- Dark Marine Context Banner -->
     <div class="bg-navy-950 text-white px-5 py-3.5 flex items-center justify-between gap-3">
       <div>
-        <p class="font-mono text-[11px] font-semibold text-sky-400">Gran Malecón del Río · 4 puntos</p>
+        <p class="font-mono text-[11px] font-semibold text-sky-400" data-i18n="nav.mobileBanner">Gran Malecón del Río · 4 puntos</p>
         <p class="text-xs text-slate-300 mt-0.5">Calle 78 · La Toti · El Cubo · Calle 72</p>
       </div>
       <span class="font-mono text-[11px] text-sky-300 tabular-price shrink-0">15 km/h</span>
@@ -210,8 +234,8 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
             ]}
           >
             <div>
-              <p class="font-display font-semibold text-[15px] leading-tight">{item.label}</p>
-              <p class="text-xs text-ink-500 mt-0.5">{item.desc}</p>
+              <p class="font-display font-semibold text-[15px] leading-tight" data-i18n={item.i18n}>{item.label}</p>
+              <p class="text-xs text-ink-500 mt-0.5" data-es={item.desc} data-en={item.descEn}>{item.desc}</p>
             </div>
             <svg class:list={['w-4 h-4 shrink-0', active ? 'text-cobalt-600' : 'text-slate-400']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
@@ -223,7 +247,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
 
     <!-- Secondary Support Submenu Grid -->
     <div class="px-4 py-3.5 bg-subtle border-t border-slate-100">
-      <p class="font-mono text-[10px] uppercase tracking-wider text-ink-500 mb-2.5">Más secciones</p>
+      <p class="font-mono text-[10px] uppercase tracking-wider text-ink-500 mb-2.5" data-i18n="nav.moreSections">Más secciones</p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
         {moreItems.map((item) => {
           const active = isActive(item.href);
@@ -237,7 +261,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
                   : 'bg-white border-slate-200/80 text-navy-900 hover:border-cobalt-400 hover:text-cobalt-600',
               ]}
             >
-              <span>{item.label}</span>
+              <span data-i18n={item.i18n}>{item.label}</span>
               <svg class="w-3.5 h-3.5 text-slate-400 sm:hidden shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m9 18 6-6-6-6" />
               </svg>
@@ -250,7 +274,7 @@ const isMoreActive = moreItems.some((item) => isActive(item.href));
     <!-- Primary CTA Footer -->
     <div class="p-4 border-t border-slate-100 bg-white">
       <a href="/reservas" class="btn-primary-blue w-full">
-        <span>Reservar Ahora</span>
+        <span data-i18n="nav.reservarAhora">Reservar Ahora</span>
         <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />

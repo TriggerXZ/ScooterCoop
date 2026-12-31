@@ -47,6 +47,10 @@ service cloud.firestore {
       return status in ['pending', 'in_route', 'completed', 'cancelled'];
     }
 
+    function isValidPickupPoint(point) {
+      return point is string && point in ['calle-78', 'la-toti', 'el-cubo', 'calle-72'];
+    }
+
     function isValidHelmetSizes(sizes) {
       return sizes is list &&
         sizes.size() >= 1 &&
@@ -64,12 +68,13 @@ service cloud.firestore {
           'createdAt', 'updatedAt', 'startedAt', 'endsAt'
         ]) &&
         data.keys().hasOnly([
-          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId',
+          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId', 'pickupPoint',
           'qty', 'unitPrice', 'discountCode', 'discountAmount', 'totalPrice',
           'customerName', 'customerPhone', 'customerEmail', 'docType', 'docNumber',
           'helmetSizes', 'adultConfirmed', 'waiverAccepted', 'notes', 'status',
           'createdAt', 'updatedAt', 'startedAt', 'endsAt'
         ]) &&
+        (!('pickupPoint' in data) || isValidPickupPoint(data.pickupPoint)) &&
         data.code is string && data.code.size() >= 6 && data.code.size() <= 20 && data.code.matches('^SC-[A-Z0-9]+$') &&
         isValidPlanId(data.planId) &&
         data.planName is string && data.planName.size() >= 2 && data.planName.size() <= 80 &&
@@ -105,10 +110,11 @@ service cloud.firestore {
           'createdAt', 'updatedAt', 'startedAt', 'endsAt'
         ]) &&
         data.keys().hasOnly([
-          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId',
+          'code', 'planId', 'planName', 'durationMinutes', 'date', 'time', 'slotId', 'pickupPoint',
           'qty', 'discountLabel', 'totalPrice', 'helmetSizes', 'status',
           'createdAt', 'updatedAt', 'startedAt', 'endsAt'
         ]) &&
+        (!('pickupPoint' in data) || isValidPickupPoint(data.pickupPoint)) &&
         data.code is string && data.code.size() >= 6 && data.code.size() <= 20 && data.code.matches('^SC-[A-Z0-9]+$') &&
         isValidPlanId(data.planId) &&
         data.planName is string && data.planName.size() >= 2 && data.planName.size() <= 80 &&
@@ -161,6 +167,8 @@ service cloud.firestore {
 
       allow create: if isValidId(reservationId) &&
         isValidReservation(incoming()) &&
+        'pickupPoint' in incoming() &&
+        isValidPickupPoint(incoming().pickupPoint) &&
         incoming().code == reservationId &&
         incoming().status == 'pending' &&
         incoming().startedAt == null &&
@@ -192,6 +200,8 @@ service cloud.firestore {
 
       allow create: if isValidId(passCode) &&
         isValidPublicPass(incoming()) &&
+        'pickupPoint' in incoming() &&
+        isValidPickupPoint(incoming().pickupPoint) &&
         incoming().code == passCode &&
         incoming().status == 'pending' &&
         incoming().startedAt == null &&
@@ -201,12 +211,35 @@ service cloud.firestore {
         existsAfter(/databases/$(database)/documents/reservations/$(passCode));
 
       allow update: if isValidId(passCode) &&
-        isAdmin() &&
         isValidPublicPass(incoming()) &&
         incoming().code == existing().code &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
-        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'startedAt', 'endsAt', 'updatedAt']);
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'startedAt', 'endsAt', 'updatedAt'])
+          ) ||
+          (
+            // Self-service cancel of a pending reservation (terminal-state locked)
+            existing().status == 'pending' &&
+            incoming().status == 'cancelled' &&
+            incoming().startedAt == null &&
+            incoming().endsAt == null &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          (
+            // Self-service reschedule of a pending reservation (atomic slot check)
+            existing().status == 'pending' &&
+            incoming().status == 'pending' &&
+            incoming().startedAt == null &&
+            incoming().endsAt == null &&
+            'pickupPoint' in incoming() &&
+            isValidPickupPoint(incoming().pickupPoint) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['date', 'time', 'slotId', 'pickupPoint', 'updatedAt']) &&
+            existsAfter(/databases/$(database)/documents/slotCapacities/$(incoming().slotId))
+          )
+        );
 
       allow delete: if isValidId(passCode) && isAdmin();
     }
@@ -238,6 +271,16 @@ service cloud.firestore {
             incoming().bookedUnits > existing().bookedUnits &&
             incoming().bookedUnits <= existing().bookedUnits + 10 &&
             incoming().bookedUnits <= existing().maxUnits &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['bookedUnits', 'updatedAt'])
+          ) ||
+          (
+            // Atomic capacity release on self-service cancel or reschedule
+            incoming().slotDate == existing().slotDate &&
+            incoming().slotTime == existing().slotTime &&
+            incoming().maxUnits == existing().maxUnits &&
+            incoming().bookedUnits < existing().bookedUnits &&
+            incoming().bookedUnits >= 0 &&
+            existing().bookedUnits - incoming().bookedUnits <= 10 &&
             incoming().diff(existing()).affectedKeys().hasOnly(['bookedUnits', 'updatedAt'])
           )
         );

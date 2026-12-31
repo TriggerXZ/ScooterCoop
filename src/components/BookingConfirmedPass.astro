@@ -46,7 +46,9 @@
           <div id="passQrContainer" class="w-40 h-40 flex items-center justify-center relative z-10"></div>
           <div class="qr-scan-beam absolute inset-x-3 h-0.5 bg-sky-400/80 pointer-events-none z-20" aria-hidden="true"></div>
         </div>
-        <p class="font-mono text-xs text-ink-500 mt-3 text-center">Escaneo rápido · Estación Puerta de Oro</p>
+        <p id="passQrStationCaption" class="font-mono text-xs text-ink-500 mt-3 text-center">
+          Escaneo rápido · Calle 78 · Caimán del Río
+        </p>
       </div>
 
       <dl class="md:col-span-7 divide-y divide-slate-200/80 text-sm">
@@ -57,6 +59,10 @@
         <div class="flex items-baseline justify-between gap-4 py-2.5">
           <dt class="text-ink-500">Plan / Ruta</dt>
           <dd id="passPlanText" class="font-display font-bold text-navy-900 text-right"></dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-4 py-2.5">
+          <dt class="text-ink-500" data-i18n="res.summaryStation">Punto de salida</dt>
+          <dd id="passStationText" class="font-display font-bold text-cobalt-600 text-right"></dd>
         </div>
         <div class="flex items-baseline justify-between gap-4 py-2.5">
           <dt class="text-ink-500">Fecha y salida</dt>
@@ -74,6 +80,46 @@
           <dd id="passTotalText" class="font-display text-xl font-extrabold text-navy-900 tabular-price whitespace-nowrap"></dd>
         </div>
       </dl>
+    </div>
+
+    <!-- Practical Pass Utilities: Offline PNG, Google Maps Directions, Calendar (.ics) -->
+    <div class="px-6 sm:px-8 py-4 border-t border-slate-200/80 bg-white grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <button
+        type="button"
+        id="downloadPassPngBtn"
+        class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-cobalt-600 hover:bg-ice-50 text-navy-900 font-display text-xs font-semibold transition-colors"
+      >
+        <svg viewBox="0 0 20 20" class="w-4 h-4 text-cobalt-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3.5v9m0 0-3-3m3 3 3-3M4 14.5v1a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-1" />
+        </svg>
+        <span data-i18n="res.downloadPng">Descargar pase QR (PNG)</span>
+      </button>
+
+      <a
+        id="passMapsLink"
+        href="https://www.google.com/maps/dir/?api=1&destination=11.0156,-74.7905&travelmode=driving"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-cobalt-600 hover:bg-ice-50 text-navy-900 font-display text-xs font-semibold transition-colors"
+      >
+        <svg viewBox="0 0 20 20" class="w-4 h-4 text-cobalt-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 17.5s5.5-4.8 5.5-9.2a5.5 5.5 0 1 0-11 0c0 4.4 5.5 9.2 5.5 9.2Z" />
+          <circle cx="10" cy="8.3" r="1.8" />
+        </svg>
+        <span data-i18n="res.googleMaps">Cómo llegar (Google Maps)</span>
+      </a>
+
+      <button
+        type="button"
+        id="downloadPassIcsBtn"
+        class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-cobalt-600 hover:bg-ice-50 text-navy-900 font-display text-xs font-semibold transition-colors"
+      >
+        <svg viewBox="0 0 20 20" class="w-4 h-4 text-cobalt-600 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4.5" width="14" height="12.5" rx="2" />
+          <path d="M6.5 2.5v3M13.5 2.5v3M3 8.5h14" />
+        </svg>
+        <span data-i18n="res.addCalendar">Guardar en calendario</span>
+      </button>
     </div>
 
     <!-- Pass Actions -->

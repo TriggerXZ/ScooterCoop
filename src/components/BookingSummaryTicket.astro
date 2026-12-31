@@ -5,8 +5,8 @@
   <!-- Top Boarding Stub Strip -->
   <div class="px-6 sm:px-7 pt-6 pb-5 border-b border-white/10 flex items-center justify-between gap-3">
     <div>
-      <p class="font-mono text-[11px] text-sky-400">Resumen en tiempo real</p>
-      <h2 class="font-display text-xl font-bold text-white mt-0.5">Pre-ticket Km 0.0</h2>
+      <p class="font-mono text-[11px] text-sky-400" data-i18n="res.summaryTitle">Resumen en tiempo real</p>
+      <h2 id="summary-km-heading" class="font-display text-xl font-bold text-white mt-0.5">Pre-ticket · Km 0.0</h2>
     </div>
     <!-- Subtle Live Capacity SVG Ring -->
     <div class="flex items-center gap-2.5" aria-label="Cupos de la franja seleccionada">
@@ -37,15 +37,19 @@
   <div class="p-6 sm:p-7">
     <div class="space-y-3 text-sm pb-5 border-b border-dashed border-white/20">
       <div class="flex items-baseline justify-between gap-4">
-        <span class="text-slate-400">Modalidad</span>
+        <span class="text-slate-400" data-i18n="res.summaryMode">Modalidad</span>
         <span id="summary-plan" class="font-display font-semibold text-white text-right">Sin seleccionar</span>
       </div>
       <div class="flex items-baseline justify-between gap-4">
-        <span class="text-slate-400">Fecha</span>
+        <span class="text-slate-400" data-i18n="res.summaryStation">Punto de salida</span>
+        <span id="summary-station" class="font-display font-semibold text-sky-300 text-right">Calle 78 · Caimán del Río</span>
+      </div>
+      <div class="flex items-baseline justify-between gap-4">
+        <span class="text-slate-400" data-i18n="res.summaryDate">Fecha</span>
         <span id="summary-date" class="font-medium text-slate-200 text-right">—</span>
       </div>
       <div class="flex items-baseline justify-between gap-4">
-        <span class="text-slate-400">Franja horaria</span>
+        <span class="text-slate-400" data-i18n="res.summaryTime">Franja horaria</span>
         <span id="summary-time" class="font-mono font-medium text-slate-200 tabular-price text-right">—</span>
       </div>
       <div class="flex items-baseline justify-between gap-4">
@@ -64,8 +68,8 @@
 
     <div class="py-5 flex items-baseline justify-between gap-3">
       <div>
-        <span class="font-display text-sm font-semibold text-slate-200 whitespace-nowrap block">Total presencial</span>
-        <span class="font-mono text-[10px] text-slate-400">Sin cobro en línea</span>
+        <span class="font-display text-sm font-semibold text-slate-200 whitespace-nowrap block" data-i18n="res.summaryTotal">Total presencial</span>
+        <span class="font-mono text-[10px] text-slate-400" data-i18n="res.summaryNoOnline">Sin cobro en línea</span>
       </div>
       <span id="summary-total" class="font-display text-2xl font-extrabold text-sky-300 tabular-price whitespace-nowrap">$0 COP</span>
     </div>
@@ -73,7 +77,7 @@
     <div id="bookingFormFeedback" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed"></div>
 
     <button type="submit" id="submitBookingBtn" class="hidden btn-sky-on-dark w-full justify-center">
-      <span>Apartar Cupo y Generar QR</span>
+      <span data-i18n="res.submitBtn">Apartar Cupo y Generar QR</span>
       <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14" />
         <path d="m12 5 7 7-7 7" />
@@ -81,7 +85,7 @@
     </button>
 
     <p id="step1AsideHint" class="text-xs text-slate-300 leading-relaxed pt-3 border-t border-white/10">
-      Elige tu plan, fecha y horario en el Paso 01 y continúa para emitir tu <strong class="text-white">comprobante QR de reserva</strong>.
+      Elige tu plan, punto de salida, fecha y horario en el Paso 01 y continúa para emitir tu <strong class="text-white">comprobante QR descargable</strong>.
     </p>
 
     <p class="text-[11px] text-slate-300 mt-4 pt-3 border-t border-white/10 leading-relaxed">

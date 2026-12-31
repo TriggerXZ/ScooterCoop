@@ -14,6 +14,7 @@ import {
   updateDoc,
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from './firebase';
+import { DEFAULT_PICKUP_POINT_ID, isValidPickupPointId, type PickupPointId } from './pickupPoints';
 
 export const MAX_UNITS_PER_SLOT = 12;
 
@@ -92,6 +93,7 @@ export interface CreateBookingInput {
   planId: PlanId;
   date: string;
   time: string;
+  pickupPoint?: PickupPointId;
   qty: number;
   couponCode: string;
   customerName: string;
@@ -113,6 +115,7 @@ export interface PublicPassRecord {
   date: string;
   time: string;
   slotId: string;
+  pickupPoint: PickupPointId;
   qty: number;
   discountLabel: string;
   totalPrice: number;
@@ -133,6 +136,7 @@ export interface ReservationRecord {
   date: string;
   time: string;
   slotId: string;
+  pickupPoint?: PickupPointId;
   qty: number;
   unitPrice: number;
   discountCode: string;
@@ -193,6 +197,9 @@ export async function createBookingTransaction(input: CreateBookingInput): Promi
   const plan = PLAN_CATALOG[input.planId] || PLAN_CATALOG['40min'];
   const safeQty = Math.min(10, Math.max(1, Math.floor(input.qty)));
   const slotId = buildSlotId(input.date, input.time);
+  const pickupPoint: PickupPointId = isValidPickupPointId(input.pickupPoint)
+    ? input.pickupPoint
+    : DEFAULT_PICKUP_POINT_ID;
   const code = generateReservationCode();
   const pricing = calculatePricing(input.planId, safeQty, input.couponCode);
   const safeHelmets = input.helmetSizes.slice(0, safeQty).map((s) => (['S', 'M', 'L'].includes(s) ? s : 'M'));
@@ -236,6 +243,7 @@ export async function createBookingTransaction(input: CreateBookingInput): Promi
         date: input.date,
         time: input.time,
         slotId,
+        pickupPoint,
         qty: safeQty,
         unitPrice: pricing.unitPrice,
         discountCode: pricing.discountCode,
@@ -265,6 +273,7 @@ export async function createBookingTransaction(input: CreateBookingInput): Promi
         date: input.date,
         time: input.time,
         slotId,
+        pickupPoint,
         qty: safeQty,
         discountLabel: pricing.discountLabel,
         totalPrice: pricing.totalPrice,
@@ -285,6 +294,7 @@ export async function createBookingTransaction(input: CreateBookingInput): Promi
       date: input.date,
       time: input.time,
       slotId,
+      pickupPoint,
       qty: safeQty,
       discountLabel: pricing.discountLabel,
       totalPrice: pricing.totalPrice,
@@ -308,9 +318,175 @@ export async function lookupPublicPass(code: string): Promise<PublicPassRecord |
   try {
     const snap = await getDoc(doc(db, 'publicPasses', cleanCode));
     if (!snap.exists()) return null;
-    return snap.data() as PublicPassRecord;
+    const raw = snap.data() as Partial<PublicPassRecord>;
+    return {
+      ...(raw as PublicPassRecord),
+      pickupPoint: isValidPickupPointId(raw.pickupPoint) ? raw.pickupPoint : DEFAULT_PICKUP_POINT_ID,
+    };
   } catch (error) {
     handleFirestoreError(error, OperationType.GET, path);
+  }
+}
+
+export async function cancelPublicPassTransaction(code: string): Promise<PublicPassRecord> {
+  const cleanCode = code.trim().toUpperCase();
+  const passRef = doc(db, 'publicPasses', cleanCode);
+  let updatedPass: PublicPassRecord | null = null;
+
+  try {
+    await runTransaction(db, async (transaction) => {
+      const passSnap = await transaction.get(passRef);
+      if (!passSnap.exists()) {
+        throw new Error('PASS_NOT_FOUND');
+      }
+      const data = passSnap.data() as PublicPassRecord;
+      if (data.status !== 'pending') {
+        throw new Error('PASS_NOT_MODIFIABLE');
+      }
+
+      const slotRef = doc(db, 'slotCapacities', data.slotId);
+      const slotSnap = await transaction.get(slotRef);
+
+      transaction.update(passRef, {
+        status: 'cancelled',
+        updatedAt: serverTimestamp(),
+      });
+
+      if (slotSnap.exists()) {
+        const current = Number(slotSnap.data().bookedUnits || 0);
+        const nextBooked = Math.max(0, current - Number(data.qty || 1));
+        if (nextBooked < current) {
+          transaction.update(slotRef, {
+            bookedUnits: nextBooked,
+            updatedAt: serverTimestamp(),
+          });
+        }
+      }
+
+      updatedPass = {
+        ...data,
+        pickupPoint: isValidPickupPointId(data.pickupPoint) ? data.pickupPoint : DEFAULT_PICKUP_POINT_ID,
+        status: 'cancelled',
+      };
+    });
+
+    if (!updatedPass) throw new Error('PASS_NOT_FOUND');
+    return updatedPass;
+  } catch (error) {
+    if (error instanceof Error && (error.message === 'PASS_NOT_FOUND' || error.message === 'PASS_NOT_MODIFIABLE')) {
+      throw error;
+    }
+    handleFirestoreError(error, OperationType.UPDATE, `publicPasses/${cleanCode}`);
+  }
+}
+
+export async function reschedulePublicPassTransaction(input: {
+  code: string;
+  newDate: string;
+  newTime: string;
+  newPickupPoint: PickupPointId;
+}): Promise<PublicPassRecord> {
+  const cleanCode = input.code.trim().toUpperCase();
+  const safePoint: PickupPointId = isValidPickupPointId(input.newPickupPoint)
+    ? input.newPickupPoint
+    : DEFAULT_PICKUP_POINT_ID;
+  const newSlotId = buildSlotId(input.newDate, input.newTime);
+  const passRef = doc(db, 'publicPasses', cleanCode);
+  let updatedPass: PublicPassRecord | null = null;
+
+  try {
+    await runTransaction(db, async (transaction) => {
+      const passSnap = await transaction.get(passRef);
+      if (!passSnap.exists()) {
+        throw new Error('PASS_NOT_FOUND');
+      }
+      const data = passSnap.data() as PublicPassRecord;
+      if (data.status !== 'pending') {
+        throw new Error('PASS_NOT_MODIFIABLE');
+      }
+
+      const qty = Math.min(10, Math.max(1, Number(data.qty || 1)));
+      const oldSlotRef = doc(db, 'slotCapacities', data.slotId);
+      const newSlotRef = doc(db, 'slotCapacities', newSlotId);
+      const isSameSlot = data.slotId === newSlotId;
+
+      const oldSlotSnap = await transaction.get(oldSlotRef);
+      const newSlotSnap = isSameSlot ? oldSlotSnap : await transaction.get(newSlotRef);
+
+      if (!isSameSlot) {
+        const newBooked = newSlotSnap.exists() ? Number(newSlotSnap.data().bookedUnits || 0) : 0;
+        const maxUnits = newSlotSnap.exists()
+          ? Number(newSlotSnap.data().maxUnits || MAX_UNITS_PER_SLOT)
+          : MAX_UNITS_PER_SLOT;
+
+        if (newBooked + qty > maxUnits) {
+          throw new Error(`CAPACITY_EXCEEDED:${Math.max(0, maxUnits - newBooked)}`);
+        }
+
+        if (newSlotSnap.exists()) {
+          transaction.update(newSlotRef, {
+            bookedUnits: newBooked + qty,
+            updatedAt: serverTimestamp(),
+          });
+        } else {
+          transaction.set(newSlotRef, {
+            slotDate: input.newDate,
+            slotTime: input.newTime,
+            bookedUnits: qty,
+            maxUnits: MAX_UNITS_PER_SLOT,
+            updatedAt: serverTimestamp(),
+          });
+        }
+
+        if (oldSlotSnap.exists()) {
+          const oldBooked = Number(oldSlotSnap.data().bookedUnits || 0);
+          const nextOld = Math.max(0, oldBooked - qty);
+          if (nextOld < oldBooked) {
+            transaction.update(oldSlotRef, {
+              bookedUnits: nextOld,
+              updatedAt: serverTimestamp(),
+            });
+          }
+        }
+      } else if (!oldSlotSnap.exists()) {
+        transaction.set(newSlotRef, {
+          slotDate: input.newDate,
+          slotTime: input.newTime,
+          bookedUnits: qty,
+          maxUnits: MAX_UNITS_PER_SLOT,
+          updatedAt: serverTimestamp(),
+        });
+      }
+
+      transaction.update(passRef, {
+        date: input.newDate,
+        time: input.newTime,
+        slotId: newSlotId,
+        pickupPoint: safePoint,
+        updatedAt: serverTimestamp(),
+      });
+
+      updatedPass = {
+        ...data,
+        date: input.newDate,
+        time: input.newTime,
+        slotId: newSlotId,
+        pickupPoint: safePoint,
+      };
+    });
+
+    if (!updatedPass) throw new Error('PASS_NOT_FOUND');
+    return updatedPass;
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      (error.message === 'PASS_NOT_FOUND' ||
+        error.message === 'PASS_NOT_MODIFIABLE' ||
+        error.message.startsWith('CAPACITY_EXCEEDED:'))
+    ) {
+      throw error;
+    }
+    handleFirestoreError(error, OperationType.UPDATE, `publicPasses/${cleanCode}`);
   }
 }
 

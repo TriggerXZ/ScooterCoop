@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SubpageHero from '../components/SubpageHero.astro';
 import EditorialSelect from '../components/EditorialSelect.astro';
+import EventPackagesSection from '../components/EventPackagesSection.astro';
 import { MEDIA } from '../data/catalog';
 import { CONTACT_SERVICES } from '../lib/supportTools';
 
@@ -27,7 +28,9 @@ const serviceSelectOptions = CONTACT_SERVICES.map((svc) => ({
     imageAlt="Estación base ScooterCoop en el Gran Malecón del Río, Barranquilla"
   />
 
-  <section class="py-16 lg:py-20 bg-subtle">
+  <EventPackagesSection mode="inline" surface="canvas" />
+
+  <section class="py-16 lg:py-20 bg-subtle border-t border-slate-200/80">
     <div class="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- Lead & Corporate Quote Form -->
       <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-7 sm:p-10 shadow-card" data-reveal>
@@ -317,28 +320,17 @@ const serviceSelectOptions = CONTACT_SERVICES.map((svc) => ({
     resolveContactServiceParam,
     validateContactForm,
   } from '../lib/supportTools';
+  import { getEventPackageById } from '../lib/eventPackages';
 
   const form = document.getElementById('contactForm') as HTMLFormElement | null;
   const statusMessage = document.getElementById('statusMessage');
   const submitBtn = document.getElementById('contactSubmitBtn') as HTMLButtonElement | null;
   const servicioSelect = document.getElementById('servicio') as HTMLSelectElement | null;
   const cantidadInput = document.getElementById('cantidad') as HTMLInputElement | null;
+  const mensajeInput = document.getElementById('mensaje') as HTMLTextAreaElement | null;
   const totalContainer = document.getElementById('totalContainer');
   const totalPriceEl = document.getElementById('totalPrice');
   const totalNoteEl = document.getElementById('totalNote');
-
-  const params = new URLSearchParams(window.location.search);
-  const paramServicio = resolveContactServiceParam(params.get('servicio'));
-  const paramQtyRaw = params.get('qty') || params.get('cantidad');
-
-  if (paramQtyRaw && cantidadInput) {
-    cantidadInput.value = String(clampContactQty(paramQtyRaw));
-  }
-
-  if (paramServicio && servicioSelect) {
-    servicioSelect.value = paramServicio;
-    servicioSelect.dispatchEvent(new Event('change', { bubbles: true }));
-  }
 
   const updateTotal = () => {
     if (!servicioSelect || !cantidadInput || !totalContainer || !totalPriceEl || !totalNoteEl) return;
@@ -352,6 +344,52 @@ const serviceSelectOptions = CONTACT_SERVICES.map((svc) => ({
     totalPriceEl.textContent = estimate.priceText;
     totalNoteEl.textContent = estimate.noteText;
   };
+
+  const applyEventPackage = (pkgId: string, scrollToForm = false) => {
+    const pkg = getEventPackageById(pkgId);
+    if (!pkg) return;
+    const isEn = document.documentElement.lang?.toLowerCase().startsWith('en');
+    if (servicioSelect) {
+      servicioSelect.value = pkg.serviceId;
+      servicioSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (cantidadInput) {
+      cantidadInput.value = String(clampContactQty(pkg.scooters));
+    }
+    if (mensajeInput) {
+      mensajeInput.value = isEn ? pkg.prefillMessageEn : pkg.prefillMessage;
+    }
+    updateTotal();
+    if (scrollToForm && form) {
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('nombre')?.focus({ preventScroll: true });
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const paramPaquete = params.get('paquete');
+  const paramServicio = resolveContactServiceParam(params.get('servicio'));
+  const paramQtyRaw = params.get('qty') || params.get('cantidad');
+
+  if (paramPaquete) {
+    applyEventPackage(paramPaquete, false);
+  } else {
+    if (paramQtyRaw && cantidadInput) {
+      cantidadInput.value = String(clampContactQty(paramQtyRaw));
+    }
+
+    if (paramServicio && servicioSelect) {
+      servicioSelect.value = paramServicio;
+      servicioSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-select-package]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-select-package');
+      if (id) applyEventPackage(id, true);
+    });
+  });
 
   servicioSelect?.addEventListener('change', updateTotal);
   cantidadInput?.addEventListener('input', updateTotal);

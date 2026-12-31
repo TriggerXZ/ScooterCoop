@@ -1,8 +1,32 @@
 ---
 const steps = [
-  { num: 1, code: '01', title: 'Plan y franja', subtitle: 'Modalidad, hora y scooters', clickable: true },
-  { num: 2, code: '02', title: 'Pre-check-in', subtitle: 'Titular, cascos y acuerdo', clickable: true },
-  { num: 3, code: '03', title: 'Pase QR oficial', subtitle: 'Listo en Puerta de Oro', clickable: false },
+  {
+    num: 1,
+    code: '01',
+    title: 'Plan y punto',
+    titleEn: 'Plan & pickup hub',
+    subtitle: 'Tarifa, estación, hora y cupos',
+    subtitleEn: 'Rate, station, slot & scooters',
+    clickable: true,
+  },
+  {
+    num: 2,
+    code: '02',
+    title: 'Pre-check-in',
+    titleEn: 'Pre-check-in',
+    subtitle: 'Titular, cascos y acuerdo',
+    subtitleEn: 'Rider details, helmets & waiver',
+    clickable: true,
+  },
+  {
+    num: 3,
+    code: '03',
+    title: 'Pase QR oficial',
+    titleEn: 'Official QR Pass',
+    subtitle: 'Listo en tu estación',
+    subtitleEn: 'Ready at your station',
+    clickable: false,
+  },
 ];
 ---
 
@@ -21,10 +45,18 @@ const steps = [
             {step.code}
           </span>
           <span class="min-w-0">
-            <span class="step-title block font-display text-xs sm:text-sm font-bold text-navy-900 truncate">
+            <span
+              class="step-title block font-display text-xs sm:text-sm font-bold text-navy-900 truncate"
+              data-es={step.title}
+              data-en={step.titleEn}
+            >
               {step.title}
             </span>
-            <span class="hidden md:block text-xs text-ink-500 mt-0.5 truncate">
+            <span
+              class="hidden md:block text-xs text-ink-500 mt-0.5 truncate"
+              data-es={step.subtitle}
+              data-en={step.subtitleEn}
+            >
               {step.subtitle}
             </span>
           </span>
@@ -39,10 +71,18 @@ const steps = [
             {step.code}
           </span>
           <span class="min-w-0">
-            <span class="step-title block font-display text-xs sm:text-sm font-bold text-ink-600 truncate">
+            <span
+              class="step-title block font-display text-xs sm:text-sm font-bold text-ink-600 truncate"
+              data-es={step.title}
+              data-en={step.titleEn}
+            >
               {step.title}
             </span>
-            <span class="hidden md:block text-xs text-ink-500 mt-0.5 truncate">
+            <span
+              class="hidden md:block text-xs text-ink-500 mt-0.5 truncate"
+              data-es={step.subtitle}
+              data-en={step.subtitleEn}
+            >
               {step.subtitle}
             </span>
           </span>

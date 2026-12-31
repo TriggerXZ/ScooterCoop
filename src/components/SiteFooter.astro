@@ -4,7 +4,7 @@ import ScooterBrandMark from './ScooterBrandMark.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative bg-navy-950 text-slate-300 border-t border-navy-800 overflow-hidden">
+<footer class="relative bg-navy-950 text-slate-300 border-t border-navy-800 overflow-hidden pb-16 md:pb-0">
   <!-- Subtle Cohesive Marine Architectural Grid SVG -->
   <svg class="absolute inset-0 w-full h-full opacity-[0.06] pointer-events-none" aria-hidden="true">
     <defs>
@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
           <ScooterBrandMark variant="cobalt" size="md" />
           <span>Scooter<span class="text-sky-400">Coop</span></span>
         </a>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs" data-i18n="footer.tagline">
           Movilidad eléctrica limpia, silenciosa y guiada para recorrer los 5 km del Gran Malecón del Río en Barranquilla.
         </p>
 
@@ -100,38 +100,38 @@ const year = new Date().getFullYear();
 
       <!-- Explorar -->
       <div class="lg:col-span-2">
-        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4">Explorar</h3>
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4" data-i18n="footer.explore">Explorar</h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/servicios" class="text-slate-300 hover:text-sky-300 transition-colors">Servicios</a></li>
-          <li><a href="/precios" class="text-slate-300 hover:text-sky-300 transition-colors">Precios y Planes</a></li>
-          <li><a href="/experiencias" class="text-slate-300 hover:text-sky-300 transition-colors">Rutas Guiadas</a></li>
-          <li><a href="/galeria" class="text-slate-300 hover:text-sky-300 transition-colors">Galería Fotográfica</a></li>
-          <li><a href="/ubicacion" class="text-slate-300 hover:text-sky-300 transition-colors">Cómo Llegar</a></li>
+          <li><a href="/servicios" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="nav.servicios">Servicios</a></li>
+          <li><a href="/precios" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="nav.precios">Precios y Planes</a></li>
+          <li><a href="/experiencias" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="nav.experiencias">Rutas Guiadas</a></li>
+          <li><a href="/galeria" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="nav.galeria">Galería Fotográfica</a></li>
+          <li><a href="/ubicacion" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="nav.ubicacion">Cómo Llegar</a></li>
         </ul>
       </div>
 
       <!-- Atención -->
       <div class="lg:col-span-3">
-        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4">Atención</h3>
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4" data-i18n="footer.support">Atención</h3>
         <ul class="space-y-2.5 text-sm">
-          <li><a href="/reservas" class="text-slate-300 hover:text-sky-300 transition-colors">Reservar Scooter</a></li>
-          <li><a href="/contacto" class="text-slate-300 hover:text-sky-300 transition-colors">Contacto Directo</a></li>
-          <li><a href="/faq" class="text-slate-300 hover:text-sky-300 transition-colors">Preguntas Frecuentes</a></li>
-          <li><a href="/blog" class="text-slate-300 hover:text-sky-300 transition-colors">Guía del Malecón (Blog)</a></li>
+          <li><a href="/reservas" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="footer.bookLink">Reservar Scooter</a></li>
+          <li><a href="/contacto" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="footer.contactLink">Contacto Directo</a></li>
+          <li><a href="/faq" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="footer.faqLink">Preguntas Frecuentes</a></li>
+          <li><a href="/blog" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="footer.blogLink">Guía del Malecón (Blog)</a></li>
         </ul>
       </div>
 
       <!-- Estación Malecón -->
       <div class="lg:col-span-3 space-y-3.5 text-sm">
-        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4">Estación Malecón</h3>
+        <h3 class="font-display text-xs font-bold uppercase tracking-wider text-sky-400 mb-4" data-i18n="footer.station">Estación Malecón</h3>
         <div class="flex items-start gap-2.5">
           <svg class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 1 1 18.5 10c0 5.4-6.5 11-6.5 11z" />
             <circle cx="12" cy="10" r="2.2" />
           </svg>
           <div>
-            <p class="text-white font-medium">Sector Puerta de Oro · 4 puntos</p>
-            <p class="text-slate-400 text-xs mt-0.5">Vía 40 con calle 78 y acceso calle 72</p>
+            <p class="text-white font-medium" data-i18n="footer.stationTitle">Sector Puerta de Oro · 4 puntos</p>
+            <p class="text-slate-400 text-xs mt-0.5" data-i18n="footer.stationSub">Vía 40 con calle 78 y acceso calle 72</p>
           </div>
         </div>
 
@@ -158,7 +158,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="mt-12 pt-7 pb-6 md:pb-2 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 md:pr-36">
-      <p>&copy; {year} ScooterCoop Barranquilla. Todos los derechos reservados.</p>
+      <p>&copy; {year} ScooterCoop Barranquilla. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
       <p class="font-mono text-[11px] text-slate-400 tabular-price">
         Velocidad fija 15 km/h · Autonomía 75 km · scootercoopinfo@gmail.com
       </p>

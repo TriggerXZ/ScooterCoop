@@ -52,14 +52,14 @@ const bookingSchema = {
 
     <div class="editorial-container relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="max-w-2xl" data-reveal>
-        <p class="text-xs font-mono font-semibold text-sky-400 mb-3">
-          Cupos en tiempo real · Comprobante QR · Pago 100% presencial
+        <p class="text-xs font-mono font-semibold text-sky-400 mb-3" data-i18n="res.heroEyebrow">
+          Cupos en tiempo real · 4 puntos · Comprobante QR · Pago 100% presencial
         </p>
-        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white text-balance mb-3">
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white text-balance mb-3" data-i18n="res.heroTitle">
           Aparta tu turno en el Malecón
         </h1>
-        <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
-          Verifica disponibilidad al instante, registra tus cascos y genera tu código QR de reserva sin pagos en línea: siempre pagas presencialmente al llegar.
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed" data-i18n="res.heroCopy">
+          Elige en cuál de nuestros 4 puntos deseas salir, verifica disponibilidad al instante y genera tu código QR descargable. Sin pagos en línea: siempre pagas presencialmente al llegar.
         </p>
       </div>
 
@@ -74,6 +74,7 @@ const bookingSchema = {
           role="tab"
           aria-selected="true"
           data-booking-mode="create"
+          data-i18n="res.tabCreate"
           class="booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold bg-white text-navy-900 shadow-sm transition-all whitespace-nowrap"
         >
           Nueva Reserva
@@ -83,6 +84,7 @@ const bookingSchema = {
           role="tab"
           aria-selected="false"
           data-booking-mode="lookup"
+          data-i18n="res.tabLookup"
           class="booking-mode-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-display font-semibold text-slate-300 hover:text-white transition-all whitespace-nowrap"
         >
           Consultar Mi Pase (QR)
@@ -147,10 +149,12 @@ const bookingSchema = {
 <script>
   import {
     calculatePricing,
+    cancelPublicPassTransaction,
     createBookingTransaction,
     getSlotCapacitiesForDate,
     lookupPublicPass,
     MAX_UNITS_PER_SLOT,
+    reschedulePublicPassTransaction,
     type PlanId,
     type PublicPassRecord,
   } from '../lib/bookingService';
@@ -165,6 +169,17 @@ const bookingSchema = {
     validatePassCodeFormat,
   } from '../lib/bookingValidation';
   import { buildPassQrSvg } from '../lib/qrPass';
+  import {
+    buildStationMapsUrl,
+    DEFAULT_PICKUP_POINT_ID,
+    getPickupPoint,
+    isValidPickupPointId,
+    type PickupPointId,
+  } from '../lib/pickupPoints';
+  import { downloadOfflinePassPng, triggerCalendarDownload } from '../lib/passUtilities';
+
+  const getSiteLang = (): 'es' | 'en' =>
+    document.documentElement.lang?.toLowerCase().startsWith('en') ? 'en' : 'es';
 
   const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.booking-mode-btn'));
   const createModePanel = document.getElementById('createModePanel');
@@ -178,6 +193,7 @@ const bookingSchema = {
 
   const form = document.getElementById('bookingForm') as HTMLFormElement | null;
   const radios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="plan"]'));
+  const pickupRadios = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="pickupPoint"]'));
   const dateInput = document.getElementById('booking-date') as HTMLInputElement | null;
   const quickDateBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-quick-date]'));
   const periodTabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-period-tab]'));
@@ -214,6 +230,8 @@ const bookingSchema = {
   const feedbackEl = document.getElementById('bookingFormFeedback');
 
   const summaryPlan = document.getElementById('summary-plan');
+  const summaryStation = document.getElementById('summary-station');
+  const summaryKmHeading = document.getElementById('summary-km-heading');
   const summaryDate = document.getElementById('summary-date');
   const summaryTime = document.getElementById('summary-time');
   const summaryQty = document.getElementById('summary-qty');
@@ -228,11 +246,14 @@ const bookingSchema = {
   const openRecentPassBtn = document.getElementById('openRecentPassBtn');
 
   let selectedRadio: HTMLInputElement | null = null;
+  let selectedPickupPoint: PickupPointId = DEFAULT_PICKUP_POINT_ID;
   let slotBookedMap: Record<string, number> = {};
   let appliedCoupon = '';
   let activePeriod: 'afternoon' | 'sunset' | 'night' = 'sunset';
   let currentStep = 1;
   let lookupTimerHandle: number | null = null;
+  let lastConfirmedPass: PublicPassRecord | null = null;
+  let activeLookupPass: PublicPassRecord | null = null;
 
   const setBookingMode = (mode: 'create' | 'lookup') => {
     modeBtns.forEach((btn) => {
@@ -460,8 +481,15 @@ const bookingSchema = {
     const planId = (selectedRadio?.value || '40min') as PlanId;
     const planName = selectedRadio?.getAttribute('data-name') || 'Sin seleccionar';
     const pricing = calculatePricing(planId, qty, appliedCoupon);
+    const station = getPickupPoint(selectedPickupPoint);
 
     if (summaryPlan) summaryPlan.textContent = planName;
+    if (summaryStation) {
+      summaryStation.textContent = getSiteLang() === 'en' ? station.nameEn : station.name;
+    }
+    if (summaryKmHeading) {
+      summaryKmHeading.textContent = `Pre-ticket · ${station.kmLabel}`;
+    }
     if (summaryDate) summaryDate.textContent = formatDateEs(dateInput?.value || '');
     if (summaryTime) summaryTime.textContent = formatTime12(timeSelect?.value || '');
     if (summaryQty) summaryQty.textContent = String(qty);
@@ -513,9 +541,17 @@ const bookingSchema = {
   const paramQty = parseInt(params.get('qty') || '1', 10);
   const paramCoupon = params.get('coupon');
   const paramPass = params.get('codigo');
+  const paramStation = params.get('punto');
+  const paramMode = params.get('modo');
 
   if (!Number.isNaN(paramQty) && qtyInput) {
     qtyInput.value = String(Math.min(10, Math.max(1, paramQty)));
+  }
+
+  if (isValidPickupPointId(paramStation)) {
+    selectedPickupPoint = paramStation;
+    const targetPickup = pickupRadios.find((r) => r.value === paramStation);
+    if (targetPickup) targetPickup.checked = true;
   }
 
   if (paramCoupon && couponInput) {
@@ -556,6 +592,21 @@ const bookingSchema = {
       document.getElementById('error-plan')?.classList.add('hidden');
       updateSummary();
     });
+  });
+
+  pickupRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (isValidPickupPointId(radio.value)) {
+        selectedPickupPoint = radio.value;
+        updateSummary();
+      }
+    });
+  });
+
+  window.addEventListener('scootercoop:langchange', () => {
+    updateSummary();
+    if (lastConfirmedPass) renderConfirmedPass(lastConfirmedPass);
+    if (activeLookupPass) renderLookupPass(activeLookupPass);
   });
 
   dateInput?.addEventListener('change', () => {
@@ -668,28 +719,39 @@ const bookingSchema = {
   docNumberInput?.addEventListener('input', () => document.getElementById('error-docnumber')?.classList.add('hidden'));
 
   const renderConfirmedPass = (pass: PublicPassRecord) => {
+    lastConfirmedPass = pass;
+    const station = getPickupPoint(pass.pickupPoint);
+    const stationLabel = getSiteLang() === 'en' ? station.nameEn : station.name;
+
     const codeEl = document.getElementById('passCodeDisplay');
     const qrEl = document.getElementById('passQrContainer');
+    const qrCaptionEl = document.getElementById('passQrStationCaption');
     const statusEl = document.getElementById('passStatusText');
     const planEl = document.getElementById('passPlanText');
+    const stationEl = document.getElementById('passStationText');
     const dtEl = document.getElementById('passDateTimeText');
     const unitsEl = document.getElementById('passUnitsText');
     const totalEl = document.getElementById('passTotalText');
     const waShare = document.getElementById('passWhatsappShare');
+    const mapsLink = document.getElementById('passMapsLink');
 
     if (codeEl) codeEl.textContent = pass.code;
     if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
+    if (qrCaptionEl) qrCaptionEl.textContent = `Escaneo rápido · ${station.shortName} (${station.kmLabel})`;
     if (statusEl) statusEl.textContent = PASS_STATUS_LABELS[pass.status] || pass.status;
     if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
+    if (stationEl) stationEl.textContent = `${stationLabel} (${station.kmLabel})`;
     if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
     if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos: ${pass.helmetSizes.join(', ')}`;
     if (totalEl) totalEl.textContent = `$${pass.totalPrice.toLocaleString('es-CO')} COP`;
+    if (mapsLink) mapsLink.setAttribute('href', buildStationMapsUrl(station.id));
 
     if (waShare) {
       const msg = [
         '*Reserva Apartada - ScooterCoop (Pago presencial)*',
         `*Código:* ${pass.code}`,
         `*Plan:* ${pass.planName}`,
+        `*Punto de salida:* ${station.name} (${station.kmLabel})`,
         `*Fecha:* ${formatDateEs(pass.date)}`,
         `*Hora:* ${formatTime12(pass.time)}`,
         `*Scooters:* ${pass.qty} (Cascos ${pass.helmetSizes.join(', ')})`,
@@ -698,6 +760,16 @@ const bookingSchema = {
       waShare.setAttribute('href', `https://wa.me/573117012068?text=${encodeURIComponent(msg)}`);
     }
   };
+
+  document.getElementById('downloadPassPngBtn')?.addEventListener('click', async () => {
+    if (!lastConfirmedPass) return;
+    await downloadOfflinePassPng(lastConfirmedPass, buildPassQrSvg(lastConfirmedPass.code), getSiteLang());
+  });
+
+  document.getElementById('downloadPassIcsBtn')?.addEventListener('click', () => {
+    if (!lastConfirmedPass) return;
+    triggerCalendarDownload(lastConfirmedPass, getSiteLang());
+  });
 
   document.getElementById('copyPassCodeBtn')?.addEventListener('click', async () => {
     const code = document.getElementById('passCodeDisplay')?.textContent?.trim() || '';
@@ -767,6 +839,7 @@ const bookingSchema = {
     try {
       const pass = await createBookingTransaction({
         planId,
+        pickupPoint: selectedPickupPoint,
         date: dateVal,
         time: timeVal,
         qty,
@@ -818,19 +891,100 @@ const bookingSchema = {
     setStep(1);
   });
 
-  // Pass lookup flow
+  // Pass lookup & self-service management flow
   const lookupForm = document.getElementById('passLookupForm');
   const lookupInput = document.getElementById('lookupCodeInput') as HTMLInputElement | null;
   const lookupError = document.getElementById('lookupError');
   const lookupResultCard = document.getElementById('lookupResultCard');
+  const lookupManageBar = document.getElementById('lookupManageBar');
+  const lookupActionFeedback = document.getElementById('lookupActionFeedback');
+  const reschedulePanel = document.getElementById('reschedulePanel');
+  const cancelConfirmBox = document.getElementById('cancelConfirmBox');
+  const rescheduleDateInput = document.getElementById('rescheduleDateInput') as HTMLInputElement | null;
+  const rescheduleTimeSelect = document.getElementById('rescheduleTime') as HTMLSelectElement | null;
+  const rescheduleStationSelect = document.getElementById('rescheduleStation') as HTMLSelectElement | null;
 
-  const performLookup = async (rawCode: string) => {
-    const check = validatePassCodeFormat(rawCode);
-    lookupError?.classList.add('hidden');
+  const setLookupFeedback = (message: string, tone: 'success' | 'error' | 'hidden') => {
+    if (!lookupActionFeedback) return;
+    if (tone === 'hidden') {
+      lookupActionFeedback.classList.add('hidden');
+      return;
+    }
+    lookupActionFeedback.textContent = message;
+    lookupActionFeedback.className =
+      tone === 'success'
+        ? 'mx-6 sm:mx-8 mb-4 p-3.5 rounded-xl text-xs font-medium leading-relaxed bg-ice-50 border border-cobalt-500/30 text-navy-900'
+        : 'mx-6 sm:mx-8 mb-4 p-3.5 rounded-xl text-xs font-medium leading-relaxed bg-red-50 border border-red-200 text-red-700';
+  };
+
+  const renderLookupPass = (pass: PublicPassRecord) => {
+    activeLookupPass = pass;
+    const station = getPickupPoint(pass.pickupPoint);
+    const stationLabel = getSiteLang() === 'en' ? station.nameEn : station.name;
+
     if (lookupTimerHandle) {
       window.clearInterval(lookupTimerHandle);
       lookupTimerHandle = null;
     }
+
+    const planEl = document.getElementById('lookupPlanName');
+    const statusEl = document.getElementById('lookupStatusBadge');
+    const qrEl = document.getElementById('lookupQrContainer');
+    const codeEl = document.getElementById('lookupCodeLabel');
+    const stationEl = document.getElementById('lookupStation');
+    const dtEl = document.getElementById('lookupDateTime');
+    const unitsEl = document.getElementById('lookupUnits');
+    const totalEl = document.getElementById('lookupTotal');
+    const timerRow = document.getElementById('lookupTimerRow');
+    const countdownEl = document.getElementById('lookupCountdown');
+    const lookupMapsLink = document.getElementById('lookupMapsLink');
+
+    if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
+    if (statusEl) statusEl.textContent = PASS_STATUS_LABELS[pass.status] || pass.status;
+    if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
+    if (codeEl) codeEl.textContent = pass.code;
+    if (stationEl) stationEl.textContent = `${stationLabel} (${station.kmLabel})`;
+    if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
+    if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos ${pass.helmetSizes.join(', ')}`;
+    if (totalEl) totalEl.textContent = `$${pass.totalPrice.toLocaleString('es-CO')} COP`;
+    if (lookupMapsLink) lookupMapsLink.setAttribute('href', buildStationMapsUrl(station.id));
+
+    // Pre-fill reschedule inputs with current booking values
+    if (rescheduleDateInput) rescheduleDateInput.value = pass.date;
+    if (rescheduleTimeSelect) {
+      rescheduleTimeSelect.value = pass.time;
+      rescheduleTimeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (rescheduleStationSelect) {
+      rescheduleStationSelect.value = station.id;
+      rescheduleStationSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    const canSelfManage = pass.status === 'pending';
+    lookupManageBar?.classList.toggle('hidden', !canSelfManage);
+    reschedulePanel?.classList.add('hidden');
+    cancelConfirmBox?.classList.add('hidden');
+
+    if (pass.status === 'in_route' && pass.endsAt && timerRow && countdownEl) {
+      timerRow.classList.remove('hidden');
+      const endMs = pass.endsAt.toMillis();
+      const tick = () => {
+        const remSec = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
+        countdownEl.textContent = formatCountdown(remSec);
+      };
+      tick();
+      lookupTimerHandle = window.setInterval(tick, 1000);
+    } else {
+      timerRow?.classList.add('hidden');
+    }
+
+    lookupResultCard?.classList.remove('hidden');
+  };
+
+  const performLookup = async (rawCode: string) => {
+    const check = validatePassCodeFormat(rawCode);
+    lookupError?.classList.add('hidden');
+    setLookupFeedback('', 'hidden');
 
     if (!check.valid) {
       if (lookupError) {
@@ -851,39 +1005,7 @@ const bookingSchema = {
         lookupResultCard?.classList.add('hidden');
         return;
       }
-
-      const planEl = document.getElementById('lookupPlanName');
-      const statusEl = document.getElementById('lookupStatusBadge');
-      const qrEl = document.getElementById('lookupQrContainer');
-      const codeEl = document.getElementById('lookupCodeLabel');
-      const dtEl = document.getElementById('lookupDateTime');
-      const unitsEl = document.getElementById('lookupUnits');
-      const totalEl = document.getElementById('lookupTotal');
-      const timerRow = document.getElementById('lookupTimerRow');
-      const countdownEl = document.getElementById('lookupCountdown');
-
-      if (planEl) planEl.textContent = `${pass.planName} (${pass.durationMinutes} min)`;
-      if (statusEl) statusEl.textContent = PASS_STATUS_LABELS[pass.status] || pass.status;
-      if (qrEl) qrEl.innerHTML = buildPassQrSvg(pass.code);
-      if (codeEl) codeEl.textContent = pass.code;
-      if (dtEl) dtEl.textContent = `${formatDateEs(pass.date)} · ${formatTime12(pass.time)}`;
-      if (unitsEl) unitsEl.textContent = `${pass.qty} scooter(s) · Cascos ${pass.helmetSizes.join(', ')}`;
-      if (totalEl) totalEl.textContent = `$${pass.totalPrice.toLocaleString('es-CO')} COP`;
-
-      if (pass.status === 'in_route' && pass.endsAt && timerRow && countdownEl) {
-        timerRow.classList.remove('hidden');
-        const endMs = pass.endsAt.toMillis();
-        const tick = () => {
-          const remSec = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
-          countdownEl.textContent = formatCountdown(remSec);
-        };
-        tick();
-        lookupTimerHandle = window.setInterval(tick, 1000);
-      } else {
-        timerRow?.classList.add('hidden');
-      }
-
-      lookupResultCard?.classList.remove('hidden');
+      renderLookupPass(pass);
     } catch {
       if (lookupError) {
         lookupError.textContent = 'Error consultando el pase. Verifica tu conexión e intenta nuevamente.';
@@ -891,6 +1013,104 @@ const bookingSchema = {
       }
     }
   };
+
+  document.getElementById('lookupDownloadPngBtn')?.addEventListener('click', async () => {
+    if (!activeLookupPass) return;
+    await downloadOfflinePassPng(activeLookupPass, buildPassQrSvg(activeLookupPass.code), getSiteLang());
+  });
+
+  document.getElementById('lookupDownloadIcsBtn')?.addEventListener('click', () => {
+    if (!activeLookupPass) return;
+    triggerCalendarDownload(activeLookupPass, getSiteLang());
+  });
+
+  document.getElementById('toggleRescheduleBtn')?.addEventListener('click', () => {
+    cancelConfirmBox?.classList.add('hidden');
+    reschedulePanel?.classList.toggle('hidden');
+  });
+
+  document.getElementById('abortRescheduleBtn')?.addEventListener('click', () => {
+    reschedulePanel?.classList.add('hidden');
+  });
+
+  document.getElementById('requestCancelBtn')?.addEventListener('click', () => {
+    reschedulePanel?.classList.add('hidden');
+    cancelConfirmBox?.classList.toggle('hidden');
+  });
+
+  document.getElementById('abortCancelBtn')?.addEventListener('click', () => {
+    cancelConfirmBox?.classList.add('hidden');
+  });
+
+  const confirmRescheduleBtn = document.getElementById('confirmRescheduleBtn') as HTMLButtonElement | null;
+  confirmRescheduleBtn?.addEventListener('click', async () => {
+    if (!activeLookupPass) return;
+    const newDate = rescheduleDateInput?.value || activeLookupPass.date;
+    const newTime = rescheduleTimeSelect?.value || activeLookupPass.time;
+    const rawStation = rescheduleStationSelect?.value || activeLookupPass.pickupPoint;
+    const newPickupPoint: PickupPointId = isValidPickupPointId(rawStation)
+      ? rawStation
+      : DEFAULT_PICKUP_POINT_ID;
+
+    if (confirmRescheduleBtn) {
+      confirmRescheduleBtn.disabled = true;
+      confirmRescheduleBtn.classList.add('opacity-70');
+    }
+
+    try {
+      const updated = await reschedulePublicPassTransaction({
+        code: activeLookupPass.code,
+        newDate,
+        newTime,
+        newPickupPoint,
+      });
+      renderLookupPass(updated);
+      const st = getPickupPoint(updated.pickupPoint);
+      setLookupFeedback(
+        `Tu pase ${updated.code} fue reprogramado para el ${formatDateEs(updated.date)} a las ${formatTime12(updated.time)} desde ${st.name}.`,
+        'success'
+      );
+      refreshSlotAvailability();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.startsWith('CAPACITY_EXCEEDED:')) {
+        const left = msg.split(':')[1] || '0';
+        setLookupFeedback(`No hay cupos suficientes en esa franja (quedan ${left} unidades). Prueba otra hora.`, 'error');
+      } else {
+        setLookupFeedback('No pudimos reprogramar el pase en este momento. Intenta otra fecha/hora o contáctanos por WhatsApp.', 'error');
+      }
+    } finally {
+      if (confirmRescheduleBtn) {
+        confirmRescheduleBtn.disabled = false;
+        confirmRescheduleBtn.classList.remove('opacity-70');
+      }
+    }
+  });
+
+  const confirmCancelBtn = document.getElementById('confirmCancelBtn') as HTMLButtonElement | null;
+  confirmCancelBtn?.addEventListener('click', async () => {
+    if (!activeLookupPass) return;
+    if (confirmCancelBtn) {
+      confirmCancelBtn.disabled = true;
+      confirmCancelBtn.classList.add('opacity-70');
+    }
+    try {
+      const cancelled = await cancelPublicPassTransaction(activeLookupPass.code);
+      renderLookupPass(cancelled);
+      setLookupFeedback(
+        `Reserva ${cancelled.code} cancelada correctamente. Tus cupos ya fueron liberados sin ningún costo.`,
+        'success'
+      );
+      refreshSlotAvailability();
+    } catch {
+      setLookupFeedback('No pudimos cancelar el pase en este momento. Escríbenos al +57 311 701 2068 para ayudarte.', 'error');
+    } finally {
+      if (confirmCancelBtn) {
+        confirmCancelBtn.disabled = false;
+        confirmCancelBtn.classList.remove('opacity-70');
+      }
+    }
+  });
 
   lookupForm?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -910,6 +1130,8 @@ const bookingSchema = {
     lookupInput.value = paramPass;
     setBookingMode('lookup');
     performLookup(paramPass);
+  } else if (paramMode === 'consultar' || window.location.hash === '#consultar') {
+    setBookingMode('lookup');
   }
 
   syncQuickDateButtons();

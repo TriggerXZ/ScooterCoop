@@ -1,38 +1,23 @@
-import heroMaleconScooter from '../assets/images/hero_malecon_scooter_1797108968393.jpg';
-import cockpitTelemetryMacro from '../assets/images/cockpit_telemetry_macro_1798665499598.jpg';
-import sunsetGuidedRide from '../assets/images/sunset_guided_ride_1798665500269.jpg';
-import safetyHelmetStudio from '../assets/images/safety_helmet_studio_1798665499468.jpg';
-import monumentFinTwilight from '../assets/images/monument_fin_twilight_1798665501437.jpg';
-import maleconTwilightAerial from '../assets/images/malecon_twilight_aerial_1798665502180.jpg';
-import serviceInductionStation from '../assets/images/service_induction_station_1798668494144.jpg';
-import serviceCorporateFleet from '../assets/images/service_corporate_fleet_1798668496048.jpg';
-import pricingMaleconLineup from '../assets/images/pricing_malecon_lineup_1798669541764.jpg';
-import experienceCulturalTour from '../assets/images/experience_cultural_tour_1798670420966.jpg';
-import experienceGoldenMoment from '../assets/images/experience_golden_moment_1798670420112.jpg';
-import galleryLunaFerrisNight from '../assets/images/gallery_luna_ferris_night_1798671138713.jpg';
-import galleryCaimanGastronomy from '../assets/images/gallery_caiman_gastronomy_1798671139730.jpg';
-import stationPuertaOroBase from '../assets/images/station_puerta_oro_base_1798673576455.jpg';
-
 export const MEDIA = {
-  heroMalecon: heroMaleconScooter.src,
-  fleetDetail: cockpitTelemetryMacro.src,
-  guidedTourSunset: sunsetGuidedRide.src,
-  safetyKit: safetyHelmetStudio.src,
-  monumentFin: monumentFinTwilight.src,
-  maleconAerial: maleconTwilightAerial.src,
-  serviceInduction: serviceInductionStation.src,
-  serviceCorporateFleet: serviceCorporateFleet.src,
-  pricingLineup: pricingMaleconLineup.src,
-  experienceCulturalTour: experienceCulturalTour.src,
-  experienceGoldenMoment: experienceGoldenMoment.src,
-  galleryLunaNight: galleryLunaFerrisNight.src,
-  galleryCaimanGastronomy: galleryCaimanGastronomy.src,
-  stationPuertaOro: stationPuertaOroBase.src,
-  localAtardecer: sunsetGuidedRide.src,
+  heroMalecon: '/images/hero-malecon-scooter.jpg',
+  fleetDetail: '/images/cockpit-telemetry-macro.jpg',
+  guidedTourSunset: '/images/sunset-guided-ride.jpg',
+  safetyKit: '/images/safety-helmet-studio.jpg',
+  monumentFin: '/images/monument-fin-twilight.jpg',
+  maleconAerial: '/images/malecon-twilight-aerial.jpg',
+  serviceInduction: '/images/service-induction-station.jpg',
+  serviceCorporateFleet: '/images/service-corporate-fleet.jpg',
+  pricingLineup: '/images/pricing-malecon-lineup.jpg',
+  experienceCulturalTour: '/images/experience-cultural-tour.jpg',
+  experienceGoldenMoment: '/images/experience-golden-moment.jpg',
+  galleryLunaNight: '/images/gallery-luna-ferris-night.jpg',
+  galleryCaimanGastronomy: '/images/gallery-caiman-gastronomy.jpg',
+  stationPuertaOro: '/images/station-puerta-oro-base.jpg',
+  localAtardecer: '/images/sunset-guided-ride.jpg',
   localEquipo: '/equipo.jpg',
   localMapa: '/mapa.jpg',
-  localTiburon: monumentFinTwilight.src,
-  localPaisaje: heroMaleconScooter.src,
+  localTiburon: '/images/monument-fin-twilight.jpg',
+  localPaisaje: '/images/hero-malecon-scooter.jpg',
 };
 
 export interface RentalPlan {
@@ -160,34 +145,56 @@ export const GUIDED_ROUTES: GuidedRoute[] = [
 
 export const REVIEWS = [
   {
-    id: 'rev-1',
-    name: 'María Fernanda Gómez',
-    role: 'Visitante local · Sector Puerta de Oro',
+    id: 'rev-intl-1',
+    name: 'Emma & David Carter',
+    role: 'Austin, Texas (USA) · Ruta Atardecer 90 min',
+    roleEn: 'Austin, Texas (USA) · Sunset Tour 90 min',
     rating: 5,
     date: 'Hace 2 días',
+    dateEn: '2 days ago',
+    verified: true,
+    helpfulCount: 31,
+    text: 'Nuestro anfitrión bilingüe nos dio una inducción clara en 5 minutos y nos llevó desde Caimán del Río hasta la Estatua de Shakira al atardecer. Reservamos con QR sin pagar adelantado y pagamos con tarjeta en la estación. Lo mejor de Barranquilla.',
+    textEn: 'Our bilingual host gave a clear 5-minute briefing and guided us from Caimán del Río to the Shakira Statue at sunset. Booking with the QR pass required zero online prepayment and we paid by card at the hub. Easily our highlight in Barranquilla.',
+  },
+  {
+    id: 'rev-1',
+    name: 'María Fernanda Gómez',
+    role: 'Barranquilla · Paseo Malecón 40 min',
+    roleEn: 'Barranquilla · Malecón Ride 40 min',
+    rating: 5,
+    date: 'Hace 4 días',
+    dateEn: '4 days ago',
     verified: true,
     helpfulCount: 18,
-    text: 'Los scooters están impecables y el equipo te explica todo en cinco minutos antes de salir. Hicimos el plan de 40 minutos al atardecer y la brisa frente al río hace que sea el mejor plan en Barranquilla.',
+    text: 'Los scooters están impecables y el equipo te explica todo antes de salir. Hicimos el plan de 40 minutos saliendo desde La Toti (Sofía Vergara) y la velocidad fija de 15 km/h hace que cualquiera ruede tranquilo.',
+    textEn: 'The scooters are spotless and the crew explains everything before launch. We did the 40-minute ride starting at La Toti (Sofía Vergara) and the 15 km/h speed cap makes it super relaxing for first-timers.',
+  },
+  {
+    id: 'rev-intl-2',
+    name: 'Lucas Lindholm',
+    role: 'Estocolmo, Suecia · Gran Travesía 60 min',
+    roleEn: 'Stockholm, Sweden · Full Boardwalk 60 min',
+    rating: 5,
+    date: 'Hace 1 semana',
+    dateEn: '1 week ago',
+    verified: true,
+    helpfulCount: 27,
+    text: 'Excelente poder elegir el punto de salida en El Cubo junto a la rueda Luna del Río y guardar el pase QR como imagen en el teléfono sin depender de datos móviles. Cascos impecables y ruta súper segura.',
+    textEn: 'Loved picking El Cubo next to the Luna del Río Ferris Wheel as our start hub and saving the offline QR pass right to my phone without needing roaming data. Clean helmets and a super safe riverfront path.',
   },
   {
     id: 'rev-2',
     name: 'Carlos Mendoza',
-    role: 'Tour grupal · Bogotá',
-    rating: 5,
-    date: 'Hace 1 semana',
-    verified: true,
-    helpfulCount: 24,
-    text: 'Reservamos cinco scooters para recorrer desde Puerta de Oro hasta la Aleta del Tiburón. La batería de 75 km rindió de sobra, los cascos estaban limpios y el acompañamiento fue muy atento en todo momento.',
-  },
-  {
-    id: 'rev-3',
-    name: 'Ana Lucía Herrera',
-    role: 'Ruta Cultura · Medellín',
+    role: 'Bogotá · Grupo de 6 scooters',
+    roleEn: 'Bogotá · Group of 6 scooters',
     rating: 5,
     date: 'Hace 2 semanas',
+    dateEn: '2 weeks ago',
     verified: true,
-    helpfulCount: 12,
-    text: 'Nunca había manejado patineta eléctrica y me sentí segura desde el primer metro gracias a la velocidad fija de 15 km/h y la asesoría inicial. Definitivamente repetiremos en la próxima visita.',
+    helpfulCount: 24,
+    text: 'Reservamos seis scooters para celebrar un cumpleaños desde Calle 78 hasta la Aleta del Tiburón. Se aplicó el 10% grupal automático, la batería de 75 km rindió de sobra y la atención en pista fue de diez.',
+    textEn: 'We booked six scooters for a birthday ride from Calle 78 to the Shark Fin monument. The automatic 10% group discount applied instantly, the 75 km battery lasted effortlessly, and the team was attentive from start to finish.',
   },
 ];
 

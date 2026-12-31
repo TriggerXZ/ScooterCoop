@@ -6,7 +6,7 @@
     "dev": "astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
-    "start": "HOST=0.0.0.0 PORT=3000 node ./dist/server/entry.mjs",
+    "start": "astro preview --host 0.0.0.0 --port 3000",
     "astro": "astro",
     "lint": "eslint firestore.rules"
   },

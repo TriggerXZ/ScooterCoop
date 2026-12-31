@@ -3,9 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import HomeHero from '../components/HomeHero.astro';
 import HomeBentoShowcase from '../components/HomeBentoShowcase.astro';
 import HomePlansShowcase from '../components/HomePlansShowcase.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
 import ScooterBlueprintInspector from '../components/ScooterBlueprintInspector.astro';
 import MaleconInteractiveMap from '../components/MaleconInteractiveMap.astro';
-import ReviewsSection from '../components/ReviewsSection.astro';
+import EventPackagesSection from '../components/EventPackagesSection.astro';
 import HomeClosingCta from '../components/HomeClosingCta.astro';
 ---
 
@@ -17,9 +18,10 @@ import HomeClosingCta from '../components/HomeClosingCta.astro';
   <HomeHero />
   <HomeBentoShowcase />
   <HomePlansShowcase />
-  <ScooterBlueprintInspector compact surface="subtle" />
-  <MaleconInteractiveMap compact />
   <ReviewsSection />
+  <ScooterBlueprintInspector compact surface="canvas" />
+  <MaleconInteractiveMap compact />
+  <EventPackagesSection mode="link" surface="subtle" />
   <HomeClosingCta />
 </Layout>
 

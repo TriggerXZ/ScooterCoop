@@ -1,0 +1,156 @@
+---
+import { EVENT_PACKAGES, buildEventPackageWhatsAppUrl } from '../lib/eventPackages';
+
+interface Props {
+  mode?: 'link' | 'inline';
+  surface?: 'canvas' | 'subtle';
+}
+
+const { mode = 'link', surface = 'canvas' } = Astro.props;
+const bgClass = surface === 'subtle' ? 'bg-subtle border-y border-slate-200/80' : 'bg-canvas';
+---
+
+<section class={`py-20 lg:py-24 ${bgClass}`}>
+  <div class="editorial-container">
+    <div class="max-w-2xl mb-12" data-reveal>
+      <p class="eyebrow-label mb-3" data-i18n="events.eyebrow">Paquetes express · Sin trámites</p>
+      <h2 class="section-heading mb-3" data-i18n="events.heading">
+        Cumpleaños, grupos turísticos y eventos corporativos
+      </h2>
+      <p class="section-copy" data-i18n="events.sub">
+        Elige un paquete listo para apartar con 10% de ahorro grupal incluido o solicita una salida privada para tu empresa en menos de 1 minuto.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {EVENT_PACKAGES.map((pkg, idx) => (
+        <div data-reveal="kinetic" style={`transition-delay: ${idx * 85}ms`}>
+          <article
+            data-tilt="3"
+            class:list={[
+              'ae-card-glow h-full rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ease-editorial',
+              pkg.featured
+                ? 'bg-navy-950 text-white border border-navy-800 shadow-elevated'
+                : 'surface-card',
+            ]}
+          >
+            <div>
+              <p
+                class:list={['font-mono text-xs font-semibold mb-2', pkg.featured ? 'text-sky-400' : 'text-cobalt-600']}
+                data-es={pkg.tierLabel}
+                data-en={pkg.tierLabelEn}
+              >
+                {pkg.tierLabel}
+              </p>
+
+              <h3
+                class:list={['font-display text-2xl font-bold leading-snug mb-2', pkg.featured ? 'text-white' : 'text-navy-900']}
+                data-es={pkg.title}
+                data-en={pkg.titleEn}
+              >
+                {pkg.title}
+              </h3>
+
+              <p
+                class:list={['text-sm leading-relaxed mb-6', pkg.featured ? 'text-slate-300' : 'text-ink-600']}
+                data-es={pkg.summary}
+                data-en={pkg.summaryEn}
+              >
+                {pkg.summary}
+              </p>
+
+              <div class:list={['pb-5 mb-5 border-b', pkg.featured ? 'border-white/15' : 'border-slate-100']}>
+                <div class="flex items-baseline gap-1.5">
+                  <span
+                    class:list={['font-display text-3xl font-extrabold tabular-price', pkg.featured ? 'text-white' : 'text-navy-900']}
+                    data-es={pkg.priceDisplay}
+                    data-en={pkg.priceDisplayEn}
+                  >
+                    {pkg.priceDisplay}
+                  </span>
+                  {pkg.priceCop !== null && (
+                    <span class:list={['text-xs font-mono', pkg.featured ? 'text-slate-400' : 'text-ink-500']}>COP</span>
+                  )}
+                </div>
+                <p
+                  class:list={['font-mono text-xs mt-1', pkg.featured ? 'text-sky-300' : 'text-cobalt-600']}
+                  data-es={pkg.durationLabel}
+                  data-en={pkg.durationLabelEn}
+                >
+                  {pkg.durationLabel}
+                </p>
+              </div>
+
+              <ul class="space-y-2.5 mb-7">
+                {pkg.perks.map((perk, pIdx) => (
+                  <li class:list={['flex items-start gap-2.5 text-sm', pkg.featured ? 'text-slate-200' : 'text-ink-600']}>
+                    <svg
+                      class:list={['w-4 h-4 shrink-0 mt-1', pkg.featured ? 'text-sky-400' : 'text-cobalt-600']}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m5 12 5 5L20 7" />
+                    </svg>
+                    <span data-es={perk} data-en={pkg.perksEn[pIdx]}>{perk}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="space-y-2.5">
+              {mode === 'inline' ? (
+                <button
+                  type="button"
+                  data-select-package={pkg.id}
+                  class:list={[
+                    'w-full justify-center',
+                    pkg.featured ? 'btn-sky-on-dark' : 'btn-primary-blue',
+                  ]}
+                >
+                  <span data-i18n="events.btnQuote">Cotizar este paquete</span>
+                  <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              ) : (
+                <a
+                  href={`/contacto?paquete=${pkg.id}#contactForm`}
+                  class:list={[
+                    'w-full justify-center',
+                    pkg.featured ? 'btn-sky-on-dark' : 'btn-primary-blue',
+                  ]}
+                >
+                  <span data-i18n="events.btnQuote">Cotizar este paquete</span>
+                  <svg class="btn-arrow w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              )}
+
+              <a
+                href={buildEventPackageWhatsAppUrl(pkg.id, 'es')}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[
+                  'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-display text-xs font-semibold transition-colors',
+                  pkg.featured
+                    ? 'border border-white/20 text-slate-200 hover:bg-white/10 hover:text-white'
+                    : 'border border-slate-200 text-ink-600 hover:border-cobalt-500 hover:text-cobalt-600',
+                ]}
+              >
+                <span data-i18n="events.btnWa">Coordinar por WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

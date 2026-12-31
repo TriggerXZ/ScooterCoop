@@ -3,7 +3,7 @@ const phoneNumber = '573117012068';
 const defaultMessage = 'Hola, me gustaría consultar disponibilidad para alquilar un scooter eléctrico en el Malecón.';
 ---
 
-<div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+<div class="fixed bottom-[68px] md:bottom-5 right-4 md:right-5 z-40 flex flex-col items-end gap-2.5">
   <!-- Circular SVG Scroll-Progress Back-to-Top Button -->
   <button
     type="button"
@@ -41,13 +41,14 @@ const defaultMessage = 'Hola, me gustaría consultar disponibilidad para alquila
     </svg>
   </button>
 
-  <!-- Direct WhatsApp Concierge Action with Custom Vector SVG -->
+  <!-- Direct WhatsApp Concierge Action (Desktop / Tablet; Mobile uses MobileQuickBar) -->
   <a
     href={`https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`}
     target="_blank"
     rel="noopener noreferrer"
+    title="WhatsApp ScooterCoop (+57 311 701 2068)"
     aria-label="Escribir por WhatsApp a ScooterCoop"
-    class="group inline-flex items-center gap-2.5 h-12 px-4 rounded-full bg-navy-950 text-white border border-sky-400/35 shadow-elevated hover:bg-cobalt-600 hover:border-sky-300/60 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+    class="group hidden md:inline-flex items-center justify-center w-12 h-12 rounded-full bg-navy-950 text-white border border-sky-400/35 shadow-elevated hover:bg-cobalt-600 hover:border-sky-300/60 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
   >
     <svg
       class="w-5 h-5 text-sky-400 group-hover:text-white transition-colors shrink-0"
@@ -62,6 +63,5 @@ const defaultMessage = 'Hola, me gustaría consultar disponibilidad para alquila
       <path d="M3 20.5l1.4-4.2A8.5 8.5 0 1 1 7.8 19.6L3 20.5z" />
       <path d="M9.4 9.2c.2-.4.5-.5.8-.5h.5c.2 0 .5.1.6.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.1.2-.2.4 0 .6.6 1 1.5 1.8 2.5 2.4.2.1.4.1.6 0l.7-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.4.4.6v.5c0 .3-.1.6-.5.8-.6.4-1.6.6-2.8.2-1.8-.6-3.7-2.2-4.8-4.1-.7-1.1-.8-2.4-.6-3.4z" />
     </svg>
-    <span class="hidden sm:inline font-display text-sm font-semibold whitespace-nowrap">WhatsApp</span>
   </a>
 </div>

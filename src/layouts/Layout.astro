@@ -4,6 +4,8 @@ import SchemaOrg from '../components/SchemaOrg.astro';
 import TopNav from '../components/TopNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import MobileQuickBar from '../components/MobileQuickBar.astro';
+import { TRANSLATIONS } from '../lib/i18n';
 
 export interface Props {
   title: string;
@@ -79,6 +81,74 @@ const currentPath = Astro.url.pathname;
 
   <SiteFooter />
   <WhatsAppFloat />
+  <MobileQuickBar currentPath={currentPath} />
+
+  <script is:inline define:vars={{ translationsMap: TRANSLATIONS }}>
+    (() => {
+      const STORAGE_KEY = 'scootercoop_lang';
+
+      const resolveInitialLang = () => {
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get('lang');
+          if (urlLang === 'en' || urlLang === 'es') {
+            localStorage.setItem(STORAGE_KEY, urlLang);
+            return urlLang;
+          }
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (stored === 'en' || stored === 'es') return stored;
+        } catch {
+          // ignore storage access issues
+        }
+        return 'es';
+      };
+
+      const applySiteLang = (lang) => {
+        const safeLang = lang === 'en' ? 'en' : 'es';
+        document.documentElement.lang = safeLang;
+        try {
+          localStorage.setItem(STORAGE_KEY, safeLang);
+        } catch {
+          // ignore
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && translationsMap[key] && translationsMap[key][safeLang]) {
+            el.textContent = translationsMap[key][safeLang];
+          }
+        });
+
+        document.querySelectorAll('[data-es][data-en]').forEach((el) => {
+          const next = el.getAttribute(safeLang === 'en' ? 'data-en' : 'data-es');
+          if (next !== null) el.textContent = next;
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-lang-btn') === safeLang;
+          btn.setAttribute('aria-pressed', String(isMatch));
+          if (isMatch) {
+            btn.classList.add('bg-navy-950', 'text-white');
+            btn.classList.remove('text-ink-600', 'hover:text-navy-900');
+          } else {
+            btn.classList.remove('bg-navy-950', 'text-white');
+            btn.classList.add('text-ink-600', 'hover:text-navy-900');
+          }
+        });
+
+        window.dispatchEvent(new CustomEvent('scootercoop:langchange', { detail: { lang: safeLang } }));
+      };
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-lang-btn') === 'en' ? 'en' : 'es';
+          applySiteLang(target);
+        });
+      });
+
+      window.__setScooterCoopLang = applySiteLang;
+      applySiteLang(resolveInitialLang());
+    })();
+  </script>
 
   <script is:inline>
     (() => {

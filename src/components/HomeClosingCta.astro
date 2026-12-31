@@ -42,12 +42,14 @@ import { MEDIA } from '../data/catalog';
 
   <div class="editorial-container relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10" data-reveal="kinetic">
     <div class="max-w-2xl">
-      <p class="text-xs font-mono font-semibold text-sky-400 mb-3">Estación Puerta de Oro · Vía 40 con calle 78 y acceso calle 72</p>
-      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+      <p class="text-xs font-mono font-semibold text-sky-400 mb-3" data-i18n="cta.eyebrow">
+        4 puntos en el Gran Malecón · Calle 78, La Toti, El Cubo y Calle 72
+      </p>
+      <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4" data-i18n="cta.heading">
         Reserva tu turno y disfruta el Malecón sin esperas
       </h2>
-      <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
-        Aparta tus scooters individuales o coordina una rodada grupal con descuento automático desde 5 unidades y recibe tu pase QR en menos de un minuto.
+      <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-6" data-i18n="cta.copy">
+        Elige tu punto de salida favorito, aparta tus scooters individuales o de grupo y recibe tu pase QR descargable en menos de un minuto.
       </p>
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-slate-400">
         <span>Lun – Vie: 3:00 PM – 10:00 PM</span>
@@ -60,10 +62,10 @@ import { MEDIA } from '../data/catalog';
 
     <div class="flex flex-wrap gap-4 shrink-0">
       <ActionButton href="/reservas" variant="sky" size="lg">
-        Configurar Reserva
+        <span data-i18n="cta.primary">Configurar Reserva</span>
       </ActionButton>
       <ActionButton href="/contacto?servicio=evento" variant="ghost" size="lg">
-        Cotizar Grupo
+        <span data-i18n="cta.secondary">Cotizar Grupo</span>
       </ActionButton>
     </div>
   </div>
